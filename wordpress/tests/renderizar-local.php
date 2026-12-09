@@ -96,6 +96,10 @@ foreach ( $dados as $c ) {
 			$GLOBALS['mf_meta'][ $p->ID ][ $info[2] ] = $aid;
 		}
 	}
+	// Imagens explicativas: anexo falso com o tamanho do cupons.json (a imagem em si não é copiada).
+	foreach ( $c['meta']['mf_imagens'] ?? array() as $img ) {
+		$GLOBALS['mf_anexos'][ $img['id'] ] = array( 'https://marketfacil.com.br/wp-content/uploads/2026/12/' . $img['arquivo'], $img['w'], $img['h'] );
+	}
 	if ( $c['meta']['mf_link'] !== $GLOBALS['mf_meta'][ $p->ID ]['mf_link'] ) {
 		fwrite( STDERR, "FALHA: o link de {$c['slug']} mudou na gravação\n" );
 		exit( 1 );

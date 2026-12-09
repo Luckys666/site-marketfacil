@@ -150,6 +150,36 @@ Os 5 cupons ficam em `/cupons/{marca}/`. Só a Olist mudou. Os 4 serviços passa
   - Sem Product, review nem estrelas.
   - Validador do schema.org: 0 erros e 0 avisos nas 4 páginas.
 
+## Rodada 5 (09/12/2026, noite): imagens explicativas e CTAs (plugin 1.4.1)
+
+- **Origem:** 92 imagens de `seo-cupons-artes/artes/cupons-explicativas` (12 por cupom, 8 por serviço). Nome do arquivo, alt e legenda vêm do `index.md`/`manifesto.json`. Estão na mídia com os IDs 2612 a 2703, na ordem do manifesto.
+- **Nomes trocados:** 3 arquivos tinham o mesmo nome de uma capa e ganharam o sufixo `-resumo`: `cupom-joompulse-marketfacil40-resumo.webp`, `cupom-letzee-marketfacil-resumo.webp` e `cupom-olist-tiny-marketfacil-resumo.webp`.
+- **Imagens com data fora das páginas:** o Lucas não quer data em imagem, alt, legenda nem nome de arquivo. Saíram do `mf_imagens` 7 imagens: 2618, 2623, 2630, 2635, 2647, 2659 e 2671 (`*-teste-gratis` com data na legenda e `cupom-*-dezembro-2026`). Continuam na mídia, sem uso. O Codex vai refazer as imagens com data e as que têm o personagem do Lucas (camiseta preta). Quando o `index.md` novo chegar, troque os arquivos mantendo os nomes. O "Conferido em" continua só no texto HTML.
+- **Campo `mf_imagens`** (JSON por página: id, secao, alt, legenda, arquivo, mensal, w, h):
+  - As seções `lead`, `resumo`, `passos`, `para_quem` e `faq` põem a imagem no texto, uma por seção.
+  - As demais imagens vão para a galeria "Imagens do cupom {Parceiro}" (ou "Imagens da indicação …"), com 2 colunas no celular e 3 no computador.
+  - Todas as imagens têm `loading="lazy"`, `decoding="async"`, width/height, srcset, legenda visível, um ImageObject `#imagem-N` com licença e entrada no sitemap de imagens (filtro `rank_math/sitemap/urlimages`).
+- **CTAs (1.4.1):**
+  - Cada imagem do texto e da galeria leva ao mesmo link de parceria do botão principal, idêntico byte a byte, com `rel="sponsored nofollow noopener"`, sem noreferrer. O title é "Usar o cupom {CÓDIGO} na {Parceiro}", ou "Ir para a {Parceiro} pelo link de parceria" quando não há código.
+  - A cada 2 imagens no texto e no fim da galeria há um botão `.mf-cta` no estilo do botão principal, com o mesmo texto.
+  - Nos serviços cujo rótulo é "Falar com…", o texto do CTA é o próprio rótulo.
+- **24 posts:**
+  - 33 imagens da galeria, sem as mensais e sem repetir as do texto da página, logo depois do parágrafo final com o link.
+  - Cada imagem leva à página interna em `/cupons/…` ou `/parceiros/…`, sem nofollow.
+  - Abaixo vem uma frase de CTA em negrito com o mesmo link, uma por página de destino. Nenhuma imagem antiga dos posts foi trocada.
+- **Conferido no ar:**
+  - Clique na imagem da galeria da JoomPulse: abriu `joompulse.com/?utm_source=ref&utm_medium=marketfacil`.
+  - Clique no CTA da Letzee: abriu `letzee.ai/?partner=MARKETFACIL`.
+  - As 9 páginas têm todos os links de afiliado iguais ao `mf_link`.
+- **PageSpeed oficial no celular:**
+  - `/cupons/joompulse/`: 100 em desempenho, acessibilidade, práticas e SEO.
+  - Posts: `acos-tacos-roas-ml-ads` 69, `direito-como-aliado-do-seu-e-commerce` 73 e `tiny-erp-e-bom` 48.
+  - Para comparar, um post sem imagens novas (`ml-ads-catalogo-como-funciona`) tirou 61.
+  - O que derruba os posts é o tema Zento: TBT de 660 a 1180 ms, CLS de 0,3 a 0,4 vindo da `<section>`/`<h1>` do cabeçalho, logo sem height e Speed Index de 5 a 10 s.
+  - As imagens novas ficam no fim do post, com lazy e width/height. O WordPress põe `fetchpriority="high"` na primeira imagem do conteúdo quando o post não tem outra antes; no `tiny-erp-e-bom` é a imagem nova.
+  - Chegar a 90 nos posts exige mexer no tema, o que fica fora deste escopo.
+- **Reverter:** reenvie o 1.4.0 (sem CTAs) ou esvazie `mf_imagens`. Nos posts, use a revisão anterior.
+
 ## Como reverter
 
 - **Plugin:** reenvie o zip anterior por *Plugins → Enviar plugin → Substituir*.

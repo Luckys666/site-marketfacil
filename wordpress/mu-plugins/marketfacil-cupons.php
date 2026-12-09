@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Marketfacil Cupons
  * Description: Tipo de conteúdo "cupom" em /cupons/{parceiro}/ e hub /cupons/, com modelo leve próprio (sem tema, sem page builder), JSON-LD e sitemap do Rank Math. LUC-588.
- * Version: 1.3.0
+ * Version: 1.4.1
  * Author: Marketfacil
  * Requires PHP: 7.4
  * License: Proprietário
@@ -24,7 +24,7 @@ defined( 'ABSPATH' ) || exit;
 if ( defined( 'MF_CUPONS_VERSION' ) ) {
 	return;
 }
-define( 'MF_CUPONS_VERSION', '1.3.0' );
+define( 'MF_CUPONS_VERSION', '1.4.1' );
 
 /**
  * Campos do cupom. Tipo "json" = string com JSON, validada na gravação.
@@ -54,6 +54,8 @@ define( 'MF_CUPONS_VERSION', '1.3.0' );
  * mf_slugs_antigos  JSON: ["slug-antigo", ...]. /cupons/{slug-antigo}/ e /parceiros/{slug-antigo}/ respondem 301 para a URL atual.
  * mf_guia_url       Post do blog sobre o mesmo assunto ("Leia o guia completo").
  * mf_guia_titulo    Texto do link para o guia.
+ * mf_imagens        JSON: [{"id":123,"secao":"passos","alt":"...","legenda":"...","arquivo":"...","mensal":false}, ...].
+ *                   secao: lead, resumo, passos, para_quem, faq (no texto) ou galeria (fim da página).
  */
 function mf_cupons_campos() {
 	return array(
@@ -82,6 +84,7 @@ function mf_cupons_campos() {
 		'mf_slugs_antigos' => 'json',
 		'mf_guia_url'      => 'url',
 		'mf_guia_titulo'   => 'texto',
+		'mf_imagens'       => 'json',
 	);
 }
 
@@ -441,6 +444,125 @@ function mf_cupons_logo( $post_id ) {
 	return mf_cupons_imagem( get_post_thumbnail_id( $post_id ) );
 }
 
+/**
+ * Imagens explicativas da página (campo mf_imagens), já com URL e tamanho do anexo.
+ * Anexo que não existe mais é ignorado.
+ */
+function mf_cupons_imagens_pagina( $post_id ) {
+	$lista = array();
+	foreach ( mf_cupons_campo( $post_id, 'mf_imagens' ) as $item ) {
+		if ( ! is_array( $item ) || empty( $item['id'] ) ) {
+			continue;
+		}
+		$img = mf_cupons_imagem( $item['id'] );
+		if ( ! $img ) {
+			continue;
+		}
+		$lista[] = array(
+			'id'      => absint( $item['id'] ),
+			'url'     => $img[0],
+			'w'       => $img[1],
+			'h'       => $img[2],
+			'alt'     => isset( $item['alt'] ) ? (string) $item['alt'] : '',
+			'legenda' => isset( $item['legenda'] ) ? (string) $item['legenda'] : '',
+			'secao'   => isset( $item['secao'] ) ? (string) $item['secao'] : 'galeria',
+		);
+	}
+	return $lista;
+}
+
+/**
+ * CTA das imagens explicativas: o mesmo link de parceria do botão principal.
+ * $cta = array( 'link' => ..., 'rel' => ..., 'texto' => ... ) ou array() sem link.
+ */
+function mf_cupons_cta_imagens( $link, $rel, $codigo, $parceiro, $rotulo ) {
+	if ( ! $link ) {
+		return array();
+	}
+	if ( $codigo ) {
+		$texto = 'Usar o cupom ' . $codigo . ' na ' . $parceiro;
+	} elseif ( 0 === strpos( $rotulo, 'Ir para' ) ) {
+		$texto = $rotulo . ' pelo link de parceria';
+	} else {
+		$texto = $rotulo;
+	}
+	return array(
+		'link'  => $link,
+		'rel'   => $rel,
+		'texto' => $texto,
+	);
+}
+
+/** Botão CTA no estilo do botão principal. esc_attr no href: a URL chega igual ao parceiro. */
+function mf_cupons_html_cta( $cta ) {
+	if ( ! $cta ) {
+		return '';
+	}
+	return '<p class="mf-cta"><a class="mf-ir" href="' . esc_attr( $cta['link'] ) . '" rel="' . esc_attr( $cta['rel'] ) . '" target="_blank">' . esc_html( $cta['texto'] ) . mf_cupons_svg( 'seta' ) . '</a></p>';
+}
+
+/** <figure> com lazy, srcset (tamanhos gerados pelo WordPress), legenda visível e, com $cta, link de parceria na imagem. */
+function mf_cupons_html_figura( $img, $sizes, $classe = 'mf-fx', $cta = array() ) {
+	$srcset = function_exists( 'wp_get_attachment_image_srcset' ) ? wp_get_attachment_image_srcset( $img['id'], 'full' ) : '';
+	$o = '<figure class="' . esc_attr( $classe ) . '">';
+	if ( $cta ) {
+		$o .= '<a href="' . esc_attr( $cta['link'] ) . '" rel="' . esc_attr( $cta['rel'] ) . '" target="_blank" title="' . esc_attr( $cta['texto'] ) . '">';
+	}
+	$o .= '<img src="' . esc_url( $img['url'] ) . '"';
+	if ( $srcset ) {
+		$o .= ' srcset="' . esc_attr( $srcset ) . '" sizes="' . esc_attr( $sizes ) . '"';
+	}
+	$o .= ' width="' . (int) $img['w'] . '" height="' . (int) $img['h'] . '" alt="' . esc_attr( $img['alt'] ) . '" loading="lazy" decoding="async">';
+	if ( $cta ) {
+		$o .= '</a>';
+	}
+	if ( '' !== $img['legenda'] ) {
+		$o .= '<figcaption>' . esc_html( $img['legenda'] ) . '</figcaption>';
+	}
+	return $o . '</figure>';
+}
+
+/** Figuras de uma seção do texto; a cada 2 imagens no texto, um botão CTA. */
+function mf_cupons_html_secao_imagens( $imagens, $secao, $cta = array(), &$contador = null ) {
+	$o = '';
+	foreach ( $imagens as $img ) {
+		if ( $secao === $img['secao'] ) {
+			$o .= mf_cupons_html_figura( $img, '(max-width: 620px) 92vw, 560px', 'mf-fx', $cta );
+			if ( null !== $contador ) {
+				++$contador;
+				if ( 0 === $contador % 2 ) {
+					$o .= mf_cupons_html_cta( $cta );
+				}
+			}
+		}
+	}
+	return $o;
+}
+
+// Sitemap de imagens do Rank Math: capa e imagens explicativas (o conteúdo do post é vazio).
+add_filter(
+	'rank_math/sitemap/urlimages',
+	function ( $imagens, $post_id ) {
+		if ( ! in_array( get_post_type( $post_id ), mf_cupons_tipos(), true ) ) {
+			return $imagens;
+		}
+		$imagens = is_array( $imagens ) ? $imagens : array();
+		$ja      = wp_list_pluck( $imagens, 'src' );
+		foreach ( mf_cupons_imagens_pagina( $post_id ) as $img ) {
+			if ( ! in_array( $img['url'], $ja, true ) ) {
+				$imagens[] = array(
+					'src'   => $img['url'],
+					'title' => $img['legenda'],
+					'alt'   => $img['alt'],
+				);
+			}
+		}
+		return $imagens;
+	},
+	10,
+	2
+);
+
 /** Card quadrado do hub; sem ele, usa a capa. */
 function mf_cupons_card( $post_id ) {
 	$card = mf_cupons_imagem( mf_cupons_campo( $post_id, 'mf_card_id' ) );
@@ -574,6 +696,8 @@ function mf_cupons_css() {
 		// Caixa do cupom.
 		'.mf-box{position:relative;background:var(--bx);border:1px solid var(--bd);border-radius:26px;box-shadow:var(--shc);overflow:hidden;margin:0}',
 		'.mf-capa{display:block;width:100%;height:auto;aspect-ratio:1200/630;background:var(--acl)}.mf-fig{margin:0}.mf-fig figcaption{font-size:13px;line-height:1.4;color:var(--mu);text-align:center;padding:8px 14px 0}',
+		'.mf-fx{margin:22px auto;max-width:560px}.mf-fx img,.mf-gal img{display:block;width:100%;height:auto;border-radius:16px;box-shadow:var(--shm);background:var(--acl)}.mf-fx figcaption,.mf-gal figcaption{font-size:13px;line-height:1.45;color:var(--mu);text-align:center;padding:8px 6px 0}',
+		'.mf-cta{margin:6px auto 26px;max-width:560px}.mf-fx a,.mf-gal a{display:block;border-radius:16px}.mf-fx a:focus-visible,.mf-gal a:focus-visible{outline:3px solid var(--ac);outline-offset:3px}.mf-gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px;list-style:none;margin:0;padding:0;align-items:start}.mf-gal li{margin:0}.mf-gal figure{margin:0}.mf-gal figcaption{font-size:12.5px}@media(min-width:900px){.mf-gal{grid-template-columns:repeat(3,minmax(0,1fr))}}',
 		'.mf-box-in{padding:20px 18px 18px}@media(min-width:600px){.mf-box-in{padding:26px 28px 24px}}',
 		'@media(min-width:900px){.mf-w{max-width:900px}.mf-box{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center}.mf-capa{margin:18px 0 0 18px;width:calc(100% - 18px);border-radius:18px;box-shadow:var(--shm)}.mf-fig figcaption{padding:10px 0 16px 18px}.mf-box-in{padding:24px 26px}.mf-cod code{font-size:26px}}',
 		'.mf-box-hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;margin-bottom:18px}',
@@ -878,6 +1002,7 @@ function mf_cupons_html_cupom( $post ) {
 	$descricao = mf_cupons_campo( $id, 'mf_meta_desc' );
 	$descricao = $descricao ? $descricao : wp_trim_words( wp_strip_all_tags( $resposta ), 30, '…' );
 	$logo      = mf_cupons_logo( $id );
+	$imagens   = mf_cupons_imagens_pagina( $id );
 	$publicado = get_post_time( 'c', true, $post );
 	$modificado = get_post_modified_time( 'c', true, $post );
 	$indexar   = 'publish' === $post->post_status;
@@ -885,6 +1010,8 @@ function mf_cupons_html_cupom( $post ) {
 
 	$servico  = mf_cupons_eh_servico( $post );
 	$txt_img  = mf_cupons_textos_imagem( $parceiro, $codigo, $categoria, $servico );
+	$cta_img  = mf_cupons_cta_imagens( $link, $rel, $codigo, $parceiro, $rotulo );
+	$n_img    = 0;
 	$hub_nome = $servico ? 'Parceiros' : 'Cupons';
 	$hub_url  = home_url( $servico ? '/parceiros/' : '/cupons/' );
 	$trilha   = ( $servico && $categoria ) ? $categoria : $parceiro;
@@ -949,6 +1076,29 @@ function mf_cupons_html_cupom( $post ) {
 		$grafo[]                      = $imagem;
 		$pagina['primaryImageOfPage'] = array( '@id' => $url . '#capa' );
 		$pagina['image']              = array( '@id' => $url . '#capa' );
+	}
+	foreach ( $imagens as $n => $img ) {
+		$grafo[] = array(
+			'@type'              => 'ImageObject',
+			'@id'                => $url . '#imagem-' . ( $n + 1 ),
+			'url'                => $img['url'],
+			'contentUrl'         => $img['url'],
+			'width'              => $img['w'],
+			'height'             => $img['h'],
+			'encodingFormat'     => 'image/webp',
+			'caption'            => $img['legenda'],
+			'name'               => $img['alt'],
+			'inLanguage'         => 'pt-BR',
+			'creditText'         => 'Marketfacil',
+			'copyrightNotice'    => '© Marketfacil',
+			'creator'            => array( '@id' => $casa . '#organization' ),
+			'license'            => $casa . 'termos-de-uso/',
+			'acquireLicensePage' => $casa . 'contato/',
+		);
+		$atual           = isset( $pagina['image'] ) ? $pagina['image'] : array();
+		$atual           = isset( $atual['@id'] ) ? array( $atual ) : $atual;
+		$atual[]         = array( '@id' => $url . '#imagem-' . ( $n + 1 ) );
+		$pagina['image'] = $atual;
 	}
 
 	if ( $codigo || $beneficio ) {
@@ -1083,6 +1233,7 @@ function mf_cupons_html_cupom( $post ) {
 	if ( $guia_url ) {
 		$o .= '<p class="mf-guia">' . mf_cupons_svg( 'livro' ) . '<span>Leia o guia completo: <a href="' . esc_url( $guia_url ) . '">' . esc_html( $guia_tit ? $guia_tit : $guia_url ) . '</a></span></p>';
 	}
+	$o .= mf_cupons_html_secao_imagens( $imagens, 'lead', $cta_img, $n_img );
 
 	if ( $resumo || $link ) {
 		$o .= '<h2>Resumo</h2><div class="mf-card"><table><tbody>';
@@ -1097,6 +1248,7 @@ function mf_cupons_html_cupom( $post ) {
 			$o .= '<tr><th scope="row">Link de parceria</th><td><a href="' . esc_attr( $link ) . '" rel="' . esc_attr( $rel ) . '" target="_blank">' . esc_html( $rotulo ) . '</a></td></tr>';
 		}
 		$o .= '</tbody></table></div>';
+		$o .= mf_cupons_html_secao_imagens( $imagens, 'resumo', $cta_img, $n_img );
 	}
 
 	if ( $passos ) {
@@ -1105,6 +1257,7 @@ function mf_cupons_html_cupom( $post ) {
 			$o .= '<li>' . mf_cupons_texto( $passo ) . '</li>';
 		}
 		$o .= '</ol>';
+		$o .= mf_cupons_html_secao_imagens( $imagens, 'passos', $cta_img, $n_img );
 	}
 
 	if ( $para_quem ) {
@@ -1120,6 +1273,7 @@ function mf_cupons_html_cupom( $post ) {
 			}
 			$o .= '</ul>';
 		}
+		$o .= mf_cupons_html_secao_imagens( $imagens, 'para_quem', $cta_img, $n_img );
 	}
 
 	if ( $faq ) {
@@ -1131,6 +1285,33 @@ function mf_cupons_html_cupom( $post ) {
 			$o .= '<details><summary>' . esc_html( $item['p'] ) . '</summary><p>' . mf_cupons_texto( $item['r'] ) . '</p></details>';
 		}
 		$o .= '</div>';
+		$o .= mf_cupons_html_secao_imagens( $imagens, 'faq', $cta_img, $n_img );
+	}
+
+	// Galeria: as imagens que não entraram no texto.
+	$galeria  = array();
+	$no_texto = array_keys(
+		array_filter(
+			array(
+				'lead'      => true,
+				'resumo'    => ( $resumo || $link ),
+				'passos'    => (bool) $passos,
+				'para_quem' => (bool) $para_quem,
+				'faq'       => (bool) $faq,
+			)
+		)
+	);
+	foreach ( $imagens as $img ) {
+		if ( ! in_array( $img['secao'], $no_texto, true ) ) {
+			$galeria[] = $img;
+		}
+	}
+	if ( $galeria ) {
+		$o .= '<h2>' . esc_html( ( $codigo ? 'Imagens do cupom ' : 'Imagens da indicação ' ) . $parceiro ) . '</h2><ul class="mf-gal">';
+		foreach ( $galeria as $img ) {
+			$o .= '<li>' . mf_cupons_html_figura( $img, '(max-width: 899px) 45vw, 290px', 'mf-gfig', $cta_img ) . '</li>';
+		}
+		$o .= '</ul>' . mf_cupons_html_cta( $cta_img );
 	}
 
 	// Autoria e histórico.
