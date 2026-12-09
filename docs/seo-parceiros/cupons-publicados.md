@@ -121,6 +121,35 @@ Os 5 cupons ficam em `/cupons/{marca}/`. Só a Olist mudou. Os 4 serviços passa
 - **Rank Math → Instant Indexing:** os tipos Cupons e Parceiros estão marcados para envio automático. O arquivo da chave responde 200.
 - 40 URLs foram enviadas de uma vez: hubs, 9 páginas, home, /links, calculadoras e posts editados. O Histórico mostra 200.
 
+## Rodada 4 (09/12/2026, noite): imagem do cupom para o Google Imagens (plugin 1.3.0)
+
+- **Capas com nome descritivo** (1200x630 WebP, posts → mídia nova). As mídias antigas não foram apagadas, então as URLs `*-v2-1200x630-1.webp` seguem respondendo 200 para og:image em cache.
+
+| Página | Arquivo novo | Mídia nova (antiga) |
+|---|---|---|
+| JoomPulse | `cupom-joompulse-marketfacil40.webp` | 2602 (2558) |
+| Letzee | `cupom-letzee-marketfacil.webp` | 2603 (2560) |
+| Jodda.ia | `cupom-jodda-ia-marketfacil30.webp` | 2604 (2554) |
+| Olist Tiny | `cupom-olist-tiny-marketfacil.webp` | 2605 (2562) |
+| JoomPro | `joompro-link-de-parceria-marketfacil.webp` | 2606 (2556) |
+| Contabilidade | `contabilidade-para-mercado-livre-soraia-zogbi.webp` | 2607 (2566) |
+| Certificado | `certificado-digital-para-mercado-livre-saiber-id.webp` | 2608 (2564) |
+| Registro de fotos | `registro-de-fotos-mercado-livre-avctoris.webp` | 2609 (2550) |
+| Advogado | `advogado-mercado-livre-dr-carlos-cesar.webp` | 2610 (2552) |
+
+- **No HTML:** `<figure>` com `<img>` (width, height, `fetchpriority="high"`, sem lazy) e legenda visível com o código. O alt traz o cupom por extenso, por exemplo "Cupom JoomPulse MARKETFACIL40 - Marketfacil". A JoomPro diz "link de parceria". Os serviços dizem o serviço, por exemplo "Contabilidade para Mercado Livre: Soraia Zogbi Contabilidade". Nenhum código foi inventado. O texto sai de `mf_cupons_textos_imagem()`.
+- **Schema:** `ImageObject #capa` com contentUrl, caption, width, height e metadados de licença (creditText, copyrightNotice, license → /termos-de-uso/, acquireLicensePage → /contato/). O `WebPage` usa a imagem em `image` e em `primaryImageOfPage`, e o `Offer` em `image`.
+- **Meta:** `og:image` e `twitter:image` usam o arquivo novo, com `og:image:alt`, width, height e type.
+- **Sitemap:** o Rank Math já estava com "Imagens nos sitemaps" ligado. Liguei "Incluir imagens destacadas". As 5 capas aparecem no `cupom-sitemap.xml` e as 4 no `parceiro-sitemap.xml`. O robots.txt não bloqueia `/wp-content/uploads/`. Cada imagem responde 200, `image/webp`, sem X-Robots-Tag.
+- **IndexNow:** hubs, 9 páginas e os 3 sitemaps reenviados, todos com 200.
+- **PageSpeed oficial** (pagespeed.web.dev), em `/cupons/`, `/cupons/joompulse/`, `/cupons/olist-tiny/` e `/parceiros/`: 100/100/100/100 no celular e no computador. O "Core Web Vitals reprovado" no topo do relatório é o dado de campo da origem inteira (CrUX), não o das páginas.
+- **Teste de pesquisa aprimorada:**
+  - Páginas de cupom: "Indicadores de localização atual" (breadcrumb) e "Metadados de imagens" (licença) válidos.
+  - Hubs: só o breadcrumb.
+  - FAQ não aparece porque o Google só mostra esse resultado para governo e saúde. A marcação continua.
+  - Sem Product, review nem estrelas.
+  - Validador do schema.org: 0 erros e 0 avisos nas 4 páginas.
+
 ## Como reverter
 
 - **Plugin:** reenvie o zip anterior por *Plugins → Enviar plugin → Substituir*.
@@ -129,7 +158,7 @@ Os 5 cupons ficam em `/cupons/{marca}/`. Só a Olist mudou. Os 4 serviços passa
 
 ## Pendências e avisos
 
-- **http://www faz 2 saltos** (`http://www` → `https://www` → `https://`). A regra do item 5 do `indexacao-e-geo.md` não foi aplicada: editar o `.htaccess` foi bloqueado pela política de permissões do agente. O `.htaccess` atual não tem nenhuma regra de https ou www (o primeiro salto vem do servidor da Hostinger). Para aplicar, cole a regra antes de `# BEGIN WordPress` em *Rank Math → Configurações gerais → Editar .htaccess* (ele guarda backup) e confira com `curl -I http://www.marketfacil.com.br/cupons/olist-tiny/`.
+- **http://www faz 2 saltos** (`http://www` → `https://www` → `https://`). A regra do item 5 do `indexacao-e-geo.md` não foi aplicada. Editar o `.htaccess` foi bloqueado pela política de permissões do agente duas vezes, a segunda já com a autorização do Lucas. O conteúdo atual está salvo, idêntico, em `wordpress/backup/htaccess-2026-12-09-antes.txt`. O `.htaccess` atual não tem nenhuma regra de https ou www (o primeiro salto vem do servidor da Hostinger). Para aplicar, cole a regra antes de `# BEGIN WordPress` em *Rank Math → Configurações gerais → Editar .htaccess* (ele guarda backup) e confira com `curl -I http://www.marketfacil.com.br/cupons/olist-tiny/`.
 - **Search Console:** pedir indexação de `/cupons/`, `/parceiros/` e de 2 ou 3 páginas na Inspeção de URL. Isso só pode ser feito à mão.
 - **Bing Webmaster Tools:** só o Lucas consegue confirmar a verificação.
 - **og:image dos hubs:** os hubs ainda não têm uma arte própria.

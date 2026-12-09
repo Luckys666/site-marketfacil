@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Marketfacil Cupons
  * Description: Tipo de conteúdo "cupom" em /cupons/{parceiro}/ e hub /cupons/, com modelo leve próprio (sem tema, sem page builder), JSON-LD e sitemap do Rank Math. LUC-588.
- * Version: 1.2.1
+ * Version: 1.3.0
  * Author: Marketfacil
  * Requires PHP: 7.4
  * License: Proprietário
@@ -24,7 +24,7 @@ defined( 'ABSPATH' ) || exit;
 if ( defined( 'MF_CUPONS_VERSION' ) ) {
 	return;
 }
-define( 'MF_CUPONS_VERSION', '1.2.1' );
+define( 'MF_CUPONS_VERSION', '1.3.0' );
 
 /**
  * Campos do cupom. Tipo "json" = string com JSON, validada na gravação.
@@ -447,6 +447,29 @@ function mf_cupons_card( $post_id ) {
 	return $card ? $card : mf_cupons_logo( $post_id );
 }
 
+/**
+ * Alt e legenda da capa, com o cupom por extenso. Sem código, diz "link de
+ * parceria" (ferramenta) ou o serviço. Nunca inventa código.
+ */
+function mf_cupons_textos_imagem( $parceiro, $codigo, $categoria, $servico ) {
+	if ( $codigo ) {
+		return array(
+			'alt'     => 'Cupom ' . $parceiro . ' ' . $codigo . ' - Marketfacil',
+			'legenda' => 'Cupom ' . $parceiro . ': ' . $codigo,
+		);
+	}
+	if ( $servico && $categoria ) {
+		return array(
+			'alt'     => $categoria . ' para Mercado Livre: ' . $parceiro . ' - Marketfacil',
+			'legenda' => $categoria . ': ' . $parceiro . ', indicação da Marketfacil',
+		);
+	}
+	return array(
+		'alt'     => $parceiro . ': link de parceria - Marketfacil',
+		'legenda' => $parceiro . ': link de parceria da Marketfacil',
+	);
+}
+
 function mf_cupons_og_padrao() {
 	return apply_filters( 'mf_cupons_og_imagem', 'https://marketfacil.com.br/wp-content/uploads/2026/10/og-marketfacil.jpg' );
 }
@@ -550,9 +573,9 @@ function mf_cupons_css() {
 		'p code,li code{padding:2px 7px;border-radius:7px;background:var(--acl);color:var(--ac);font:800 .92em/1.3 var(--ft);letter-spacing:.03em}',
 		// Caixa do cupom.
 		'.mf-box{position:relative;background:var(--bx);border:1px solid var(--bd);border-radius:26px;box-shadow:var(--shc);overflow:hidden;margin:0}',
-		'.mf-capa{display:block;width:100%;height:auto;aspect-ratio:1200/630;background:var(--acl)}',
+		'.mf-capa{display:block;width:100%;height:auto;aspect-ratio:1200/630;background:var(--acl)}.mf-fig{margin:0}.mf-fig figcaption{font-size:13px;line-height:1.4;color:var(--mu);text-align:center;padding:8px 14px 0}',
 		'.mf-box-in{padding:20px 18px 18px}@media(min-width:600px){.mf-box-in{padding:26px 28px 24px}}',
-		'@media(min-width:900px){.mf-w{max-width:900px}.mf-box{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center}.mf-capa{margin:18px 0 18px 18px;border-radius:18px;box-shadow:var(--shm)}.mf-box-in{padding:24px 26px}.mf-cod code{font-size:26px}}',
+		'@media(min-width:900px){.mf-w{max-width:900px}.mf-box{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center}.mf-capa{margin:18px 0 0 18px;width:calc(100% - 18px);border-radius:18px;box-shadow:var(--shm)}.mf-fig figcaption{padding:10px 0 16px 18px}.mf-box-in{padding:24px 26px}.mf-cod code{font-size:26px}}',
 		'.mf-box-hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;margin-bottom:18px}',
 		'.mf-par{font:800 24px/1.15 var(--ft);margin:0}.mf-cat{margin:4px 0 0;color:var(--mu);font-size:14px;line-height:1.4}',
 		'.mf-ok{display:inline-flex;align-items:center;gap:6px;background:var(--okb);color:var(--ok);font:700 13px/1 var(--ft);padding:8px 12px 8px 10px;border-radius:100px;white-space:nowrap}.mf-ok svg{width:16px;height:16px}',
@@ -692,7 +715,14 @@ function mf_cupons_head( $args ) {
 	$h .= '<meta property="og:description" content="' . esc_attr( $args['descricao'] ) . '">';
 	$h .= '<meta property="og:url" content="' . esc_url( $args['url'] ) . '">';
 	$h .= '<meta property="og:image" content="' . esc_url( $args['og_imagem'] ) . '">';
+	if ( ! empty( $args['og_alt'] ) ) {
+		$h .= '<meta property="og:image:alt" content="' . esc_attr( $args['og_alt'] ) . '">';
+	}
+	if ( ! empty( $args['og_largura'] ) ) {
+		$h .= '<meta property="og:image:width" content="' . (int) $args['og_largura'] . '"><meta property="og:image:height" content="' . (int) $args['og_altura'] . '"><meta property="og:image:type" content="image/webp">';
+	}
 	$h .= '<meta name="twitter:card" content="summary_large_image">';
+	$h .= '<meta name="twitter:image" content="' . esc_url( $args['og_imagem'] ) . '">';
 	if ( ! empty( $args['modificado'] ) ) {
 		$h .= '<meta property="article:modified_time" content="' . esc_attr( $args['modificado'] ) . '">';
 	}
@@ -854,6 +884,7 @@ function mf_cupons_html_cupom( $post ) {
 	$rel       = 'sponsored nofollow noopener';
 
 	$servico  = mf_cupons_eh_servico( $post );
+	$txt_img  = mf_cupons_textos_imagem( $parceiro, $codigo, $categoria, $servico );
 	$hub_nome = $servico ? 'Parceiros' : 'Cupons';
 	$hub_url  = home_url( $servico ? '/parceiros/' : '/cupons/' );
 	$trilha   = ( $servico && $categoria ) ? $categoria : $parceiro;
@@ -897,12 +928,27 @@ function mf_cupons_html_cupom( $post ) {
 		$pagina['lastReviewed'] = $conferido;
 	}
 	if ( $logo ) {
-		$pagina['primaryImageOfPage'] = array(
-			'@type'  => 'ImageObject',
-			'url'    => $logo[0],
-			'width'  => $logo[1],
-			'height' => $logo[2],
+		// Arte própria da Marketfacil: metadados de licença (Google Imagens mostra o selo "Licenciável").
+		$imagem = array(
+			'@type'              => 'ImageObject',
+			'@id'                => $url . '#capa',
+			'url'                => $logo[0],
+			'contentUrl'         => $logo[0],
+			'width'              => $logo[1],
+			'height'             => $logo[2],
+			'encodingFormat'     => 'image/webp',
+			'caption'            => $txt_img['legenda'],
+			'name'               => $txt_img['alt'],
+			'inLanguage'         => 'pt-BR',
+			'creditText'         => 'Marketfacil',
+			'copyrightNotice'    => '© Marketfacil',
+			'creator'            => array( '@id' => $casa . '#organization' ),
+			'license'            => $casa . 'termos-de-uso/',
+			'acquireLicensePage' => $casa . 'contato/',
 		);
+		$grafo[]                      = $imagem;
+		$pagina['primaryImageOfPage'] = array( '@id' => $url . '#capa' );
+		$pagina['image']              = array( '@id' => $url . '#capa' );
 	}
 
 	if ( $codigo || $beneficio ) {
@@ -920,6 +966,9 @@ function mf_cupons_html_cupom( $post ) {
 		);
 		if ( $conferido ) {
 			$oferta['validFrom'] = $conferido;
+		}
+		if ( $logo ) {
+			$oferta['image'] = $logo[0];
 		}
 		$desc_oferta = array();
 		if ( $codigo ) {
@@ -978,6 +1027,9 @@ function mf_cupons_html_cupom( $post ) {
 			'og_tipo'    => 'article',
 			'preload_img' => $logo ? $logo[0] : '',
 			'og_imagem'  => ( $logo && $logo[1] >= 600 ) ? $logo[0] : mf_cupons_og_padrao(),
+			'og_alt'     => ( $logo && $logo[1] >= 600 ) ? $txt_img['alt'] : '',
+			'og_largura' => ( $logo && $logo[1] >= 600 ) ? $logo[1] : 0,
+			'og_altura'  => ( $logo && $logo[1] >= 600 ) ? $logo[2] : 0,
 			'modificado' => $modificado,
 			'json_ld'    => array(
 				'@context' => 'https://schema.org',
@@ -993,7 +1045,8 @@ function mf_cupons_html_cupom( $post ) {
 	// Caixa do cupom.
 	$o .= '<section class="mf-box" aria-label="' . esc_attr( $codigo ? 'Cupom ' . $parceiro : 'Indicação ' . $parceiro ) . '">';
 	if ( $logo ) {
-		$o .= '<img class="mf-capa" src="' . esc_url( $logo[0] ) . '" width="' . (int) $logo[1] . '" height="' . (int) $logo[2] . '" alt="' . esc_attr( ( $codigo ? 'Cupom de desconto ' : 'Indicação Marketfacil: ' ) . $parceiro ) . '" fetchpriority="high" decoding="async">';
+		$o .= '<figure class="mf-fig"><img class="mf-capa" src="' . esc_url( $logo[0] ) . '" width="' . (int) $logo[1] . '" height="' . (int) $logo[2] . '" alt="' . esc_attr( $txt_img['alt'] ) . '" fetchpriority="high" decoding="async">';
+		$o .= '<figcaption>' . esc_html( $txt_img['legenda'] ) . '</figcaption></figure>';
 	}
 	$o .= '<div class="mf-box-in"><div class="mf-box-hd"><div><p class="mf-par">' . esc_html( $parceiro ) . '</p>';
 	if ( $categoria ) {
