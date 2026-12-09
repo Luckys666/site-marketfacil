@@ -1518,7 +1518,7 @@ function mf_cupons_html_hub() {
 		},
 		$posts
 	);
-	$descricao = 'Cupons da Marketfacil para quem vende em marketplace: ' . implode( ', ', array_filter( $nomes ) ) . '. Códigos conferidos e com data. Também indicamos contabilidade, advogado, certificado digital e registro de fotos.';
+	$descricao = 'Cupons da Marketfacil para quem vende em marketplace: ' . implode( ', ', array_filter( $nomes ) ) . '. Códigos conferidos e com data.';
 
 	$o  = mf_cupons_head(
 		array(
@@ -1579,7 +1579,7 @@ function mf_cupons_html_hub_parceiros() {
 	list( $ultimo, $modificado ) = mf_cupons_datas( $posts );
 	$titulo    = mf_cupons_com_sufixo( 'Parceiros para vendedores de marketplace' );
 	$h1        = 'Serviços e profissionais que a Marketfacil indica';
-	$descricao = 'Contabilidade, advogado, certificado digital e registro de fotos para quem vende no Mercado Livre e na Shopee: os profissionais e serviços que a Marketfacil indica, com o contato e a data da conferência.';
+	$descricao = 'Contabilidade, advogado, certificado digital e registro de fotos para quem vende no Mercado Livre e na Shopee: os profissionais que a Marketfacil indica.';
 
 	$o  = mf_cupons_head(
 		array(
