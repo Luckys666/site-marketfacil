@@ -178,6 +178,18 @@ Os 5 cupons ficam em `/cupons/{marca}/`. Só a Olist mudou. Os 4 serviços passa
   - O que derruba os posts é o tema Zento: TBT de 660 a 1180 ms, CLS de 0,3 a 0,4 vindo da `<section>`/`<h1>` do cabeçalho, logo sem height e Speed Index de 5 a 10 s.
   - As imagens novas ficam no fim do post, com lazy e width/height. O WordPress põe `fetchpriority="high"` na primeira imagem do conteúdo quando o post não tem outra antes; no `tiny-erp-e-bom` é a imagem nova.
   - Chegar a 90 nos posts exige mexer no tema, o que fica fora deste escopo.
+- **Versão final das artes (mesma noite):**
+  - O Codex refez as 92 imagens: sem data, com o Lucas de camiseta preta e com as cores de cada parceiro.
+  - A troca no lugar (sobrescrever o .webp mantendo o ID, por uma rota temporária no plugin) foi bloqueada pela política de permissões do agente.
+  - Por isso segui o plano B do coordenador:
+    - As artes novas entraram como mídias novas, IDs 2763 a 2854, sempre o ID antigo + 151.
+    - O nome é o do arquivo do site + `-v2` (por exemplo, `como-usar-cupom-joompulse-marketfacil40-v2.webp`).
+    - As 5 mensais usam o nome novo, sem sufixo (`cupom-*-como-aplicar-*.webp`).
+  - O `mf_imagens` das 9 páginas e os 33 blocos dos 24 posts apontam para os IDs novos.
+  - As 7 imagens que tinham saído por causa da data voltaram, e cada página tem de novo 12 ou 8 imagens.
+  - Os 92 anexos antigos (2612 a 2703) ficaram na mídia sem uso, sem exclusão.
+  - Conferido por curl: as 92 URLs servem o mesmo md5 das artes finais, nenhuma página ou post usa mais um anexo antigo, os links de parceria continuam idênticos e os sitemaps listam 60 e 32 imagens novas.
+  - Quando as artes da JoomPulse e do JoomPro com a capivara forem refeitas, a troca no lugar continua bloqueada: o caminho é o mesmo, com nomes `-v3` ou com alguém subindo o arquivo pela mídia.
 - **Reverter:** reenvie o 1.4.0 (sem CTAs) ou esvazie `mf_imagens`. Nos posts, use a revisão anterior.
 
 ## Rodada 6 (09/12/2026, noite): capas v3 com o cupom grande
