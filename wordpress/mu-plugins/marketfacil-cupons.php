@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Marketfacil Cupons
  * Description: Tipo de conteúdo "cupom" em /cupons/{parceiro}/ e hub /cupons/, com modelo leve próprio (sem tema, sem page builder), JSON-LD e sitemap do Rank Math. LUC-588.
- * Version: 1.4.3
+ * Version: 1.4.4
  * Author: Marketfacil
  * Requires PHP: 7.4
  * License: Proprietário
@@ -24,7 +24,7 @@ defined( 'ABSPATH' ) || exit;
 if ( defined( 'MF_CUPONS_VERSION' ) ) {
 	return;
 }
-define( 'MF_CUPONS_VERSION', '1.4.3' );
+define( 'MF_CUPONS_VERSION', '1.4.4' );
 
 /**
  * Campos do cupom. Tipo "json" = string com JSON, validada na gravação.
@@ -570,6 +570,48 @@ function mf_cupons_card( $post_id ) {
 }
 
 /**
+ * Miniatura do card (exibido a 92x92): o tamanho "thumbnail" (150) com o
+ * "medium" (300) no srcset, em vez do arquivo 600x600 inteiro. Só para o card
+ * quadrado (mf_card_id); sem ele, ou sem os tamanhos gerados, devolve null e o
+ * card usa a imagem inteira, como antes.
+ * Retorna array( src, srcset ) ou null.
+ */
+function mf_cupons_card_miniatura( $post_id ) {
+	$id = absint( mf_cupons_campo( $post_id, 'mf_card_id' ) );
+	if ( ! $id ) {
+		return null;
+	}
+	$p = wp_get_attachment_image_src( $id, 'thumbnail' );
+	$m = wp_get_attachment_image_src( $id, 'medium' );
+	if ( ! $p || ! $m || (int) $p[1] !== (int) $p[2] || (int) $m[1] !== (int) $m[2] || (int) $p[1] < 92 ) {
+		return null;
+	}
+	$srcset = esc_url( $p[0] ) . ' ' . (int) $p[1] . 'w';
+	if ( $m[0] !== $p[0] ) {
+		$srcset .= ', ' . esc_url( $m[0] ) . ' ' . (int) $m[1] . 'w';
+	}
+	return array( $p[0], $srcset );
+}
+
+/**
+ * srcset da capa (imagem destacada), para o celular baixar a versão de 768 px
+ * em vez da de 1200. Vazio se o WordPress não tiver os tamanhos.
+ */
+function mf_cupons_capa_srcset( $post_id ) {
+	$id = get_post_thumbnail_id( $post_id );
+	if ( ! $id || ! function_exists( 'wp_get_attachment_image_srcset' ) ) {
+		return '';
+	}
+	$srcset = wp_get_attachment_image_srcset( $id, 'full' );
+	return is_string( $srcset ) ? $srcset : '';
+}
+
+/** Largura da capa na tela: 100% no celular, ~450 px na coluna do computador. */
+function mf_cupons_capa_sizes() {
+	return '(min-width: 900px) 450px, 100vw';
+}
+
+/**
  * Alt e legenda da capa, com o cupom por extenso. Sem código, o alt começa por
  * "Cupom {parceiro}" (é o que se busca no Google Imagens) e diz "sem código" e o
  * link de parceria (ferramenta) ou o serviço. Nunca inventa código.
@@ -825,7 +867,11 @@ function mf_cupons_head( $args ) {
 	// Só a fonte dos títulos é pré-carregada; o texto usa a fonte do sistema.
 	$h .= '<link rel="preload" href="' . esc_url( mf_cupons_fonte_url() ) . '" as="font" type="font/woff2" crossorigin>';
 	if ( ! empty( $args['preload_img'] ) ) {
-		$h .= '<link rel="preload" as="image" href="' . esc_url( $args['preload_img'] ) . '" fetchpriority="high">';
+		$h .= '<link rel="preload" as="image" href="' . esc_url( $args['preload_img'] ) . '"';
+		if ( ! empty( $args['preload_srcset'] ) ) {
+			$h .= ' imagesrcset="' . esc_attr( $args['preload_srcset'] ) . '" imagesizes="' . esc_attr( mf_cupons_capa_sizes() ) . '"';
+		}
+		$h .= ' fetchpriority="high">';
 	}
 	$h .= '<meta name="description" content="' . esc_attr( $args['descricao'] ) . '">';
 	$h .= '<meta name="robots" content="' . ( $args['indexar'] ? 'index,follow,max-snippet:-1,max-image-preview:large' : 'noindex,nofollow' ) . '">';
@@ -905,7 +951,10 @@ function mf_cupons_html_card_parceiro( $p, $carregar = 'lazy' ) {
 	$cat      = mf_cupons_campo( $p->ID, 'mf_categoria' );
 	$card     = mf_cupons_card( $p->ID );
 	$o        = '<li><a class="mf-hc" href="' . esc_url( get_permalink( $p ) ) . '">';
-	if ( $card ) {
+	$mini     = mf_cupons_card_miniatura( $p->ID );
+	if ( $mini ) {
+		$o .= '<img src="' . esc_url( $mini[0] ) . '" srcset="' . esc_attr( $mini[1] ) . '" sizes="92px" width="92" height="92" alt="" loading="' . esc_attr( $carregar ) . '" decoding="async">';
+	} elseif ( $card ) {
 		$o .= '<img src="' . esc_url( $card[0] ) . '" width="92" height="92" alt="" loading="' . esc_attr( $carregar ) . '" decoding="async">';
 	}
 	$o .= '<span class="mf-hc-in"><span class="mf-hc-t">' . esc_html( $parceiro ) . '</span>';
@@ -1003,6 +1052,7 @@ function mf_cupons_html_cupom( $post ) {
 	$descricao = mf_cupons_campo( $id, 'mf_meta_desc' );
 	$descricao = $descricao ? $descricao : wp_trim_words( wp_strip_all_tags( $resposta ), 30, '…' );
 	$logo      = mf_cupons_logo( $id );
+	$capa_srcset = $logo ? mf_cupons_capa_srcset( $id ) : '';
 	$imagens   = mf_cupons_imagens_pagina( $id );
 	$publicado = get_post_time( 'c', true, $post );
 	$modificado = get_post_modified_time( 'c', true, $post );
@@ -1177,6 +1227,7 @@ function mf_cupons_html_cupom( $post ) {
 			'indexar'    => $indexar,
 			'og_tipo'    => 'article',
 			'preload_img' => $logo ? $logo[0] : '',
+			'preload_srcset' => $capa_srcset,
 			'og_imagem'  => ( $logo && $logo[1] >= 600 ) ? $logo[0] : mf_cupons_og_padrao(),
 			'og_alt'     => ( $logo && $logo[1] >= 600 ) ? $txt_img['alt'] : '',
 			'og_largura' => ( $logo && $logo[1] >= 600 ) ? $logo[1] : 0,
@@ -1196,7 +1247,7 @@ function mf_cupons_html_cupom( $post ) {
 	// Caixa do cupom.
 	$o .= '<section class="mf-box" aria-label="' . esc_attr( $codigo ? 'Cupom ' . $parceiro : 'Indicação ' . $parceiro ) . '">';
 	if ( $logo ) {
-		$o .= '<figure class="mf-fig"><img class="mf-capa" src="' . esc_url( $logo[0] ) . '" width="' . (int) $logo[1] . '" height="' . (int) $logo[2] . '" alt="' . esc_attr( $txt_img['alt'] ) . '" fetchpriority="high" decoding="async">';
+		$o .= '<figure class="mf-fig"><img class="mf-capa" src="' . esc_url( $logo[0] ) . '"' . ( $capa_srcset ? ' srcset="' . esc_attr( $capa_srcset ) . '" sizes="' . esc_attr( mf_cupons_capa_sizes() ) . '"' : '' ) . ' width="' . (int) $logo[1] . '" height="' . (int) $logo[2] . '" alt="' . esc_attr( $txt_img['alt'] ) . '" fetchpriority="high" decoding="async">';
 		$o .= '<figcaption>' . esc_html( $txt_img['legenda'] ) . '</figcaption></figure>';
 	}
 	$o .= '<div class="mf-box-in"><div class="mf-box-hd"><div><p class="mf-par">' . esc_html( $parceiro ) . '</p>';

@@ -65,6 +65,7 @@ function get_post_modified_time( $f, $gmt, $p ) { return gmdate( $f, strtotime( 
 function get_post_meta( $id, $k, $s ) { return $GLOBALS['mf_meta'][ $id ][ $k ] ?? ''; }
 function get_post_thumbnail_id( $id ) { return $GLOBALS['mf_meta'][ $id ]['_thumbnail_id'] ?? 0; }
 function wp_get_attachment_image_src( $id, $s ) { return $GLOBALS['mf_anexos'][ $id ] ?? false; }
+function wp_get_attachment_image_srcset( $id, $s ) { $a = $GLOBALS['mf_anexos'][ $id ] ?? false; return $a ? $a[0] . ' ' . $a[1] . 'w' : false; }
 function get_site_icon_url( $s ) { return ''; }
 function get_posts( $a ) {
 	$tipos = (array) ( $a['post_type'] ?? 'cupom' );
