@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Marketfacil Cupons
  * Description: Tipo de conteúdo "cupom" em /cupons/{parceiro}/ e hub /cupons/, com modelo leve próprio (sem tema, sem page builder), JSON-LD e sitemap do Rank Math. LUC-588.
- * Version: 1.4.2
+ * Version: 1.4.3
  * Author: Marketfacil
  * Requires PHP: 7.4
  * License: Proprietário
@@ -24,7 +24,7 @@ defined( 'ABSPATH' ) || exit;
 if ( defined( 'MF_CUPONS_VERSION' ) ) {
 	return;
 }
-define( 'MF_CUPONS_VERSION', '1.4.2' );
+define( 'MF_CUPONS_VERSION', '1.4.3' );
 
 /**
  * Campos do cupom. Tipo "json" = string com JSON, validada na gravação.
@@ -482,7 +482,7 @@ function mf_cupons_cta_imagens( $link, $rel, $codigo, $parceiro, $rotulo ) {
 	if ( $codigo ) {
 		$texto = 'Usar o cupom ' . $codigo . ' na ' . $parceiro;
 	} elseif ( 0 === strpos( $rotulo, 'Ir para' ) ) {
-		$texto = $rotulo . ' pelo link de parceria';
+		$texto = $rotulo . ' com a indicação da Marketfacil';
 	} else {
 		$texto = $rotulo;
 	}
@@ -588,8 +588,8 @@ function mf_cupons_textos_imagem( $parceiro, $codigo, $categoria, $servico ) {
 		);
 	}
 	return array(
-		'alt'     => 'Cupom ' . $parceiro . ': link de parceria da Marketfacil, sem código',
-		'legenda' => $parceiro . ': link de parceria da Marketfacil',
+		'alt'     => 'Cupom ' . $parceiro . ': indicação da Marketfacil, sem código',
+		'legenda' => $parceiro . ': indicação da Marketfacil',
 	);
 }
 
@@ -875,7 +875,7 @@ function mf_cupons_rodape() {
 		'Parceiros que indicamos' => home_url( '/parceiros/' ),
 	);
 	$f  = '<footer class="mf-ft"><div class="mf-ft-in">';
-	$f .= '<div><p class="mf-ft-t">' . mf_cupons_svg( 'brilho' ) . 'Links Rápidos</p><ul class="mf-ft-l">';
+	$f .= '<div><p class="mf-ft-t">' . mf_cupons_svg( 'brilho' ) . 'Acesso rápido</p><ul class="mf-ft-l">';
 	foreach ( $links as $rotulo => $href ) {
 		$f .= '<li><a href="' . esc_url( $href ) . '">' . esc_html( $rotulo ) . '</a></li>';
 	}
@@ -915,7 +915,7 @@ function mf_cupons_html_card_parceiro( $p, $carregar = 'lazy' ) {
 	$o .= '<span class="mf-hc-f">';
 	$o .= $codigo
 		? '<span class="mf-chip">' . esc_html( $codigo ) . '</span>'
-		: '<span class="mf-chip mf-sem">' . esc_html( 'servico' === mf_cupons_campo( $p->ID, 'mf_tipo' ) ? 'Indicação' : 'Oferta pelo link' ) . '</span>';
+		: '<span class="mf-chip mf-sem">' . esc_html( 'servico' === mf_cupons_campo( $p->ID, 'mf_tipo' ) ? 'Indicação' : 'Oferta da indicação' ) . '</span>';
 	$o .= '<span class="mf-hc-b">' . ( $codigo ? 'Ver cupom' : 'Ver detalhes' ) . mf_cupons_svg( 'seta' ) . '</span>';
 	$o .= '</span></span></a></li>';
 	return $o;
@@ -1212,11 +1212,11 @@ function mf_cupons_html_cupom( $post ) {
 		$o .= '<p class="mf-rot">Código do cupom</p><div class="mf-cod"><code id="mf-codigo">' . esc_html( $codigo ) . '</code>';
 		$o .= '<button type="button" class="mf-copiar" data-copiar="' . esc_attr( $codigo ) . '">' . mf_cupons_svg( 'copiar' ) . '<span>Copiar</span></button></div>';
 	} elseif ( $beneficio ) {
-		$o .= '<p class="mf-rot">Sem código: a condição vale pelo link</p><p class="mf-ben">' . esc_html( $beneficio ) . '</p>';
+		$o .= '<p class="mf-rot">Sem código: a condição vale pelo botão abaixo</p><p class="mf-ben">' . esc_html( $beneficio ) . '</p>';
 	} elseif ( 'servico' === mf_cupons_campo( $id, 'mf_tipo' ) ) {
 		$o .= '<p class="mf-rot">Sem cupom: é uma indicação da Marketfacil</p>';
 	} else {
-		$o .= '<p class="mf-rot">Sem código no momento: entre pelo link de parceria</p>';
+		$o .= '<p class="mf-rot">Sem código no momento: acesse pelo botão abaixo</p>';
 	}
 	if ( $a_conf ) {
 		$o .= '<p class="mf-alerta"><strong>Código a confirmar.</strong> Estamos conferindo com o parceiro qual código vale hoje.</p>';
@@ -1224,7 +1224,7 @@ function mf_cupons_html_cupom( $post ) {
 	if ( $link ) {
 		// esc_attr só troca & por &amp; (o navegador desfaz): a URL chega igual ao parceiro.
 		$o .= '<a class="mf-ir" href="' . esc_attr( $link ) . '" rel="' . esc_attr( $rel ) . '" target="_blank">' . esc_html( $rotulo ) . mf_cupons_svg( 'seta' ) . '</a>';
-		$o .= '<p class="mf-nota">Link de parceria. Veja o aviso no fim da página.</p>';
+		$o .= '<p class="mf-nota">Indicação com parceria. Veja o aviso no fim da página.</p>';
 	}
 	$o .= '</div></section>';
 
@@ -1362,7 +1362,7 @@ function mf_cupons_html_cupom( $post ) {
 function mf_cupons_aviso_afiliado() {
 	return apply_filters(
 		'mf_cupons_aviso_afiliado',
-		'<strong>Aviso de parceria:</strong> alguns links desta página são de parceria. Se você contratar por eles ou usar o cupom, a Marketfacil pode receber uma comissão, sem custo extra para você. O desconto, o preço e as regras são definidos pelo parceiro e podem mudar sem aviso; confira no site dele antes de fechar.'
+		'<strong>Aviso de parceria:</strong> alguns botões e imagens desta página levam a parceiros. Se você contratar por eles ou usar o cupom, a Marketfacil pode receber uma comissão, sem custo extra para você. O desconto, o preço e as regras são definidos pelo parceiro e podem mudar sem aviso; confira no site dele antes de fechar.'
 	);
 }
 
@@ -1484,7 +1484,7 @@ function mf_cupons_html_hub() {
 	$o .= '<main class="mf-w">';
 	$o .= '<nav class="mf-bc" aria-label="Trilha"><a href="' . esc_url( $casa ) . '">Início</a> › Cupons</nav>';
 	$o .= '<h1>' . esc_html( $h1 ) . '</h1>';
-	$o .= '<p class="mf-lead" style="margin-top:0">Aqui ficam os cupons da Marketfacil para quem vende em marketplace. Cada página mostra o código, o link do parceiro e a data em que conferimos.</p>';
+	$o .= '<p class="mf-lead" style="margin-top:0">Aqui ficam os cupons da Marketfacil para quem vende em marketplace. Cada página mostra o código, o acesso ao parceiro e a data em que conferimos.</p>';
 	$o .= '<ul class="mf-pills" style="margin-top:18px"><li>' . count( $posts ) . ' cupons</li><li>' . count( $servicos ) . ' serviços indicados</li>';
 	if ( $ultimo ) {
 		$o .= '<li>Conferidos em ' . mf_cupons_time( $ultimo ) . '</li>';
@@ -1545,7 +1545,7 @@ function mf_cupons_html_hub_parceiros() {
 	$o .= '<main class="mf-w">';
 	$o .= '<nav class="mf-bc" aria-label="Trilha"><a href="' . esc_url( $casa ) . '">Início</a> › Parceiros</nav>';
 	$o .= '<h1>' . esc_html( $h1 ) . '</h1>';
-	$o .= '<p class="mf-lead" style="margin-top:0">Profissionais e serviços para quem vende em marketplace, indicados pela Marketfacil. Não há cupom: a indicação é pelo link ou pelo contato de cada página, e cada uma mostra a data em que conferimos.</p>';
+	$o .= '<p class="mf-lead" style="margin-top:0">Profissionais e serviços para quem vende em marketplace, indicados pela Marketfacil. Não há cupom: a indicação é pelo botão ou pelo contato de cada página, e cada uma mostra a data em que conferimos.</p>';
 	$o .= '<ul class="mf-pills" style="margin-top:18px"><li>' . count( $posts ) . ' serviços indicados</li>';
 	if ( $ultimo ) {
 		$o .= '<li>Conferidos em ' . mf_cupons_time( $ultimo ) . '</li>';
