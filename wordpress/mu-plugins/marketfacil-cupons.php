@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Marketfacil Cupons
  * Description: Tipo de conteúdo "cupom" em /cupons/{parceiro}/ e hub /cupons/, com modelo leve próprio (sem tema, sem page builder), JSON-LD e sitemap do Rank Math. LUC-588.
- * Version: 1.4.6
+ * Version: 1.5.0
  * Author: Marketfacil
  * Requires PHP: 7.4
  * License: Proprietário
@@ -24,7 +24,7 @@ defined( 'ABSPATH' ) || exit;
 if ( defined( 'MF_CUPONS_VERSION' ) ) {
 	return;
 }
-define( 'MF_CUPONS_VERSION', '1.4.6' );
+define( 'MF_CUPONS_VERSION', '1.5.0' );
 
 /**
  * Campos do cupom. Tipo "json" = string com JSON, validada na gravação.
@@ -66,6 +66,9 @@ define( 'MF_CUPONS_VERSION', '1.4.6' );
  * mf_slugs_antigos  JSON: ["slug-antigo", ...]. /cupons/{slug-antigo}/ e /parceiros/{slug-antigo}/ respondem 301 para a URL atual.
  * mf_guia_url       Post do blog sobre o mesmo assunto ("Leia o guia completo").
  * mf_guia_titulo    Texto do link para o guia.
+ * mf_cupom_id       (análise) ID do post de cupom do mesmo parceiro. Liga a análise ao cupom nos dois sentidos.
+ * mf_depoimentos    (análise) JSON: {"uso":"...","evento":"...","para_quem":"..."}. Fala do Lucas, nunca inventada.
+ *                   Vazio = o lugar marcado no texto ([mf-depoimento chave]) sai só como comentário HTML.
  * mf_imagens        JSON: [{"id":123,"secao":"passos","alt":"...","legenda":"...","arquivo":"...","mensal":false}, ...].
  *                   secao: lead, resumo, passos, para_quem, faq (no texto) ou galeria (fim da página).
  */
@@ -101,6 +104,8 @@ function mf_cupons_campos() {
 		'mf_guia_url'      => 'url',
 		'mf_guia_titulo'   => 'texto',
 		'mf_imagens'       => 'json',
+		'mf_cupom_id'      => 'inteiro',
+		'mf_depoimentos'   => 'json',
 	);
 }
 
@@ -111,6 +116,11 @@ function mf_cupons_campos() {
 /** Os dois tipos: "cupom" (/cupons/, sistemas com código) e "parceiro" (/parceiros/, serviços sem cupom). */
 function mf_cupons_tipos() {
 	return array( 'cupom', 'parceiro' );
+}
+
+/** Os três tipos com modelo próprio: cupom, parceiro e "analise" (/analises/, páginas "é confiável / vale a pena"). */
+function mf_cupons_tipos_todos() {
+	return array( 'cupom', 'parceiro', 'analise' );
 }
 
 add_action( 'init', 'mf_cupons_registrar' );
@@ -176,8 +186,40 @@ function mf_cupons_registrar() {
 			'menu_icon'   => 'dashicons-groups',
 		)
 	);
+	register_post_type(
+		'analise',
+		array(
+			'labels'              => array(
+				'name'               => 'Análises',
+				'singular_name'      => 'Análise',
+				'add_new'            => 'Adicionar análise',
+				'add_new_item'       => 'Adicionar análise',
+				'edit_item'          => 'Editar análise',
+				'new_item'           => 'Nova análise',
+				'view_item'          => 'Ver análise',
+				'search_items'       => 'Buscar análises',
+				'not_found'          => 'Nenhuma análise encontrada',
+				'not_found_in_trash' => 'Nenhuma análise na lixeira',
+				'all_items'          => 'Todas as análises',
+				'menu_name'          => 'Análises',
+			),
+			'description'         => 'Análises de ferramentas dos parceiros: é confiável, vale a pena, Reclame Aqui e preço.',
+			'public'              => true,
+			'show_in_rest'        => true,
+			'menu_position'       => 22,
+			'supports'            => array( 'title', 'editor', 'excerpt', 'thumbnail', 'revisions', 'custom-fields', 'page-attributes' ),
+			'exclude_from_search' => false,
+			'has_archive'         => 'analises',
+			'rewrite'             => array(
+				'slug'       => 'analises',
+				'with_front' => false,
+			),
+			'rest_base'           => 'analises',
+			'menu_icon'           => 'dashicons-search',
+		)
+	);
 
-	foreach ( mf_cupons_tipos() as $tipo_post ) {
+	foreach ( mf_cupons_tipos_todos() as $tipo_post ) {
 		foreach ( mf_cupons_campos() as $chave => $tipo ) {
 			register_post_meta(
 				$tipo_post,
@@ -289,7 +331,7 @@ function mf_cupons_campo( $post_id, $chave ) {
 add_filter(
 	'rank_math/sitemap/exclude_post_type',
 	function ( $excluir, $tipo ) {
-		return in_array( $tipo, mf_cupons_tipos(), true ) ? false : $excluir;
+		return in_array( $tipo, mf_cupons_tipos_todos(), true ) ? false : $excluir;
 	},
 	10,
 	2
@@ -299,7 +341,7 @@ add_filter(
 add_action(
 	'pre_get_posts',
 	function ( $query ) {
-		if ( ! is_admin() && $query->is_main_query() && $query->is_post_type_archive( mf_cupons_tipos() ) ) {
+		if ( ! is_admin() && $query->is_main_query() && $query->is_post_type_archive( mf_cupons_tipos_todos() ) ) {
 			$query->set( 'posts_per_page', 100 );
 			$query->set( 'orderby', array( 'menu_order' => 'ASC', 'title' => 'ASC' ) );
 		}
@@ -317,12 +359,12 @@ function mf_cupons_slug_antigo() {
 		return;
 	}
 	$caminho = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ), '/' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
-	if ( ! preg_match( '#^(?:cupons|parceiros|cupom)/([a-z0-9-]+)$#', $caminho, $m ) ) {
+	if ( ! preg_match( '#^(?:cupons|parceiros|cupom|analises)/([a-z0-9-]+)$#', $caminho, $m ) ) {
 		return;
 	}
 	$achados = get_posts(
 		array(
-			'post_type'      => mf_cupons_tipos(),
+			'post_type'      => mf_cupons_tipos_todos(),
 			'post_status'    => 'publish',
 			'posts_per_page' => 1,
 			'no_found_rows'  => true,
@@ -344,10 +386,32 @@ function mf_cupons_slug_antigo() {
 add_action( 'template_redirect', 'mf_cupons_renderizar', 99 );
 function mf_cupons_renderizar() {
 	$tipos = mf_cupons_tipos();
+	$todos = mf_cupons_tipos_todos();
 	// Feed de uma página ou dos hubs: 301 para a página (o modelo próprio não gera feed).
-	if ( is_feed() && ( is_singular( $tipos ) || is_post_type_archive( $tipos ) ) ) {
-		$alvo = is_singular( $tipos ) ? get_permalink( get_queried_object_id() ) : get_post_type_archive_link( is_post_type_archive( 'parceiro' ) ? 'parceiro' : 'cupom' );
+	if ( is_feed() && ( is_singular( $todos ) || is_post_type_archive( $todos ) ) ) {
+		if ( is_singular( $todos ) ) {
+			$alvo = get_permalink( get_queried_object_id() );
+		} elseif ( is_post_type_archive( 'parceiro' ) ) {
+			$alvo = get_post_type_archive_link( 'parceiro' );
+		} elseif ( is_post_type_archive( 'analise' ) ) {
+			$alvo = get_post_type_archive_link( 'analise' );
+		} else {
+			$alvo = get_post_type_archive_link( 'cupom' );
+		}
 		wp_safe_redirect( $alvo, 301, 'Marketfacil Cupons' );
+		exit;
+	}
+	if ( is_singular( 'analise' ) ) {
+		$post = get_queried_object();
+		if ( $post instanceof WP_Post ) {
+			mf_cupons_enviar_cabecalhos();
+			echo mf_cupons_html_analise( $post ); // phpcs:ignore WordPress.Security.EscapeOutput -- montado com esc_* e wp_kses_post.
+			exit;
+		}
+	}
+	if ( is_post_type_archive( 'analise' ) ) {
+		mf_cupons_enviar_cabecalhos();
+		echo mf_cupons_html_hub_analises(); // phpcs:ignore WordPress.Security.EscapeOutput
 		exit;
 	}
 	if ( is_singular( $tipos ) ) {
@@ -647,7 +711,7 @@ function mf_cupons_html_secao_imagens( $imagens, $secao, $cta = array(), &$conta
 add_filter(
 	'rank_math/sitemap/urlimages',
 	function ( $imagens, $post_id ) {
-		if ( ! in_array( get_post_type( $post_id ), mf_cupons_tipos(), true ) ) {
+		if ( ! in_array( get_post_type( $post_id ), mf_cupons_tipos_todos(), true ) ) {
 			return $imagens;
 		}
 		$imagens = is_array( $imagens ) ? $imagens : array();
@@ -893,6 +957,15 @@ function mf_cupons_css() {
 		'.mf-hc-f{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}.mf-chip.mf-sem{border-style:solid;border-color:var(--bd);background:var(--bg);color:var(--mu);letter-spacing:0;font-weight:700}',
 		'.mf-hc-b{display:inline-flex;align-items:center;gap:4px;padding:7px 12px;border-radius:100px;background:var(--ac);color:#fff;font:800 14px/1 var(--ft);transition:background .2s}.mf-hc-b svg{width:15px;height:15px}.mf-hc:hover .mf-hc-b{background:var(--acd)}',
 		'.mf-pills{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}.mf-pills li{margin:0;padding:7px 14px;border:1px solid var(--bd2);border-radius:100px;background:var(--bx);font:700 14px/1.2 var(--ft)}',
+		// Análises (/analises/).
+		'.mf-disc{margin:0 0 18px;padding:12px 16px;border:1px solid #F5D98A;border-radius:16px;background:var(--wab);color:var(--wa);font-size:15px;line-height:1.55}',
+		'.mf-tldr{margin:18px 0 0;padding:18px 20px;border-left:5px solid var(--ac);border-radius:6px 20px 20px 6px;background:var(--bx);box-shadow:var(--sh);font-size:17.5px;line-height:1.7}.mf-tldr strong:first-child{display:block;margin-bottom:4px;font:800 13px/1.2 var(--ft);letter-spacing:.09em;text-transform:uppercase;color:var(--ac)}',
+		'.mf-art ul,.mf-art ol{padding-left:22px}.mf-art li{margin:8px 0}.mf-art blockquote{margin:18px 0;padding:4px 0 4px 18px;border-left:4px solid var(--bd2);color:#3d3a46}',
+		'.mf-pc{display:grid;gap:14px}@media(min-width:720px){.mf-pc{grid-template-columns:1fr 1fr}}.mf-pc>div{padding:6px 20px 8px;background:var(--bx);border:1px solid var(--bd);border-radius:22px;box-shadow:var(--sh)}.mf-pc h3{margin-top:16px}',
+		'.mf-fonte{font-size:14px;line-height:1.5;color:var(--mu)}',
+		'.mf-dep{margin:22px 0;padding:18px 20px;border-radius:20px;background:var(--acl);border:1px solid var(--bd2)}.mf-dep p{margin:0;font-size:17px}.mf-dep footer{margin-top:10px;font:700 14px/1.3 var(--ft);color:var(--mu)}',
+		'.mf-mini{margin:26px 0;padding:18px 20px;background:var(--bx);border:2px dashed var(--ac);border-radius:22px}.mf-mini p{margin:0 0 10px}.mf-mini .mf-ir{margin-top:12px}',
+		'.mf-al{list-style:none;margin:0;padding:0;display:grid;gap:12px}.mf-al li{margin:0}.mf-al a{display:block;padding:16px 18px;background:var(--bx);border:1px solid var(--bd);border-radius:20px;box-shadow:var(--sh);color:var(--tx);text-decoration:none;transition:border-color .2s,transform .2s}.mf-al a:hover{border-color:var(--bd2);transform:translateY(-2px)}.mf-al strong{display:block;font:800 18px/1.3 var(--ft);color:var(--ac)}.mf-al span{display:block;margin-top:4px;font-size:15px;line-height:1.5;color:var(--mu)}',
 		// Rodapé no formato do tema.
 		'.mf-ft{margin-top:64px;padding:44px 16px 30px;border-top:1px solid var(--bd)}',
 		'.mf-ft-in{max-width:1190px;margin:0 auto;display:grid;gap:30px}@media(min-width:720px){.mf-ft-in{grid-template-columns:1fr 1fr}}',
@@ -959,7 +1032,7 @@ function mf_cupons_cabecalho() {
 	$h .= '<details class="mf-menu"><summary class="mf-ic" aria-label="Menu">' . mf_cupons_svg( 'menu' ) . '</summary><nav class="mf-pn" aria-label="Menu principal">';
 	$h .= '<span class="mf-pg">Calculadoras</span><ul>' . $lista( $m['calculadoras'] ) . '</ul>';
 	$h .= '<span class="mf-pg">Marketplaces</span><ul>' . $lista( $m['marketplaces'] ) . '</ul>';
-	$h .= '<span class="mf-pg">Mais</span><ul>' . $lista( $m['soltos'] ) . $lista( array( 'Parceiros que indicamos' => home_url( '/parceiros/' ) ) ) . '</ul>';
+	$h .= '<span class="mf-pg">Mais</span><ul>' . $lista( $m['soltos'] ) . $lista( array( 'Parceiros que indicamos' => home_url( '/parceiros/' ), 'Análises de ferramentas' => home_url( '/analises/' ) ) ) . '</ul>';
 	$h .= '<div class="mf-bts">';
 	foreach ( $m['botoes'] as $rotulo => $href ) {
 		$h .= '<a href="' . esc_url( $href ) . '">' . esc_html( $rotulo ) . '</a>';
@@ -1029,6 +1102,7 @@ function mf_cupons_rodape() {
 		'Termos de Uso'           => home_url( '/termos-de-uso/' ),
 		'Cupons de desconto'      => home_url( '/cupons/' ),
 		'Parceiros que indicamos' => home_url( '/parceiros/' ),
+		'Análises de ferramentas' => home_url( '/analises/' ),
 	);
 	$f  = '<footer class="mf-ft"><div class="mf-ft-in">';
 	$f .= '<div><p class="mf-ft-t">' . mf_cupons_svg( 'brilho' ) . 'Acesso rápido</p><ul class="mf-ft-l">';
@@ -1403,6 +1477,9 @@ function mf_cupons_html_cupom( $post ) {
 	if ( $guia_url ) {
 		$o .= '<p class="mf-guia">' . mf_cupons_svg( 'livro' ) . '<span>Leia o guia completo: <a href="' . esc_url( $guia_url ) . '">' . esc_html( $guia_tit ? $guia_tit : $guia_url ) . '</a></span></p>';
 	}
+	foreach ( mf_cupons_analises_do_cupom( $id ) as $analise ) {
+		$o .= '<p class="mf-guia">' . mf_cupons_svg( 'escudo' ) . '<span>Antes de assinar: <a href="' . esc_url( get_permalink( $analise ) ) . '">' . esc_html( mf_cupons_h1( $analise->ID ) ) . '</a></span></p>';
+	}
 	$o .= mf_cupons_html_secao_imagens( $imagens, 'lead', $cta_img, $n_img );
 
 	if ( $resumo || $link ) {
@@ -1665,6 +1742,12 @@ function mf_cupons_html_hub() {
 	if ( $servicos ) {
 		$o .= '<h2>Serviços que indicamos (sem cupom)</h2>' . mf_cupons_hub_grade( $servicos );
 		$o .= '<p class="mf-links-hub"><a href="' . esc_url( home_url( '/parceiros/' ) ) . '">Ver todos os serviços e profissionais que indicamos</a></p>';
+	}
+
+	$analises = mf_cupons_lista( 'analise' );
+	if ( $analises ) {
+		$o .= '<h2>Análises: é confiável? Vale a pena?</h2>' . mf_cupons_html_lista_analises( $analises );
+		$o .= '<p class="mf-links-hub"><a href="' . esc_url( home_url( '/analises/' ) ) . '">Ver todas as análises</a></p>';
 	}
 
 	$com_codigo = array_filter(
@@ -2080,8 +2163,9 @@ function mf_cupons_indexnow( $urls ) {
 // Cupom ou parceiro novo publicado: hub e sitemap já o incluem sozinhos (consulta sem lista fixa); aqui vai o IndexNow.
 add_action( 'transition_post_status', 'mf_cupons_ao_publicar', 10, 3 );
 function mf_cupons_ao_publicar( $novo, $antigo, $post ) {
-	if ( 'publish' === $novo && 'publish' !== $antigo && in_array( $post->post_type, mf_cupons_tipos(), true ) ) {
-		$lista = array( get_permalink( $post ), home_url( 'parceiro' === $post->post_type ? '/parceiros/' : '/cupons/' ) );
+	if ( 'publish' === $novo && 'publish' !== $antigo && in_array( $post->post_type, mf_cupons_tipos_todos(), true ) ) {
+		$hubs  = array( 'parceiro' => '/parceiros/', 'analise' => '/analises/' );
+		$lista = array( get_permalink( $post ), home_url( $hubs[ $post->post_type ] ?? '/cupons/' ) );
 		if ( function_exists( 'wp_schedule_single_event' ) ) {
 			wp_schedule_single_event( time() + 60, 'mf_cupons_indexnow_evento', array( $lista ) );
 		} else {
@@ -2314,4 +2398,345 @@ function mf_cupons_conferir_agora() {
 	}
 	wp_safe_redirect( admin_url( 'edit.php?post_type=cupom&page=mf-cupons-mapa&mf_conferido=1' ) );
 	exit;
+}
+
+/* ------------------------------------------------------------------ */
+/* Análises (/analises/{marca}-e-confiavel/): "é confiável", "vale a pena" */
+/* ------------------------------------------------------------------ */
+
+/** Análises publicadas ligadas a um cupom (campo mf_cupom_id da análise). */
+function mf_cupons_analises_do_cupom( $cupom_id ) {
+	return get_posts(
+		array(
+			'post_type'      => 'analise',
+			'post_status'    => 'publish',
+			'posts_per_page' => 5,
+			'no_found_rows'  => true,
+			'meta_key'       => 'mf_cupom_id', // phpcs:ignore WordPress.DB.SlowDBQuery
+			'meta_value'     => (string) absint( $cupom_id ), // phpcs:ignore WordPress.DB.SlowDBQuery
+		)
+	);
+}
+
+/** Lista de análises (hubs): título como link e a meta description embaixo. */
+function mf_cupons_html_lista_analises( $analises ) {
+	$o = '<ul class="mf-al">';
+	foreach ( $analises as $a ) {
+		$o .= '<li><a href="' . esc_url( get_permalink( $a ) ) . '"><strong>' . esc_html( mf_cupons_h1( $a->ID ) ) . '</strong>';
+		$desc = mf_cupons_campo( $a->ID, 'mf_meta_desc' );
+		if ( $desc ) {
+			$o .= '<span>' . esc_html( $desc ) . '</span>';
+		}
+		$o .= '</a></li>';
+	}
+	return $o . '</ul>';
+}
+
+/**
+ * Troca as marcas do texto da análise:
+ * [mf-depoimento chave]  fala do Lucas (mf_depoimentos); vazio = só um comentário HTML marcando o lugar.
+ * [mf-imagem ID]         figura do campo mf_imagens, com o link de parceria.
+ * [mf-cta]               botão com o link de parceria.
+ * [mf-cupom]             caixa com o código e o link para a página do cupom.
+ */
+function mf_cupons_marcas_analise( $html, $ctx ) {
+	return preg_replace_callback(
+		'/\[mf-(depoimento|imagem|cta|cupom)(?:\s+([a-z0-9_]+))?\]/',
+		function ( $m ) use ( $ctx ) {
+			$arg = isset( $m[2] ) ? $m[2] : '';
+			switch ( $m[1] ) {
+				case 'depoimento':
+					$fala = isset( $ctx['depoimentos'][ $arg ] ) && is_string( $ctx['depoimentos'][ $arg ] ) ? trim( $ctx['depoimentos'][ $arg ] ) : '';
+					if ( '' === $fala ) {
+						return '<!-- mf-depoimento:' . esc_html( $arg ) . ' (vazio: preencher mf_depoimentos.' . esc_html( $arg ) . ' com a fala do Lucas) -->';
+					}
+					return '<blockquote class="mf-dep" data-depoimento="' . esc_attr( $arg ) . '"><p>' . mf_cupons_texto( $fala ) . '</p><footer>Lucas Sertori, fundador da Marketfacil</footer></blockquote>';
+				case 'imagem':
+					foreach ( $ctx['imagens'] as $img ) {
+						if ( (string) $img['id'] === $arg ) {
+							return mf_cupons_html_figura( $img, '(max-width: 620px) 92vw, 560px', 'mf-fx', $ctx['cta'] );
+						}
+					}
+					return '';
+				case 'cta':
+					return mf_cupons_html_cta( $ctx['cta'] );
+				case 'cupom':
+					if ( ! $ctx['cupom'] ) {
+						return '';
+					}
+					$c   = $ctx['cupom'];
+					$cod = mf_cupons_campo( $c->ID, 'mf_codigo' );
+					$o   = '<aside class="mf-mini" aria-label="Cupom ' . esc_attr( $ctx['parceiro'] ) . '">';
+					$o  .= '<p class="mf-rot">' . esc_html( $cod ? 'Cupom ' . $ctx['parceiro'] . ' da Marketfacil' : 'Indicação da Marketfacil' ) . '</p>';
+					if ( $cod ) {
+						$o .= '<div class="mf-cod"><code>' . esc_html( $cod ) . '</code><button type="button" class="mf-copiar" data-copiar="' . esc_attr( $cod ) . '">' . mf_cupons_svg( 'copiar' ) . '<span>Copiar</span></button></div>';
+					}
+					$o .= '<p style="margin-top:12px">Como aplicar, o teste grátis e a data da última conferência: <a href="' . esc_url( get_permalink( $c ) ) . '">' . esc_html( mf_cupons_h1( $c->ID ) ) . '</a>.</p>';
+					if ( $ctx['cta'] ) {
+						$o .= '<a class="mf-ir" href="' . esc_attr( $ctx['cta']['link'] ) . '" rel="' . esc_attr( $ctx['cta']['rel'] ) . '" target="_blank">' . esc_html( $ctx['cta']['texto'] ) . mf_cupons_svg( 'seta' ) . '</a>';
+					}
+					return $o . '</aside>';
+			}
+			return '';
+		},
+		$html
+	);
+}
+
+function mf_cupons_html_analise( $post ) {
+	$id         = $post->ID;
+	$url        = get_permalink( $post );
+	$casa       = home_url( '/' );
+	$parceiro   = mf_cupons_campo( $id, 'mf_parceiro' );
+	$parceiro   = $parceiro ? $parceiro : get_the_title( $post );
+	$conferido  = mf_cupons_campo( $id, 'mf_conferido_em' );
+	$link       = mf_cupons_campo( $id, 'mf_link' );
+	$link       = mf_cupons_link_ok( $link ) ? $link : '';
+	$site       = mf_cupons_campo( $id, 'mf_site' );
+	$sameas     = mf_cupons_campo( $id, 'mf_sameas' );
+	$resposta   = mf_cupons_campo( $id, 'mf_resposta' );
+	$resumo     = mf_cupons_campo( $id, 'mf_resumo' );
+	$faq        = mf_cupons_campo( $id, 'mf_faq' );
+	$historico  = mf_cupons_campo( $id, 'mf_historico' );
+	$h1         = mf_cupons_h1( $id );
+	$titulo     = mf_cupons_titulo( $id );
+	$descricao  = mf_cupons_campo( $id, 'mf_meta_desc' );
+	$descricao  = $descricao ? $descricao : wp_trim_words( wp_strip_all_tags( $resposta ), 30, '…' );
+	$capa       = mf_cupons_logo( $id );
+	$imagens    = mf_cupons_imagens_pagina( $id );
+	$publicado  = get_post_time( 'c', true, $post );
+	$modificado = get_post_modified_time( 'c', true, $post );
+	$indexar    = 'publish' === $post->post_status;
+	$rel        = 'sponsored nofollow noopener';
+	$cupom      = get_post( absint( mf_cupons_campo( $id, 'mf_cupom_id' ) ) );
+	$cupom      = ( $cupom instanceof WP_Post && 'publish' === $cupom->post_status && in_array( $cupom->post_type, mf_cupons_tipos(), true ) ) ? $cupom : null;
+	$codigo     = $cupom ? mf_cupons_campo( $cupom->ID, 'mf_codigo' ) : '';
+	$cta        = mf_cupons_cta_imagens( $link, $rel, $codigo, $parceiro, 'Ir para a ' . $parceiro );
+	$hub_url    = home_url( '/analises/' );
+	$capa_alt   = $capa ? (string) get_post_meta( get_post_thumbnail_id( $id ), '_wp_attachment_image_alt', true ) : '';
+
+	// JSON-LD: Article + WebPage + FAQPage + BreadcrumbList + Organization. Sem Review, nota ou Product.
+	$grafo   = mf_cupons_entidades_marketfacil();
+	$org_par = array(
+		'@type' => 'Organization',
+		'@id'   => $url . '#parceiro',
+		'name'  => $parceiro,
+	);
+	if ( $site ) {
+		$org_par['url'] = $site;
+	}
+	$org_same = array_values( array_unique( array_filter( array_merge( $site ? array( $site ) : array(), (array) $sameas ), 'is_string' ) ) );
+	if ( $org_same ) {
+		$org_par['sameAs'] = $org_same;
+	}
+	$grafo[] = apply_filters( 'mf_cupons_analise_org_parceiro', $org_par, $id );
+
+	$pagina = array(
+		'@type'         => 'WebPage',
+		'@id'           => $url . '#webpage',
+		'url'           => $url,
+		'name'          => $h1,
+		'description'   => $descricao,
+		'inLanguage'    => 'pt-BR',
+		'datePublished' => $publicado,
+		'dateModified'  => $modificado,
+		'isPartOf'      => array( '@id' => $casa . '#website' ),
+		'about'         => array( '@id' => $url . '#parceiro' ),
+		'breadcrumb'    => array( '@id' => $url . '#breadcrumb' ),
+		'mainEntity'    => array( '@id' => $url . '#artigo' ),
+	);
+	if ( $conferido ) {
+		$pagina['lastReviewed'] = $conferido;
+	}
+	$artigo = array(
+		'@type'            => 'Article',
+		'@id'              => $url . '#artigo',
+		'headline'         => $h1,
+		'description'      => $descricao,
+		'inLanguage'       => 'pt-BR',
+		'datePublished'    => $publicado,
+		'dateModified'     => $modificado,
+		'author'           => array( '@id' => $casa . '#lucas' ),
+		'publisher'        => array( '@id' => $casa . '#organization' ),
+		'about'            => array( '@id' => $url . '#parceiro' ),
+		'mainEntityOfPage' => array( '@id' => $url . '#webpage' ),
+		'isPartOf'         => array( '@id' => $url . '#webpage' ),
+	);
+	if ( $capa ) {
+		$grafo[] = array(
+			'@type'              => 'ImageObject',
+			'@id'                => $url . '#capa',
+			'url'                => $capa[0],
+			'contentUrl'         => $capa[0],
+			'width'              => $capa[1],
+			'height'             => $capa[2],
+			'encodingFormat'     => 'image/webp',
+			'caption'            => $capa_alt,
+			'inLanguage'         => 'pt-BR',
+			'creditText'         => 'Marketfacil',
+			'copyrightNotice'    => '© Marketfacil',
+			'creator'            => array( '@id' => $casa . '#organization' ),
+			'license'            => $casa . 'termos-de-uso/',
+			'acquireLicensePage' => $casa . 'contato/',
+		);
+		$pagina['primaryImageOfPage'] = array( '@id' => $url . '#capa' );
+		$pagina['image']              = array( '@id' => $url . '#capa' );
+		$artigo['image']              = array( '@id' => $url . '#capa' );
+	}
+	$grafo[] = $pagina;
+	$grafo[] = $artigo;
+	if ( $faq ) {
+		$perguntas = array();
+		foreach ( $faq as $item ) {
+			if ( empty( $item['p'] ) || empty( $item['r'] ) ) {
+				continue;
+			}
+			$perguntas[] = array(
+				'@type'          => 'Question',
+				'name'           => wp_strip_all_tags( $item['p'] ),
+				'acceptedAnswer' => array(
+					'@type' => 'Answer',
+					'text'  => wp_strip_all_tags( $item['r'] ),
+				),
+			);
+		}
+		if ( $perguntas ) {
+			$grafo[] = array(
+				'@type'      => 'FAQPage',
+				'@id'        => $url . '#faq',
+				'mainEntity' => $perguntas,
+			);
+		}
+	}
+	$grafo[] = array(
+		'@type'           => 'BreadcrumbList',
+		'@id'             => $url . '#breadcrumb',
+		'itemListElement' => array(
+			array( '@type' => 'ListItem', 'position' => 1, 'name' => 'Início', 'item' => $casa ),
+			array( '@type' => 'ListItem', 'position' => 2, 'name' => 'Análises', 'item' => $hub_url ),
+			array( '@type' => 'ListItem', 'position' => 3, 'name' => $parceiro ),
+		),
+	);
+
+	$o = mf_cupons_head(
+		array(
+			'titulo'     => $titulo,
+			'descricao'  => $descricao,
+			'url'        => $url,
+			'indexar'    => $indexar,
+			'og_tipo'    => 'article',
+			'og_imagem'  => ( $capa && $capa[1] >= 600 ) ? $capa[0] : mf_cupons_og_padrao(),
+			'og_alt'     => ( $capa && $capa[1] >= 600 ) ? $capa_alt : '',
+			'og_largura' => ( $capa && $capa[1] >= 600 ) ? $capa[1] : 0,
+			'og_altura'  => ( $capa && $capa[1] >= 600 ) ? $capa[2] : 0,
+			'modificado' => $modificado,
+			'json_ld'    => array(
+				'@context' => 'https://schema.org',
+				'@graph'   => $grafo,
+			),
+		)
+	);
+
+	$o .= '<main class="mf-w"><article class="mf-art">';
+	$o .= '<nav class="mf-bc" aria-label="Trilha"><a href="' . esc_url( $casa ) . '">Início</a> › <a href="' . esc_url( $hub_url ) . '">Análises</a> › ' . esc_html( $parceiro ) . '</nav>';
+	$o .= '<h1>' . esc_html( $h1 ) . '</h1>';
+	$o .= '<p class="mf-meta"><span>' . mf_cupons_svg( 'relogio' ) . 'Por <a href="' . esc_url( home_url( '/quem-somos/' ) ) . '">Lucas Sertori</a></span><span>Atualizado em ' . mf_cupons_time( get_post_modified_time( 'Y-m-d', false, $post ) ) . '</span>';
+	if ( $conferido ) {
+		$o .= '<span>' . mf_cupons_svg( 'escudo' ) . 'Dados conferidos em ' . mf_cupons_time( $conferido ) . '</span>';
+	}
+	$o .= '</p>';
+	// Aviso de parceria visível logo no começo.
+	$o .= '<p class="mf-disc"><strong>A Marketfacil é parceira da ' . esc_html( $parceiro ) . ' e pode receber comissão</strong> se você assinar pela nossa indicação ou usar o nosso cupom. O preço para você não muda. Os pontos fracos estão nesta página do mesmo jeito que os fortes.</p>';
+	if ( $resposta ) {
+		$o .= '<div class="mf-tldr"><strong>Resposta curta</strong>' . mf_cupons_texto( $resposta ) . '</div>';
+	}
+	if ( $resumo ) {
+		$o .= '<h2>Ficha rápida</h2><div class="mf-card"><table><tbody>';
+		foreach ( $resumo as $linha ) {
+			if ( is_array( $linha ) && count( $linha ) >= 2 ) {
+				$o .= '<tr><th scope="row">' . esc_html( $linha[0] ) . '</th><td>' . mf_cupons_texto( $linha[1] ) . '</td></tr>';
+			}
+		}
+		$o .= '</tbody></table></div>';
+	}
+
+	// Corpo: HTML do editor, sem os filtros do tema (nada de wptexturize), limpo com wp_kses_post.
+	$ctx = array(
+		'depoimentos' => mf_cupons_campo( $id, 'mf_depoimentos' ),
+		'imagens'     => $imagens,
+		'cta'         => $cta,
+		'cupom'       => $cupom,
+		'parceiro'    => $parceiro,
+	);
+	$o .= mf_cupons_marcas_analise( wp_kses_post( (string) $post->post_content ), $ctx );
+
+	if ( $faq ) {
+		$o .= '<h2>Perguntas frequentes</h2><div class="mf-faq">';
+		foreach ( $faq as $item ) {
+			if ( ! empty( $item['p'] ) && ! empty( $item['r'] ) ) {
+				$o .= '<details><summary>' . esc_html( $item['p'] ) . '</summary><p>' . mf_cupons_texto( $item['r'] ) . '</p></details>';
+			}
+		}
+		$o .= '</div>';
+	}
+
+	$o .= '<h2>Quem escreve e histórico</h2><section class="mf-card mf-autor" aria-label="Autoria"><span class="mf-av" aria-hidden="true">LS</span><div>';
+	$o .= '<p>Por <strong>Lucas Sertori</strong>, da <a href="' . esc_url( home_url( '/quem-somos/' ) ) . '">Marketfacil</a>. A Marketfacil ensina a vender no Mercado Livre e na Shopee. É parceira da ' . esc_html( $parceiro ) . ' e usa a ferramenta.</p>';
+	$o .= '<p class="mf-meta"><span>' . mf_cupons_svg( 'relogio' ) . 'Publicado em ' . mf_cupons_time( get_post_time( 'Y-m-d', false, $post ) ) . '</span><span>Atualizado em ' . mf_cupons_time( get_post_modified_time( 'Y-m-d', false, $post ) ) . '</span></p>';
+	if ( $historico ) {
+		$o .= '<ul>';
+		foreach ( $historico as $item ) {
+			if ( ! empty( $item['texto'] ) ) {
+				$o .= '<li>' . ( ! empty( $item['data'] ) ? '<strong>' . esc_html( mf_cupons_data_br( $item['data'] ) ) . ':</strong> ' : '' ) . mf_cupons_texto( $item['texto'] ) . '</li>';
+			}
+		}
+		$o .= '</ul>';
+	}
+	$o .= '</div></section>';
+
+	$o .= '<p class="mf-links-hub">';
+	if ( $cupom ) {
+		$o .= '<a href="' . esc_url( get_permalink( $cupom ) ) . '">' . esc_html( mf_cupons_h1( $cupom->ID ) ) . '</a>';
+	}
+	$o .= '<a href="' . esc_url( $hub_url ) . '">Outras análises</a><a href="' . esc_url( home_url( '/cupons/' ) ) . '">Todos os cupons</a></p>';
+	$o .= '<p class="mf-aviso">' . mf_cupons_texto( mf_cupons_aviso_afiliado() ) . '</p>';
+	$o .= '</article></main>' . mf_cupons_rodape();
+	if ( $codigo ) {
+		$o .= mf_cupons_script_copiar();
+	}
+	return $o . '</body></html>';
+}
+
+function mf_cupons_html_hub_analises() {
+	$casa      = home_url( '/' );
+	$url       = home_url( '/analises/' );
+	$posts     = mf_cupons_lista( 'analise' );
+	list( $ultimo, $modificado ) = mf_cupons_datas( $posts );
+	$titulo    = mf_cupons_com_sufixo( 'Análises: ferramentas para vendedores' );
+	$h1        = 'Análises de ferramentas para quem vende em marketplace';
+	$descricao = 'É confiável? Vale a pena? Análises das ferramentas que a Marketfacil indica, com Reclame Aqui, preço, prós e contras e para quem não vale, sempre com fonte e data.';
+
+	$o  = mf_cupons_head(
+		array(
+			'titulo'     => $titulo,
+			'descricao'  => $descricao,
+			'url'        => $url,
+			'indexar'    => true,
+			'og_tipo'    => 'website',
+			'og_imagem'  => mf_cupons_og_padrao(),
+			'modificado' => $modificado,
+			'json_ld'    => mf_cupons_hub_grafo( $url, $h1, $descricao, $posts, 'Análises', $modificado ),
+		)
+	);
+	$o .= '<main class="mf-w">';
+	$o .= '<nav class="mf-bc" aria-label="Trilha"><a href="' . esc_url( $casa ) . '">Início</a> › Análises</nav>';
+	$o .= '<h1>' . esc_html( $h1 ) . '</h1>';
+	$o .= '<p class="mf-lead" style="margin-top:0">Antes de assinar uma ferramenta, a dúvida é se ela é confiável e se vale o preço. Aqui a Marketfacil responde com o que dá para conferir: Reclame Aqui, preço, prós e contras, e para quem a ferramenta não serve. Somos parceiros dessas empresas e dizemos isso em cada página.</p>';
+	if ( $posts ) {
+		$o .= '<h2>Análises publicadas</h2>' . mf_cupons_html_lista_analises( $posts );
+	}
+	$o .= '<p class="mf-links-hub"><a href="' . esc_url( home_url( '/cupons/' ) ) . '">Ver os cupons</a><a href="' . esc_url( home_url( '/parceiros/' ) ) . '">Ver os serviços que indicamos</a></p>';
+	$o .= '<p class="mf-aviso">' . mf_cupons_texto( mf_cupons_aviso_afiliado() ) . '</p>';
+	$o .= '</main>' . mf_cupons_rodape() . '</body></html>';
+	return $o;
 }
