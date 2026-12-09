@@ -1,0 +1,123 @@
+<?php
+/**
+ * Renderiza as páginas de cupom fora do WordPress, com stubs mínimos, para
+ * pegar erro de PHP e medir no Lighthouse antes de subir.
+ *
+ * Uso: php wordpress/tests/renderizar-local.php <pasta-de-saida> [url-base]
+ * Saída: <pasta>/cupons/index.html e <pasta>/cupons/{slug}/index.html,
+ * com as artes copiadas de wordpress/conteudo/artes/ (se existirem).
+ */
+
+error_reporting( E_ALL );
+ini_set( 'display_errors', '1' );
+set_error_handler(
+	function ( $n, $msg, $file, $line ) {
+		fwrite( STDERR, "ERRO PHP: $msg em $file:$line\n" );
+		exit( 1 );
+	}
+);
+
+define( 'ABSPATH', __DIR__ );
+$saida = rtrim( $argv[1] ?? __DIR__ . '/../../test-env/cupons-render', '/\\' );
+$BASE  = rtrim( $argv[2] ?? 'http://localhost:8765', '/' );
+$RAIZ  = dirname( __DIR__ );
+
+class WP_Post {
+	public $ID; public $post_status = 'publish'; public $post_name; public $post_title; public $menu_order = 0;
+	public $post_date_gmt = '2026-12-09 12:00:00'; public $post_modified_gmt = '2026-12-09 12:00:00';
+}
+
+$GLOBALS['mf_posts'] = array();
+$GLOBALS['mf_meta']  = array();
+$GLOBALS['mf_anexos'] = array();
+$GLOBALS['mf_hooks'] = array();
+
+function add_action( $h, $cb, $p = 10, $a = 1 ) { $GLOBALS['mf_hooks'][ $h ][] = $cb; }
+function add_filter( $h, $cb, $p = 10, $a = 1 ) { $GLOBALS['mf_hooks'][ $h ][] = $cb; }
+function apply_filters( $h, $v ) { $args = func_get_args(); array_shift( $args ); foreach ( $GLOBALS['mf_hooks'][ $h ] ?? array() as $cb ) { $args[0] = call_user_func_array( $cb, $args ); } return $args[0]; }
+function register_post_type( $t, $a ) {}
+function register_post_meta( $t, $k, $a ) { $GLOBALS['mf_san'][ $k ] = $a['sanitize_callback']; }
+function get_option( $k ) { return MF_CUPONS_VERSION; }
+function update_option( $k, $v, $a = null ) {}
+function flush_rewrite_rules( $h = true ) {}
+function wp_unslash( $v ) { return is_string( $v ) ? stripslashes( $v ) : $v; }
+function sanitize_text_field( $v ) { return trim( preg_replace( '/[\r\n\t ]+/', ' ', strip_tags( $v ) ) ); }
+function wp_json_encode( $d, $f = 0 ) { return json_encode( $d, $f ); }
+function absint( $v ) { return abs( (int) $v ); }
+function esc_html( $v ) { return htmlspecialchars( (string) $v, ENT_QUOTES, 'UTF-8' ); }
+function esc_attr( $v ) { return htmlspecialchars( (string) $v, ENT_QUOTES, 'UTF-8' ); }
+function esc_url( $v ) { return htmlspecialchars( (string) $v, ENT_QUOTES, 'UTF-8' ); }
+function wp_strip_all_tags( $v ) { return trim( strip_tags( (string) $v ) ); }
+function wp_kses( $v, $tags ) { return strip_tags( (string) $v, '<' . implode( '><', array_keys( $tags ) ) . '>' ); }
+function wp_trim_words( $t, $n = 55, $m = '…' ) { $w = preg_split( '/\s+/', trim( $t ) ); return count( $w ) > $n ? implode( ' ', array_slice( $w, 0, $n ) ) . $m : $t; }
+function current_user_can( $c ) { return true; }
+function is_admin() { return false; }
+function status_header( $c ) {}
+function home_url( $p = '' ) { global $BASE; return $BASE . $p; }
+function get_permalink( $p ) { return home_url( '/cupons/' . $p->post_name . '/' ); }
+function get_the_title( $p ) { return $p->post_title; }
+function get_post_time( $f, $gmt, $p ) { return gmdate( $f, strtotime( $p->post_date_gmt ) ); }
+function get_post_modified_time( $f, $gmt, $p ) { return gmdate( $f, strtotime( $p->post_modified_gmt ) ); }
+function get_post_meta( $id, $k, $s ) { return $GLOBALS['mf_meta'][ $id ][ $k ] ?? ''; }
+function get_post_thumbnail_id( $id ) { return $GLOBALS['mf_meta'][ $id ]['_thumbnail_id'] ?? 0; }
+function wp_get_attachment_image_src( $id, $s ) { return $GLOBALS['mf_anexos'][ $id ] ?? false; }
+function get_site_icon_url( $s ) { return ''; }
+function get_posts( $a ) {
+	$r = array_values( array_filter( $GLOBALS['mf_posts'], function ( $p ) use ( $a ) { return ! in_array( $p->ID, $a['post__not_in'] ?? array(), true ); } ) );
+	usort( $r, function ( $x, $y ) { return $x->menu_order <=> $y->menu_order; } );
+	return array_slice( $r, 0, $a['posts_per_page'] );
+}
+
+require $RAIZ . '/mu-plugins/marketfacil-cupons.php';
+mf_cupons_registrar();
+
+$artes  = $RAIZ . '/conteudo/artes';
+$dados  = json_decode( file_get_contents( $RAIZ . '/conteudo/cupons.json' ), true );
+is_dir( $saida . '/cupons/img' ) || mkdir( $saida . '/cupons/img', 0777, true );
+$id = 100;
+foreach ( $dados as $c ) {
+	$p = new WP_Post();
+	$p->ID = ++$id; $p->post_name = $c['slug']; $p->post_title = $c['title']; $p->menu_order = $c['menu_order'];
+	$GLOBALS['mf_posts'][] = $p;
+	foreach ( $c['meta'] as $k => $v ) {
+		$v = is_array( $v ) ? json_encode( $v, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) : $v;
+		$GLOBALS['mf_meta'][ $p->ID ][ $k ] = call_user_func( $GLOBALS['mf_san'][ $k ], $v );
+	}
+	foreach ( array( 'capa' => array( 1200, 630, '_thumbnail_id' ), 'card' => array( 600, 600, 'mf_card_id' ) ) as $campo => $info ) {
+		if ( ! empty( $c[ $campo ] ) && is_file( "$artes/{$c[$campo]}" ) ) {
+			copy( "$artes/{$c[$campo]}", "$saida/cupons/img/{$c[$campo]}" );
+			$aid = $p->ID * 10 + ( 'capa' === $campo ? 1 : 2 );
+			$GLOBALS['mf_anexos'][ $aid ] = array( home_url( "/cupons/img/{$c[$campo]}" ), $info[0], $info[1] );
+			$GLOBALS['mf_meta'][ $p->ID ][ $info[2] ] = $aid;
+		}
+	}
+	if ( $c['meta']['mf_link'] !== $GLOBALS['mf_meta'][ $p->ID ]['mf_link'] ) {
+		fwrite( STDERR, "FALHA: o link de {$c['slug']} mudou na gravação\n" );
+		exit( 1 );
+	}
+}
+
+foreach ( $GLOBALS['mf_posts'] as $p ) {
+	$html = mf_cupons_html_cupom( $p );
+	$link = $GLOBALS['mf_meta'][ $p->ID ]['mf_link'];
+	if ( substr_count( $html, 'href="' . esc_attr( $link ) . '"' ) < 2 ) {
+		fwrite( STDERR, "FALHA: {$p->post_name} não tem o link de parceria no botão e no texto\n" );
+		exit( 1 );
+	}
+	foreach ( array( 'mf_faq' => '"FAQPage"', 'mf_passos' => '<ol>', 'mf_resumo' => '<table>' ) as $campo => $marca ) {
+		if ( '' === $GLOBALS['mf_meta'][ $p->ID ][ $campo ] || false === strpos( $html, $marca ) ) {
+			fwrite( STDERR, "FALHA: {$p->post_name} perdeu o campo $campo na gravação ou na renderização
+" );
+			exit( 1 );
+		}
+	}
+	if ( false !== stripos( $html, 'noreferrer' ) ) {
+		fwrite( STDERR, "FALHA: {$p->post_name} tem noreferrer\n" );
+		exit( 1 );
+	}
+	is_dir( "$saida/cupons/{$p->post_name}" ) || mkdir( "$saida/cupons/{$p->post_name}", 0777, true );
+	file_put_contents( "$saida/cupons/{$p->post_name}/index.html", $html );
+	echo "ok {$p->post_name} " . strlen( $html ) . " bytes\n";
+}
+file_put_contents( "$saida/cupons/index.html", mf_cupons_html_hub() );
+echo "ok hub\n";
