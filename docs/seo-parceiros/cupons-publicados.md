@@ -51,8 +51,8 @@ Conferi home, /links e `/calculadoras/calculadora-de-precos-mercado-livre/` ante
 ## Como atualizar
 
 - **Trocar arte:** troque a imagem destacada (capa 1200x630, também é a og:image) ou o campo `mf_card_id` (card 600x600 do hub). Não precisa mexer em código.
-- **Trocar cupom, link ou texto:** edite `wordpress/conteudo/cupons.json` e mande para `POST /wp-json/wp/v2/cupons/{id}` com `{"meta": {...}}` (os campos de lista vão como string JSON). Ou edite os campos personalizados na tela do cupom no wp-admin.
-- **Rotina mensal (1º dia útil):** abrir cada link, conferir oferta e cupom, atualizar `mf_conferido_em` e uma linha em `mf_historico`. O mês e o ano do title saem de `mf_conferido_em`, então só mudam quando alguém confere de verdade.
+- **Trocar cupom, link ou texto:** edite `wordpress/conteudo/cupons.json` e mande para `POST /wp-json/wp/v2/cupons/{id}` (ou `/wp-json/wp/v2/parceiros/{id}` para os 4 serviços) com `{"meta": {...}}` (os campos de lista vão como string JSON). Ou edite os campos personalizados na tela do cupom no wp-admin.
+- **Rotina mensal (1º dia útil):** abrir cada link, conferir oferta e cupom, atualizar `mf_conferido_em` e uma linha em `mf_historico`. O mês e o ano do title saem de `mf_conferido_em`, então só mudam quando alguém confere de verdade. Os endereços valem desde 09/12 à noite (Rodada 3): `/cupons/olist-tiny/` e os 4 serviços em `/parceiros/`.
 - O LiteSpeed limpa o cache da página e do hub ao salvar o cupom.
 
 ## Rodada 2 (09/12/2026, tarde)
@@ -64,8 +64,76 @@ Conferi home, /links e `/calculadoras/calculadora-de-precos-mercado-livre/` ante
 - **Google:** o `cupom-sitemap.xml` está no `sitemap_index.xml` e foi enviado no Search Console (propriedade de domínio). Status: processado, 10 páginas encontradas.
 - **Sem gtag** nas páginas de cupom, como pedido.
 
+## Rodada 3 (09/12/2026, noite): visual do site, URLs novas e indexação
+
+### Visual (plugin 1.2.1)
+
+- Cabeçalho, menu e rodapé replicam os do tema Zento em HTML próprio: logo, menu com os mesmos itens, busca, "Links Rápidos" e ícones sociais. Cores do tema (fundo `#FAF8FF`, roxo `#6A4EE9`, rosa `#FF2AAC`, bordas `#E9E8FF`) e a Urbanist nos títulos, com `font-display: swap` e preload só dela. O corpo usa a fonte do sistema.
+- Caixa do cupom no estilo dos cards da /links: código numa caixa tracejada, botão "Copiar" e botão "Ir para {parceiro}" no roxo, com hover. Tabela, passos, FAQ e card do autor com o mesmo acabamento. Ícones em SVG inline. Sem JS além do botão de copiar. Sem GreenShift, Ad Inserter ou gtag.
+- Hubs `/cupons/` e `/parceiros/` em grade de cards com a arte v2, o nome, o código e o botão.
+- Artes v2 (capa, og:image e card) nas 9 páginas, também em `wordpress/conteudo/artes/`.
+- Lighthouse 12.8.2 mobile, no ar:
+
+| Página | Perf. | Acessib. | Boas práticas | SEO | LCP | CLS | Peso | Sem a arte |
+|---|---|---|---|---|---|---|---|---|
+| /cupons/olist-tiny/ | 99 | 100 | 100 | 100 | 1,8 s | 0 | 67 KB | 45 KB |
+| /cupons/joompulse/ | 100 | 100 | 100 | 100 | 1,8 s | 0 | 74 KB | 45 KB |
+| /parceiros/ | 100 | 100 | 100 | 100 | 1,8 s | 0 | 203 KB | 41 KB (9 cards com arte) |
+
+### URLs (palavras-chave.md)
+
+Os 5 cupons ficam em `/cupons/{marca}/`. Só a Olist mudou. Os 4 serviços passaram para o tipo `parceiro`, em `/parceiros/`. Todos os endereços antigos dão **301 num salto só**:
+
+| Antes | Agora |
+|---|---|
+| /cupons/olist/ e /cupom/olist/ | /cupons/olist-tiny/ |
+| /cupons/saiber-id/ | /parceiros/certificado-digital-para-mercado-livre/ |
+| /cupons/soraia-zogbi-contabilidade/ | /parceiros/contabilidade-para-mercado-livre/ |
+| /cupons/avctoris/ | /parceiros/registro-de-fotos-mercado-livre/ |
+| /cupons/dr-carlos-cesar/ | /parceiros/advogado-mercado-livre/ |
+| /cupons/feed/, /parceiros/feed/, /{página}/feed/ | a própria página ou o hub |
+
+- O redirecionamento vem do campo `mf_slugs_antigos` (lista JSON), lido só quando a URL daria 404. Para mudar um slug: troque o `slug` no `cupons.json` e no post, e acrescente o antigo em `mf_slugs_antigos`.
+- Title, meta, H1 e FAQ seguem a tabela final do `palavras-chave.md`, todos os titles com menos de 60 caracteres. FAQs novas só onde o fato foi conferido no site do parceiro.
+- Cada página tem um bloco "Leia o guia completo" para o post do blog no mesmo tema (`mf_guia_url` e `mf_guia_titulo`).
+- Sitemaps: `cupom-sitemap.xml` (hub + 5) e `parceiro-sitemap.xml` (hub + 4) no `sitemap_index.xml`. Robots das páginas: `index,follow`.
+- Os hrefs de afiliado das 9 páginas são os mesmos do `cupons.json` original, byte a byte, com `rel="sponsored nofollow noopener"` e sem `noreferrer`. Cliques testados: Olist e JoomPulse.
+
+### Links internos
+
+- **Menu principal:** item "Cupons". **Rodapé:** "Cupons de parceiros" e "Parceiros que indicamos".
+- **Home (página 15):** parágrafo "Cupons e descontos para vendedores" → `/cupons/`, com link para `/parceiros/`, logo abaixo da faixa da calculadora e da lista de fornecedores.
+- **/links (página 2466):** "Ver todos os cupons" e "Ver os parceiros que indicamos". Os "Ver cupom e detalhes" apontam para as URLs novas. Os hrefs externos e os scripts continuam idênticos (mesmo md5).
+- **Calculadoras** (posts 937, 909 e 1509): linha "Ferramentas e cupons para vendedores: ver cupons" no fim.
+- **24 posts** com um parágrafo no fim e âncora descritiva, sem nofollow e sem target:
+  - os 13 do Tiny → `/cupons/olist-tiny/`;
+  - os 2 de NF e certificado → certificado digital;
+  - contabilidade para marketplace e elisão fiscal → contabilidade;
+  - ACOS, orçamento de ML Ads e margem de contribuição → Letzee e Jodda.ia;
+  - lista de fornecedores → JoomPulse e JoomPro;
+  - direitos autorais e BPP → registro de fotos;
+  - direito como aliado → advogado.
+
+  Nenhum post foi apagado nem redirecionado.
+
+### Indexação
+
+- **Rank Math → Instant Indexing:** os tipos Cupons e Parceiros estão marcados para envio automático. O arquivo da chave responde 200.
+- 40 URLs foram enviadas de uma vez: hubs, 9 páginas, home, /links, calculadoras e posts editados. O Histórico mostra 200.
+
+## Como reverter
+
+- **Plugin:** reenvie o zip anterior por *Plugins → Enviar plugin → Substituir*.
+- **Posts e páginas:** cada post editado tem a revisão anterior em *Revisões*. O parágrafo novo é sempre o último bloco.
+- **Menu e rodapé:** são 3 itens, em *Aparência → Menus*.
+
 ## Pendências e avisos
 
-- **Descrições repetidas:** Letzee e Jodda.ia ainda têm a mesma descrição na /links ("Central Promo e margem por venda"). Não fazia parte do pedido.
+- **http://www faz 2 saltos** (`http://www` → `https://www` → `https://`). A regra do item 5 do `indexacao-e-geo.md` não foi aplicada: editar o `.htaccess` foi bloqueado pela política de permissões do agente. O `.htaccess` atual não tem nenhuma regra de https ou www (o primeiro salto vem do servidor da Hostinger). Para aplicar, cole a regra antes de `# BEGIN WordPress` em *Rank Math → Configurações gerais → Editar .htaccess* (ele guarda backup) e confira com `curl -I http://www.marketfacil.com.br/cupons/olist-tiny/`.
+- **Search Console:** pedir indexação de `/cupons/`, `/parceiros/` e de 2 ou 3 páginas na Inspeção de URL. Isso só pode ser feito à mão.
+- **Bing Webmaster Tools:** só o Lucas consegue confirmar a verificação.
+- **og:image dos hubs:** os hubs ainda não têm uma arte própria.
+- **FAQs não escritas:** algumas perguntas do `palavras-chave.md` ficaram de fora porque o fato não estava no site do parceiro.
+- **Posts duplicados do Tiny:** `/sistema/tiny-erp-e-bom/` e `/sistema/tiny-erp-e-bom-vale-a-pena/` são quase iguais. O `palavras-chave.md` sugere fundir os dois com 301, mas isso ficou fora do escopo.
 - **JoomPro:** sem código até alguém confirmar o MARKETFACIL10 fora do app. Para pôr o código, preencha `mf_codigo` no post 2523 e troque o `mf_h1`/`mf_titulo_seo`.
-- **Analytics:** as páginas de cupom não carregam o gtag. Se quiser medir, dá para usar o filtro `mf_cupons_head_extra`.
+- **Analytics:** as páginas de cupom não carregam o gtag. Se quiser medir, use o filtro `mf_cupons_head_extra`.

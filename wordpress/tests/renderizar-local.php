@@ -23,7 +23,7 @@ $BASE  = rtrim( $argv[2] ?? 'http://localhost:8765', '/' );
 $RAIZ  = dirname( __DIR__ );
 
 class WP_Post {
-	public $ID; public $post_status = 'publish'; public $post_name; public $post_title; public $menu_order = 0;
+	public $ID; public $post_type = 'cupom'; public $post_status = 'publish'; public $post_name; public $post_title; public $menu_order = 0;
 	public $post_date_gmt = '2026-12-09 12:00:00'; public $post_modified_gmt = '2026-12-09 12:00:00';
 }
 
@@ -37,7 +37,7 @@ function add_filter( $h, $cb, $p = 10, $a = 1 ) { $GLOBALS['mf_hooks'][ $h ][] =
 function apply_filters( $h, $v ) { $args = func_get_args(); array_shift( $args ); foreach ( $GLOBALS['mf_hooks'][ $h ] ?? array() as $cb ) { $args[0] = call_user_func_array( $cb, $args ); } return $args[0]; }
 function register_post_type( $t, $a ) {}
 function register_post_meta( $t, $k, $a ) { $GLOBALS['mf_san'][ $k ] = $a['sanitize_callback']; }
-function get_option( $k ) { return MF_CUPONS_VERSION; }
+function get_option( $k ) { return 'mf_cupons_servicos_migrados' === $k ? '1' : MF_CUPONS_VERSION; }
 function update_option( $k, $v, $a = null ) {}
 function flush_rewrite_rules( $h = true ) {}
 function wp_unslash( $v ) { return is_string( $v ) ? stripslashes( $v ) : $v; }
@@ -54,7 +54,11 @@ function current_user_can( $c ) { return true; }
 function is_admin() { return false; }
 function status_header( $c ) {}
 function home_url( $p = '' ) { global $BASE; return $BASE . $p; }
-function get_permalink( $p ) { return home_url( '/cupons/' . $p->post_name . '/' ); }
+function get_permalink( $p ) { return home_url( ( 'parceiro' === $p->post_type ? '/parceiros/' : '/cupons/' ) . $p->post_name . '/' ); }
+function get_post_type( $p ) { return $p->post_type; }
+function set_post_type( $id, $t ) {}
+function get_post_type_archive_link( $t ) { return home_url( 'parceiro' === $t ? '/parceiros/' : '/cupons/' ); }
+function is_feed() { return false; }
 function get_the_title( $p ) { return $p->post_title; }
 function get_post_time( $f, $gmt, $p ) { return gmdate( $f, strtotime( $p->post_date_gmt ) ); }
 function get_post_modified_time( $f, $gmt, $p ) { return gmdate( $f, strtotime( $p->post_modified_gmt ) ); }
@@ -63,7 +67,8 @@ function get_post_thumbnail_id( $id ) { return $GLOBALS['mf_meta'][ $id ]['_thum
 function wp_get_attachment_image_src( $id, $s ) { return $GLOBALS['mf_anexos'][ $id ] ?? false; }
 function get_site_icon_url( $s ) { return ''; }
 function get_posts( $a ) {
-	$r = array_values( array_filter( $GLOBALS['mf_posts'], function ( $p ) use ( $a ) { return ! in_array( $p->ID, $a['post__not_in'] ?? array(), true ); } ) );
+	$tipos = (array) ( $a['post_type'] ?? 'cupom' );
+	$r = array_values( array_filter( $GLOBALS['mf_posts'], function ( $p ) use ( $a, $tipos ) { return in_array( $p->post_type, $tipos, true ) && ! in_array( $p->ID, $a['post__not_in'] ?? array(), true ) && ( empty( $a['meta_value'] ) || ( $GLOBALS['mf_meta'][ $p->ID ][ $a['meta_key'] ] ?? '' ) === $a['meta_value'] ); } ) );
 	usort( $r, function ( $x, $y ) { return $x->menu_order <=> $y->menu_order; } );
 	return array_slice( $r, 0, $a['posts_per_page'] );
 }
@@ -77,7 +82,7 @@ is_dir( $saida . '/cupons/img' ) || mkdir( $saida . '/cupons/img', 0777, true );
 $id = 100;
 foreach ( $dados as $c ) {
 	$p = new WP_Post();
-	$p->ID = ++$id; $p->post_name = $c['slug']; $p->post_title = $c['title']; $p->menu_order = $c['menu_order'];
+	$p->ID = ++$id; $p->post_type = $c['post_type'] ?? 'cupom'; $p->post_name = $c['slug']; $p->post_title = $c['title']; $p->menu_order = $c['menu_order'];
 	$GLOBALS['mf_posts'][] = $p;
 	foreach ( $c['meta'] as $k => $v ) {
 		$v = is_array( $v ) ? json_encode( $v, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) : $v;
@@ -104,7 +109,7 @@ foreach ( $GLOBALS['mf_posts'] as $p ) {
 		fwrite( STDERR, "FALHA: {$p->post_name} não tem o link de parceria no botão e no texto\n" );
 		exit( 1 );
 	}
-	foreach ( array( 'mf_faq' => '"FAQPage"', 'mf_passos' => '<ol>', 'mf_resumo' => '<table>' ) as $campo => $marca ) {
+	foreach ( array( 'mf_faq' => '"FAQPage"', 'mf_passos' => '<ol class="mf-passos">', 'mf_resumo' => '<table>' ) as $campo => $marca ) {
 		if ( '' === $GLOBALS['mf_meta'][ $p->ID ][ $campo ] || false === strpos( $html, $marca ) ) {
 			fwrite( STDERR, "FALHA: {$p->post_name} perdeu o campo $campo na gravação ou na renderização
 " );
@@ -115,9 +120,12 @@ foreach ( $GLOBALS['mf_posts'] as $p ) {
 		fwrite( STDERR, "FALHA: {$p->post_name} tem noreferrer\n" );
 		exit( 1 );
 	}
-	is_dir( "$saida/cupons/{$p->post_name}" ) || mkdir( "$saida/cupons/{$p->post_name}", 0777, true );
-	file_put_contents( "$saida/cupons/{$p->post_name}/index.html", $html );
+	$pasta = ( 'parceiro' === $p->post_type ? 'parceiros' : 'cupons' ) . '/' . $p->post_name;
+	is_dir( "$saida/$pasta" ) || mkdir( "$saida/$pasta", 0777, true );
+	file_put_contents( "$saida/$pasta/index.html", $html );
 	echo "ok {$p->post_name} " . strlen( $html ) . " bytes\n";
 }
 file_put_contents( "$saida/cupons/index.html", mf_cupons_html_hub() );
+is_dir( "$saida/parceiros" ) || mkdir( "$saida/parceiros", 0777, true );
+file_put_contents( "$saida/parceiros/index.html", mf_cupons_html_hub_parceiros() );
 echo "ok hub\n";

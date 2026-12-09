@@ -15,7 +15,7 @@
       "mf_site": "https://joompulse.com/",
       "mf_tipo": "sistema",
       "mf_categoria": "Análise de mercado do Mercado Livre e da Shopee",
-      "mf_meta_desc": "Cupom de desconto JoomPulse da Marketfacil: MARKETFACIL40. Veja como usar o código na ferramenta de análise de mercado do Mercado Livre e da Shopee e quando conferimos.",
+      "mf_meta_desc": "Cupom JoomPulse: MARKETFACIL40. Veja como aplicar o código na assinatura, o teste grátis sem cartão e quando conferimos o cupom pela última vez.",
       "mf_resposta": "O cupom de desconto da JoomPulse divulgado pela Marketfacil é <strong>MARKETFACIL40</strong>. A JoomPulse é uma plataforma de dados de mercado do Mercado Livre e da Shopee e, quando conferimos, oferecia teste grátis sem cartão de crédito. O desconto e as regras do código são definidos pela JoomPulse.",
       "mf_resumo": [
         [
@@ -79,6 +79,14 @@
         {
           "p": "O que faço se o cupom não funcionar?",
           "r": "Fale com o suporte da JoomPulse e avise a Marketfacil pelo Instagram @market.facil, para atualizarmos esta página."
+        },
+        {
+          "p": "A JoomPulse é confiável?",
+          "r": "A Marketfacil indica a JoomPulse e conferiu o link de parceria e a página de destino em 09/12/2026. Para tirar a dúvida sem risco, use o teste grátis, que não pede cartão de crédito, antes de assinar."
+        },
+        {
+          "p": "A JoomPulse vale a pena para quem está começando?",
+          "r": "Vale mais para quem já vende ou vai escolher produto agora, porque a ferramenta mostra dados de venda do Mercado Livre e da Shopee. Se você ainda não vai escolher produto, comece pelo teste grátis e assine depois."
         }
       ],
       "mf_historico": [
@@ -87,8 +95,12 @@
           "texto": "Página publicada com o cupom MARKETFACIL40, o mesmo da página de links da Marketfacil."
         }
       ],
-      "mf_sameas": []
-    }
+      "mf_sameas": [],
+      "mf_slugs_antigos": [],
+      "mf_titulo_seo": "Cupom JoomPulse {mes} {ano}: MARKETFACIL40",
+      "mf_h1": "Cupom JoomPulse: MARKETFACIL40"
+    },
+    "post_type": "cupom"
   },
   {
     "slug": "joompro",
@@ -106,9 +118,9 @@
       "mf_site": "https://joom.pro/pt-br",
       "mf_tipo": "sistema",
       "mf_categoria": "Importação da China para empresas",
-      "mf_h1": "Cupom de desconto JoomPro: importação da China pelo link de parceria",
-      "mf_titulo_seo": "Cupom de desconto JoomPro {mes} {ano}: importação da China pelo link de parceria",
-      "mf_meta_desc": "Cupom JoomPro: hoje a Marketfacil não tem código confirmado, e a indicação vale pelo link de parceria. Veja o que a JoomPro faz e como importar da China com ela.",
+      "mf_h1": "Cupom JoomPro: tem código para a primeira compra?",
+      "mf_titulo_seo": "Cupom JoomPro {mes} {ano}: tem código?",
+      "mf_meta_desc": "Cupom JoomPro: hoje a indicação da Marketfacil vale pelo link de parceria, sem código. Veja como pedir a cotação, se a JoomPro é confiável e se vale a pena importar.",
       "mf_resposta": "No momento, a Marketfacil não tem um código de cupom confirmado para a JoomPro: a indicação vale pelo link de parceria. A JoomPro faz importação da China para empresas, com cotação em reais, impostos e frete inclusos e entrega no seu estoque, segundo o site dela. Conferimos o link e a página em 09/12/2026.",
       "mf_resumo": [
         [
@@ -163,6 +175,18 @@
         {
           "p": "Como calculo se a importação compensa?",
           "r": "Peça a cotação na JoomPro e compare o custo final com o preço de venda no marketplace. A <a href=\"/calculadoras/calculadora-de-importacao-simplificada/\">calculadora de importação</a> e as calculadoras de preço do <a href=\"/calculadoras/calculadora-de-precos-mercado-livre/\">Mercado Livre</a> e da <a href=\"/calculadoras/calculadora-de-precos-shopee/\">Shopee</a> da Marketfacil ajudam nessa conta."
+        },
+        {
+          "p": "Tem cupom JoomPro para a primeira compra?",
+          "r": "Hoje não há código pela Marketfacil: a indicação vale pelo link de parceria. Outros sites divulgam códigos próprios; se usar algum, confira as regras com a JoomPro antes de fechar o pedido."
+        },
+        {
+          "p": "A JoomPro é confiável?",
+          "r": "A Marketfacil indica a JoomPro e conferiu o link de parceria e a página de destino em 09/12/2026. Antes de um pedido grande, peça a cotação e confira o prazo, o frete e os impostos incluídos."
+        },
+        {
+          "p": "Vale a pena importar pela JoomPro?",
+          "r": "Depende da margem do produto. Segundo a JoomPro, a cotação vem em reais, com impostos e frete inclusos. Ponha esse custo na calculadora de preços e veja se o preço de venda no marketplace ainda deixa lucro."
         }
       ],
       "mf_historico": [
@@ -171,8 +195,10 @@
           "texto": "Página publicada. Indicação pelo link de parceria, sem código confirmado."
         }
       ],
-      "mf_sameas": []
-    }
+      "mf_sameas": [],
+      "mf_slugs_antigos": []
+    },
+    "post_type": "cupom"
   },
   {
     "slug": "letzee",
@@ -190,7 +216,7 @@
       "mf_site": "https://letzee.ai/",
       "mf_tipo": "sistema",
       "mf_categoria": "Margem por venda e promoções no Mercado Livre e na Shopee",
-      "mf_meta_desc": "Cupom de desconto Letzee da Marketfacil: MARKETFACIL. A Letzee mostra a margem de cada venda no Mercado Livre e na Shopee e tem teste grátis de 15 dias.",
+      "mf_meta_desc": "Cupom Letzee: MARKETFACIL. Teste grátis de 15 dias sem cartão, preço dos planos e como a Letzee mostra a margem de cada venda no Mercado Livre e na Shopee.",
       "mf_resposta": "O cupom de desconto da Letzee pela Marketfacil é <strong>MARKETFACIL</strong>. A Letzee mostra a margem de cada venda no Mercado Livre e na Shopee, já com tarifas, frete, impostos e Ads, e oferece teste grátis de 15 dias sem cartão. O desconto do código é definido pela Letzee.",
       "mf_resumo": [
         [
@@ -251,6 +277,14 @@
         {
           "p": "Letzee ou Jodda.ia: qual escolher?",
           "r": "As duas mostram o lucro por venda. Pelo que cada site mostra, a Letzee é focada no Mercado Livre e na Shopee, com central de promoções e planejamento de reposição do Full. A Jodda.ia cobre mais canais (Mercado Livre, Shopee, Amazon, Magalu, TikTok Shop e Shein) e operações com vários CNPJs. Veja também a <a href=\"/cupons/jodda-ia/\">página do cupom da Jodda.ia</a>."
+        },
+        {
+          "p": "Quanto custa a Letzee?",
+          "r": "O preço vai pelo faturamento mensal. Em 09/12/2026, o Plano Clareza aparecia por R$ 59 por mês para quem fatura até R$ 50 mil, com teste grátis de 15 dias sem cartão."
+        },
+        {
+          "p": "A Letzee funciona no Mercado Livre e na Shopee?",
+          "r": "Sim. A Letzee mostra a margem de cada venda no Mercado Livre e na Shopee, já descontando tarifas, frete, impostos e Ads."
         }
       ],
       "mf_historico": [
@@ -259,8 +293,12 @@
           "texto": "Página publicada com o cupom MARKETFACIL, o mesmo da página de links da Marketfacil."
         }
       ],
-      "mf_sameas": []
-    }
+      "mf_sameas": [],
+      "mf_slugs_antigos": [],
+      "mf_titulo_seo": "Cupom Letzee {mes} {ano}: MARKETFACIL",
+      "mf_h1": "Cupom Letzee: MARKETFACIL"
+    },
+    "post_type": "cupom"
   },
   {
     "slug": "jodda-ia",
@@ -278,8 +316,8 @@
       "mf_site": "https://joddaia.com.br/",
       "mf_tipo": "sistema",
       "mf_categoria": "Lucro por pedido em vários marketplaces",
-      "mf_meta_desc": "Cupom de desconto Jodda.ia da Marketfacil: MARKETFACIL30. A Jodda.ia calcula o lucro de cada pedido no Mercado Livre, na Shopee, na Amazon, no Magalu e em outros canais.",
-      "mf_resposta": "O cupom de desconto da Jodda.ia pela Marketfacil é <strong>MARKETFACIL30</strong>. A Jodda.ia calcula o lucro de cada pedido no Mercado Livre, na Shopee, na Amazon, no Magalu, no TikTok Shop e na Shein, descontando comissão, frete, Ads, tributos e custo do produto. O desconto do código é definido pela Jodda.ia.",
+      "mf_meta_desc": "Cupom Jodda (Jodda.ia): MARKETFACIL30. Veja como aplicar o código, quanto custam os planos e como a Jodda.ia mostra o lucro de cada pedido no Mercado Livre e na Shopee.",
+      "mf_resposta": "O cupom da Jodda (Jodda.ia) pela Marketfacil é <strong>MARKETFACIL30</strong>. A Jodda.ia calcula o lucro de cada pedido no Mercado Livre, na Shopee, na Amazon, no Magalu, no TikTok Shop e na Shein, descontando comissão, frete, Ads, tributos e custo do produto. O desconto do código é definido pela Jodda.ia.",
       "mf_resumo": [
         [
           "Código",
@@ -339,6 +377,14 @@
         {
           "p": "Jodda.ia ou Letzee: qual escolher?",
           "r": "As duas mostram o lucro por venda. Pelo que cada site mostra, a Jodda.ia cobre mais canais e operações com vários CNPJs, e a Letzee é focada no Mercado Livre e na Shopee, com central de promoções e planejamento de reposição do Full. Veja também a <a href=\"/cupons/letzee/\">página do cupom da Letzee</a>."
+        },
+        {
+          "p": "Quanto custam os planos da Jodda.ia?",
+          "r": "O preço vai pelo volume de pedidos do mês. Em 09/12/2026, o plano Starter, para até 500 pedidos por mês, aparecia por R$ 97,90 por mês."
+        },
+        {
+          "p": "O que mostra o dashboard de vendas da Jodda.ia?",
+          "r": "O lucro de cada pedido no Mercado Livre, na Shopee, na Amazon, no Magalu, no TikTok Shop e na Shein, já descontando comissão, frete, Ads, tributos e custo do produto."
         }
       ],
       "mf_historico": [
@@ -347,11 +393,15 @@
           "texto": "Página publicada com o cupom MARKETFACIL30, o mesmo da página de links da Marketfacil."
         }
       ],
-      "mf_sameas": []
-    }
+      "mf_sameas": [],
+      "mf_slugs_antigos": [],
+      "mf_titulo_seo": "Cupom Jodda.ia {mes} {ano}: MARKETFACIL30",
+      "mf_h1": "Cupom Jodda.ia: MARKETFACIL30"
+    },
+    "post_type": "cupom"
   },
   {
-    "slug": "olist",
+    "slug": "olist-tiny",
     "title": "Cupom de desconto Olist Tiny",
     "menu_order": 5,
     "capa": "olist-1200x630.webp",
@@ -367,9 +417,9 @@
       "mf_tipo": "sistema",
       "mf_categoria": "ERP para quem vende em marketplace",
       "mf_beneficio": "Planos mensais: 30 dias grátis mais 6 meses com 50% OFF. Planos anuais: 30 dias grátis mais 38% OFF no primeiro ano",
-      "mf_h1": "Cupom de desconto Olist Tiny: Marketfacil",
-      "mf_titulo_seo": "Cupom de desconto Olist Tiny {mes} {ano}: Marketfacil (30 dias grátis + 50% OFF)",
-      "mf_meta_desc": "Cupom de desconto Olist Tiny: Marketfacil. Pelo link de parceria, a Olist mostrava 30 dias grátis mais 6 meses com 50% OFF nos planos mensais do ERP. Veja como usar.",
+      "mf_h1": "Cupom Olist Tiny (Tiny ERP): 30 dias grátis + 6 meses com 50% OFF",
+      "mf_titulo_seo": "Cupom Olist Tiny {mes} {ano}: 30 dias grátis + 50% OFF",
+      "mf_meta_desc": "Cupom Olist Tiny (antigo Tiny ERP): Marketfacil. Pelo link, 30 dias grátis e 6 meses com 50% OFF nos planos mensais. Veja como aplicar e as condições dos planos anuais.",
       "mf_resposta": "O cupom de desconto do Olist Tiny pela Marketfacil é <strong>Marketfacil</strong>, e o link de parceria já preenche o código no cadastro. Em 09/12/2026, a página da Olist aberta por esse link mostrava 30 dias grátis mais 6 meses com 50% OFF nos planos mensais, e 30 dias grátis mais 38% OFF no primeiro ano nos planos anuais. Preços e regras são definidos pela Olist.",
       "mf_resumo": [
         [
@@ -420,6 +470,14 @@
         {
           "p": "Preciso de certificado digital para emitir nota pelo ERP?",
           "r": "Para emitir nota fiscal eletrônica da empresa, sim. Veja a <a href=\"/cupons/saiber-id/\">página do certificado digital da Saiber ID</a>."
+        },
+        {
+          "p": "Quanto custam os planos do Olist Tiny?",
+          "r": "Os preços de cada plano estão na página da Olist. Pelo link da Marketfacil, em 09/12/2026, os planos mensais vinham com 30 dias grátis mais 6 meses com 50% OFF, e os anuais com 30 dias grátis mais 38% OFF no primeiro ano."
+        },
+        {
+          "p": "O Olist Tiny é bom para quem vende em marketplace?",
+          "r": "A Marketfacil tem um guia com os prós e os contras: <a href=\"https://marketfacil.com.br/sistema/tiny-erp-e-bom-vale-a-pena/\">Tiny ERP é bom? Vale a pena para quem vende em marketplace?</a>"
         }
       ],
       "mf_historico": [
@@ -428,11 +486,17 @@
           "texto": "Página publicada com o cupom Marketfacil, que o link de parceria preenche no cadastro, e a condição vista na página da Olist."
         }
       ],
-      "mf_sameas": []
-    }
+      "mf_sameas": [],
+      "mf_slugs_antigos": [
+        "olist"
+      ],
+      "mf_guia_url": "https://marketfacil.com.br/sistema/tiny-erp-e-bom-vale-a-pena/",
+      "mf_guia_titulo": "Tiny ERP é bom? Vale a pena para quem vende em marketplace?"
+    },
+    "post_type": "cupom"
   },
   {
-    "slug": "soraia-zogbi-contabilidade",
+    "slug": "contabilidade-para-mercado-livre",
     "title": "Contador para vendedor de marketplace: Soraia Zogbi Contabilidade",
     "menu_order": 6,
     "capa": "soraia-zogbi-contabilidade-1200x630.webp",
@@ -446,10 +510,10 @@
       "mf_link_rotulo": "Falar com a Soraia no WhatsApp",
       "mf_site": "",
       "mf_tipo": "servico",
-      "mf_categoria": "Contabilidade para vendedor de marketplace",
-      "mf_h1": "Contador para vendedor de marketplace: Soraia Zogbi Contabilidade",
-      "mf_titulo_seo": "Contador para vendedor de marketplace ({mes} {ano}): Soraia Zogbi Contabilidade",
-      "mf_meta_desc": "Procura contador para vender no Mercado Livre, na Shopee ou em outro marketplace? A Marketfacil indica a Soraia Zogbi Contabilidade, a contabilidade da própria Marketfacil.",
+      "mf_categoria": "Contabilidade",
+      "mf_h1": "Contabilidade para quem vende no Mercado Livre e na Shopee: Soraia Zogbi",
+      "mf_titulo_seo": "Contabilidade para Mercado Livre e Shopee: Soraia Zogbi",
+      "mf_meta_desc": "Procura contabilidade para vender no Mercado Livre ou na Shopee? A Marketfacil indica a Soraia Zogbi, a contabilidade que a própria Marketfacil usa. Veja para quem serve e como pedir proposta.",
       "mf_resposta": "Se você procura contador para vender no Mercado Livre, na Shopee ou em outro marketplace, a Marketfacil indica a Soraia Zogbi Contabilidade, que é a contabilidade da própria Marketfacil. O contato é pelo WhatsApp, com uma mensagem pronta dizendo que você veio pela indicação. Não há cupom.",
       "mf_resumo": [
         [
@@ -507,11 +571,17 @@
           "texto": "Página publicada com o contato da página de links da Marketfacil."
         }
       ],
-      "mf_sameas": []
-    }
+      "mf_sameas": [],
+      "mf_slugs_antigos": [
+        "soraia-zogbi-contabilidade"
+      ],
+      "mf_guia_url": "https://marketfacil.com.br/contabilidade/contabilidade-para-marketplace/",
+      "mf_guia_titulo": "Contabilidade para Marketplace: Entenda Tudo Sobre o Assunto"
+    },
+    "post_type": "parceiro"
   },
   {
-    "slug": "saiber-id",
+    "slug": "certificado-digital-para-mercado-livre",
     "title": "Certificado digital para vendedor de marketplace: Saiber ID",
     "menu_order": 7,
     "capa": "saiber-id-1200x630.webp",
@@ -525,10 +595,10 @@
       "mf_link_rotulo": "Ir para a Saiber ID",
       "mf_site": "https://saiberid.com.br/",
       "mf_tipo": "servico",
-      "mf_categoria": "Certificado digital e-CNPJ e e-CPF",
-      "mf_h1": "Certificado digital para vendedor de marketplace: Saiber ID",
-      "mf_titulo_seo": "Certificado digital e-CNPJ A1 por R$ 75 no PIX ({mes} {ano}): Saiber ID",
-      "mf_meta_desc": "Certificado digital para quem vende em marketplace: pelo link da Marketfacil, a Saiber ID mostrava e-CNPJ A1 e e-CPF A1 de 12 meses por R$ 75,00 no PIX, com emissão 100% online.",
+      "mf_categoria": "Certificado digital",
+      "mf_h1": "Certificado digital para vender no Mercado Livre: e-CNPJ A1 pela Saiber ID",
+      "mf_titulo_seo": "Certificado digital para Mercado Livre: e-CNPJ A1 por R$ 75",
+      "mf_meta_desc": "Certificado digital para vender no Mercado Livre: pelo link da Marketfacil, a Saiber ID mostrava e-CNPJ A1 de 12 meses por R$ 75 no PIX, com emissão online. Veja qual certificado você precisa.",
       "mf_resposta": "Para emitir nota fiscal eletrônica e acessar serviços do governo com o CNPJ, quem vende em marketplace precisa de certificado digital. A Marketfacil indica a Saiber ID: em 09/12/2026, a página aberta pelo link da Marketfacil mostrava o e-CNPJ A1 de 12 meses por R$ 75,00 no PIX (de R$ 200,00), com emissão 100% online. Não precisa de cupom: o preço vem pelo link.",
       "mf_resumo": [
         [
@@ -583,6 +653,10 @@
         {
           "p": "A emissão é online?",
           "r": "Segundo a Saiber ID, a emissão é 100% online."
+        },
+        {
+          "p": "A Saiber ID é confiável?",
+          "r": "A Saiber ID emite certificado digital ICP-Brasil, e a Marketfacil conferiu o link de indicação e a página de destino em 09/12/2026."
         }
       ],
       "mf_historico": [
@@ -592,11 +666,17 @@
         }
       ],
       "mf_sameas": [],
-      "mf_beneficio": "e-CNPJ A1 (12 meses) de R$ 200,00 por R$ 75,00 no PIX e e-CPF A1 (12 meses) de R$ 150,00 por R$ 75,00 no PIX"
-    }
+      "mf_beneficio": "e-CNPJ A1 (12 meses) de R$ 200,00 por R$ 75,00 no PIX e e-CPF A1 (12 meses) de R$ 150,00 por R$ 75,00 no PIX",
+      "mf_slugs_antigos": [
+        "saiber-id"
+      ],
+      "mf_guia_url": "https://marketfacil.com.br/contabilidade/certificado-digital-a1-barato-para-emissao-de-nf-e/",
+      "mf_guia_titulo": "Certificado Digital A1 barato para emissão de NF-e"
+    },
+    "post_type": "parceiro"
   },
   {
-    "slug": "avctoris",
+    "slug": "registro-de-fotos-mercado-livre",
     "title": "Registro de direito autoral de fotos e vídeos de anúncio: Avctoris",
     "menu_order": 8,
     "capa": "avctoris-1200x630.webp",
@@ -610,10 +690,10 @@
       "mf_link_rotulo": "Ir para a Avctoris",
       "mf_site": "https://avctoris.com/",
       "mf_tipo": "servico",
-      "mf_categoria": "Registro de direito autoral de fotos e vídeos",
-      "mf_h1": "Registro de direito autoral de fotos e vídeos de anúncio: Avctoris",
-      "mf_titulo_seo": "Registro de direito autoral de fotos de anúncio ({mes} {ano}): Avctoris",
-      "mf_meta_desc": "Como provar que as fotos e os vídeos dos seus anúncios são seus: a Marketfacil indica a Avctoris, registro de direito autoral 100% online com pagamento único.",
+      "mf_categoria": "Registro de fotos",
+      "mf_h1": "Registro de fotos e vídeos de anúncio do Mercado Livre: Avctoris",
+      "mf_titulo_seo": "Registro de fotos no Mercado Livre: Avctoris por R$ 24,97",
+      "mf_meta_desc": "Como registrar as fotos e os vídeos dos seus anúncios do Mercado Livre e da Shopee: a Marketfacil indica a Avctoris, registro de direito autoral online a partir de R$ 24,97, pagamento único.",
       "mf_resposta": "Para ter prova de que as fotos e os vídeos dos seus anúncios são seus, a Marketfacil indica a Avctoris, que faz registro de direito autoral 100% online. Segundo o site, o registro sai em menos de 6 minutos, vale como prova de autoria em mais de 180 países e é pago uma vez, sem mensalidade. Não há cupom: a indicação é pelo link.",
       "mf_resumo": [
         [
@@ -673,6 +753,10 @@
         {
           "p": "Direito autoral é o mesmo que registro de marca?",
           "r": "Não. O direito autoral protege a obra, como a foto, o vídeo ou o texto. A marca é registrada no INPI e protege o nome e o logo como sinal comercial."
+        },
+        {
+          "p": "O registro da Avctoris é válido?",
+          "r": "Segundo a Avctoris, o registro vale como prova de autoria em mais de 180 países. Para entender como o Mercado Livre trata cópia de fotos, leia o guia <a href=\"https://marketfacil.com.br/juridico/o-que-e-o-bpp-do-mercado-livre/\">O que é o BPP do Mercado Livre?</a>"
         }
       ],
       "mf_historico": [
@@ -681,11 +765,17 @@
           "texto": "Página publicada com o link de indicação da página de links da Marketfacil."
         }
       ],
-      "mf_sameas": []
-    }
+      "mf_sameas": [],
+      "mf_slugs_antigos": [
+        "avctoris"
+      ],
+      "mf_guia_url": "https://marketfacil.com.br/juridico/como-registrar-direitos-autorais-online-fotos-ebooks-musicas-e-mais/",
+      "mf_guia_titulo": "Como Registrar Direitos Autorais Online (Fotos, Ebooks, Músicas e Mais)"
+    },
+    "post_type": "parceiro"
   },
   {
-    "slug": "dr-carlos-cesar",
+    "slug": "advogado-mercado-livre",
     "title": "Advogado para vendedor de marketplace: Dr. Carlos César",
     "menu_order": 9,
     "capa": "dr-carlos-cesar-1200x630.webp",
@@ -699,10 +789,10 @@
       "mf_link_rotulo": "Falar com o Dr. Carlos César",
       "mf_site": "",
       "mf_tipo": "servico",
-      "mf_categoria": "Advocacia para vendedor de marketplace",
-      "mf_h1": "Advogado para vendedor de marketplace: Dr. Carlos César, da CCS Advocacia Digital",
-      "mf_titulo_seo": "Advogado para vendedor de marketplace ({mes} {ano}): Dr. Carlos César",
-      "mf_meta_desc": "Precisa de advogado para a sua loja no Mercado Livre, na Shopee ou em outro marketplace? A Marketfacil indica o Dr. Carlos César, da CCS Advocacia Digital.",
+      "mf_categoria": "Advogado",
+      "mf_h1": "Advogado para vendedor do Mercado Livre e de marketplace: Dr. Carlos César",
+      "mf_titulo_seo": "Advogado para vendedor do Mercado Livre: Dr. Carlos César",
+      "mf_meta_desc": "Precisa de advogado para vender no Mercado Livre ou na Shopee? A Marketfacil indica o Dr. Carlos César, da CCS Advocacia Digital, para vendedores de marketplace. Veja como pedir atendimento.",
       "mf_resposta": "Se você vende em marketplace e precisa de advogado, a Marketfacil indica o Dr. Carlos César, da CCS Advocacia Digital. O contato é por um formulário que envia sua mensagem pelo WhatsApp. Não há cupom: é uma indicação.",
       "mf_resumo": [
         [
@@ -762,7 +852,13 @@
           "texto": "Página publicada com o contato da página de links da Marketfacil."
         }
       ],
-      "mf_sameas": []
-    }
+      "mf_sameas": [],
+      "mf_slugs_antigos": [
+        "dr-carlos-cesar"
+      ],
+      "mf_guia_url": "https://marketfacil.com.br/juridico/direito-como-aliado-do-seu-e-commerce/",
+      "mf_guia_titulo": "O direito como aliado do seu e-commerce"
+    },
+    "post_type": "parceiro"
   }
 ]
