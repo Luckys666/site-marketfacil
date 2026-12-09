@@ -55,10 +55,17 @@ Conferi home, /links e `/calculadoras/calculadora-de-precos-mercado-livre/` ante
 - **Rotina mensal (1º dia útil):** abrir cada link, conferir oferta e cupom, atualizar `mf_conferido_em` e uma linha em `mf_historico`. O mês e o ano do title saem de `mf_conferido_em`, então só mudam quando alguém confere de verdade.
 - O LiteSpeed limpa o cache da página e do hub ao salvar o cupom.
 
+## Rodada 2 (09/12/2026, tarde)
+
+- **/links (página 2466):** o card da Olist passou a dizer "30 dias grátis + 6 meses com 50% off (planos mensais) ou 38% off no 1º ano (anuais)", e o selo passou a "+ 6 meses 50% off". Cada um dos 9 cards de parceiro ganhou um link discreto, "Ver cupom e detalhes", para a página `/cupons/{parceiro}/`. O link novo não tem `data-link-id`, então o script de UTM da /links não mexe nele. A edição foi pela REST, com o texto cru, e a revisão anterior é a 2501.
+  - Os 24 hrefs externos da /links ficaram idênticos byte a byte, e os scripts inline também. Cliquei no "Ver cupom e detalhes" da Olist (foi para `/cupons/olist/`) e no card da Olist (foi para `https://olist.com/lp/sistema-de-gestao/?parceiro=Marketfacil`).
+  - Lighthouse mobile da /links, 5 rodadas: antes 64, 55, 79, 80 e 80; depois 60, 80, 79, 79 e 80. A mediana ficou em 79 antes e 79 depois, o LCP em ~3,95 s e o CLS em ~0,001 nas duas. A oscilação vem do gtag, que carrega cedo na /links (diagnóstico técnico).
+- **Artes:** as da JoomPulse (`MARKETFACIL40`) e da Olist (`Marketfacil`) foram geradas de novo com o código, pelo `renderizar.py` das fontes editáveis, numa cópia (a pasta do outro worker não foi alterada). Já são a capa, a og:image e o card do hub.
+- **Google:** o `cupom-sitemap.xml` está no `sitemap_index.xml` e foi enviado no Search Console (propriedade de domínio). Status: processado, 10 páginas encontradas.
+- **Sem gtag** nas páginas de cupom, como pedido.
+
 ## Pendências e avisos
 
-- **/links desatualizada na Olist:** a página da Olist mostra "6 meses com 50% OFF", não "3 meses". A página nova segue a Olist.
+- **Descrições repetidas:** Letzee e Jodda.ia ainda têm a mesma descrição na /links ("Central Promo e margem por venda"). Não fazia parte do pedido.
 - **JoomPro:** sem código até alguém confirmar o MARKETFACIL10 fora do app. Para pôr o código, preencha `mf_codigo` no post 2523 e troque o `mf_h1`/`mf_titulo_seo`.
-- **Analytics:** as páginas não carregam o gtag (zero JS além do botão copiar, como decidido). Se quiser medir visitas e cliques, dá para injetar um gtag adiado pelo filtro `mf_cupons_head_extra` sem mexer no modelo.
-- **Artes:** as da JoomPulse, JoomPro, Olist e Saiber ID estão sem código ("Cupom de desconto" ou "Indicação Marketfacil"). A JoomPulse e a Olist agora têm código; vale renderizar de novo com o código.
-- Mandar o `cupom-sitemap.xml` no Search Console e trocar os cards da /links para apontar para as páginas novas (fora desta tarefa).
+- **Analytics:** as páginas de cupom não carregam o gtag. Se quiser medir, dá para usar o filtro `mf_cupons_head_extra`.
