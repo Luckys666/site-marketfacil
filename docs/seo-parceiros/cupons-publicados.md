@@ -180,6 +180,37 @@ Os 5 cupons ficam em `/cupons/{marca}/`. Só a Olist mudou. Os 4 serviços passa
   - Chegar a 90 nos posts exige mexer no tema, o que fica fora deste escopo.
 - **Reverter:** reenvie o 1.4.0 (sem CTAs) ou esvazie `mf_imagens`. Nos posts, use a revisão anterior.
 
+## Rodada 6 (09/12/2026, noite): capas v3 com o cupom grande
+
+O Lucas aprovou a prévia `referencias/previa-capas-cupom-v3.png` ("manda como está"). As capas mostram só o código, sem benefício nem percentual.
+
+- **Artes:** `wordpress/conteudo/artes-v3/renderizar.py` gera as 9 capas (1200x630) e os cards (600x600, não publicados). Fundo na cor da marca, logo numa placa branca e o código num ticket amarelo que ocupa ~85% da largura. Nas páginas sem código (JoomPro e os 4 serviços), o ticket mostra o nome do parceiro com "Indicação Marketfacil". Nenhum código foi inventado.
+- **Mídia nova** (IDs 2754 a 2762), imagem destacada de cada post. As mídias da rodada 4 (2602 a 2610) e as v2 não foram apagadas e continuam respondendo 200.
+
+| Página | Capa nova | Mídia |
+|---|---|---|
+| [/cupons/joompulse/](https://marketfacil.com.br/cupons/joompulse/) | [cupom-joompulse-codigo-marketfacil40.webp](https://marketfacil.com.br/wp-content/uploads/2026/12/cupom-joompulse-codigo-marketfacil40.webp) | 2754 |
+| [/cupons/joompro/](https://marketfacil.com.br/cupons/joompro/) | [cupom-joompro-indicacao-marketfacil.webp](https://marketfacil.com.br/wp-content/uploads/2026/12/cupom-joompro-indicacao-marketfacil.webp) | 2755 |
+| [/cupons/letzee/](https://marketfacil.com.br/cupons/letzee/) | [cupom-letzee-codigo-marketfacil.webp](https://marketfacil.com.br/wp-content/uploads/2026/12/cupom-letzee-codigo-marketfacil.webp) | 2756 |
+| [/cupons/jodda-ia/](https://marketfacil.com.br/cupons/jodda-ia/) | [cupom-jodda-ia-codigo-marketfacil30.webp](https://marketfacil.com.br/wp-content/uploads/2026/12/cupom-jodda-ia-codigo-marketfacil30.webp) | 2757 |
+| [/cupons/olist-tiny/](https://marketfacil.com.br/cupons/olist-tiny/) | [cupom-olist-tiny-codigo-marketfacil.webp](https://marketfacil.com.br/wp-content/uploads/2026/12/cupom-olist-tiny-codigo-marketfacil.webp) | 2758 |
+| [/parceiros/contabilidade-para-mercado-livre/](https://marketfacil.com.br/parceiros/contabilidade-para-mercado-livre/) | [cupom-soraia-zogbi-contabilidade-para-mercado-livre.webp](https://marketfacil.com.br/wp-content/uploads/2026/12/cupom-soraia-zogbi-contabilidade-para-mercado-livre.webp) | 2759 |
+| [/parceiros/certificado-digital-para-mercado-livre/](https://marketfacil.com.br/parceiros/certificado-digital-para-mercado-livre/) | [cupom-saiber-id-certificado-digital-mercado-livre.webp](https://marketfacil.com.br/wp-content/uploads/2026/12/cupom-saiber-id-certificado-digital-mercado-livre.webp) | 2760 |
+| [/parceiros/registro-de-fotos-mercado-livre/](https://marketfacil.com.br/parceiros/registro-de-fotos-mercado-livre/) | [cupom-avctoris-registro-de-fotos-mercado-livre.webp](https://marketfacil.com.br/wp-content/uploads/2026/12/cupom-avctoris-registro-de-fotos-mercado-livre.webp) | 2761 |
+| [/parceiros/advogado-mercado-livre/](https://marketfacil.com.br/parceiros/advogado-mercado-livre/) | [cupom-dr-carlos-cesar-advogado-mercado-livre.webp](https://marketfacil.com.br/wp-content/uploads/2026/12/cupom-dr-carlos-cesar-advogado-mercado-livre.webp) | 2762 |
+
+- **Alt:** o texto alternativo da mídia já tem "Cupom {parceiro}" nas 9. No HTML, o alt da capa sai do plugin (`mf_cupons_textos_imagem`). Nas 4 páginas com código ele já era "Cupom {parceiro} {CÓDIGO} - Marketfacil". O plugin **1.4.2** (commitado) faz as 5 páginas sem código dizerem "Cupom {parceiro}: … sem código". **O envio do 1.4.2 foi bloqueado pela política de permissões do agente (deploy em produção)**: até alguém subir o zip, essas 5 páginas mantêm o alt da rodada 4 (por exemplo "JoomPro: link de parceria - Marketfacil").
+- **Conferido no ar** (com o cache do LiteSpeed renovado, já que salvar o post limpa a página): as 9 dão 200, a `<img class="mf-capa">`, o `og:image` e o `ImageObject #capa` apontam para o arquivo novo, e as 9 capas estão no `cupom-sitemap.xml`/`parceiro-sitemap.xml`. Cada arquivo responde 200, `image/webp`, de 51 a 64 KB.
+- **Lighthouse 12.8.2 mobile:**
+  - joompulse 99/100/100/100, LCP 2,2 s
+  - olist-tiny 100/100/100/100, LCP 1,4 s
+  - joompro 100/100/100/100, LCP 1,4 s
+  - letzee 98/100/100/100, LCP 2,2 s
+  - certificado 98/100/100/100, LCP 2,2 s
+  - advogado 99/100/100/100, LCP 2,2 s
+  - CLS 0 em todas.
+  - A capa (o LCP) passou de ~25 KB para ~55 KB. Antes, a rodada 3 tinha medido 99 a 100, com LCP de 1,8 s.
+
 ## Como reverter
 
 - **Plugin:** reenvie o zip anterior por *Plugins → Enviar plugin → Substituir*.

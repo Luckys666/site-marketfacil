@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Marketfacil Cupons
  * Description: Tipo de conteúdo "cupom" em /cupons/{parceiro}/ e hub /cupons/, com modelo leve próprio (sem tema, sem page builder), JSON-LD e sitemap do Rank Math. LUC-588.
- * Version: 1.4.1
+ * Version: 1.4.2
  * Author: Marketfacil
  * Requires PHP: 7.4
  * License: Proprietário
@@ -24,7 +24,7 @@ defined( 'ABSPATH' ) || exit;
 if ( defined( 'MF_CUPONS_VERSION' ) ) {
 	return;
 }
-define( 'MF_CUPONS_VERSION', '1.4.1' );
+define( 'MF_CUPONS_VERSION', '1.4.2' );
 
 /**
  * Campos do cupom. Tipo "json" = string com JSON, validada na gravação.
@@ -570,8 +570,9 @@ function mf_cupons_card( $post_id ) {
 }
 
 /**
- * Alt e legenda da capa, com o cupom por extenso. Sem código, diz "link de
- * parceria" (ferramenta) ou o serviço. Nunca inventa código.
+ * Alt e legenda da capa, com o cupom por extenso. Sem código, o alt começa por
+ * "Cupom {parceiro}" (é o que se busca no Google Imagens) e diz "sem código" e o
+ * link de parceria (ferramenta) ou o serviço. Nunca inventa código.
  */
 function mf_cupons_textos_imagem( $parceiro, $codigo, $categoria, $servico ) {
 	if ( $codigo ) {
@@ -582,12 +583,12 @@ function mf_cupons_textos_imagem( $parceiro, $codigo, $categoria, $servico ) {
 	}
 	if ( $servico && $categoria ) {
 		return array(
-			'alt'     => $categoria . ' para Mercado Livre: ' . $parceiro . ' - Marketfacil',
+			'alt'     => 'Cupom ' . $parceiro . ': ' . $categoria . ' para Mercado Livre, indicação da Marketfacil sem código',
 			'legenda' => $categoria . ': ' . $parceiro . ', indicação da Marketfacil',
 		);
 	}
 	return array(
-		'alt'     => $parceiro . ': link de parceria - Marketfacil',
+		'alt'     => 'Cupom ' . $parceiro . ': link de parceria da Marketfacil, sem código',
 		'legenda' => $parceiro . ': link de parceria da Marketfacil',
 	);
 }
