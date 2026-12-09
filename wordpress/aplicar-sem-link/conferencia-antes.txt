@@ -1,0 +1,65 @@
+=== CONFERÊNCIA NO AR 2026-12-09T22:34:50.695Z ===
+-- regra do www (máximo 1 salto 301, destino final 200)
+FALHA http://www.marketfacil.com.br/ : 301 Location: https://www.marketfacil.com.br/ -> 301 Location: https://marketfacil.com.br/ -> 200
+ok    https://www.marketfacil.com.br/ : 301 Location: https://marketfacil.com.br/ -> 200
+ok    http://marketfacil.com.br/ : 301 Location: https://marketfacil.com.br/ -> 200
+ok    https://marketfacil.com.br/ : 200
+FALHA http://www.marketfacil.com.br/cupons/olist-tiny/ : 301 Location: https://www.marketfacil.com.br/cupons/olist-tiny/ -> 301 Location: https://marketfacil.com.br/cupons/olist-tiny/ -> 200
+ok    https://marketfacil.com.br/cupons/olist-tiny/ : 200
+ok    wp-admin (sem sessão vai ao login) : 302 Location: https://marketfacil.com.br/wp-login.php?redirect_to=https%3A%2F%2Fmarketfacil.com.br%2Fwp-admin%2F&reauth=1 -> 200
+-- 9 páginas
+FALHA 200 joompulse | alt: Cupom JoomPulse MARKETFACIL40 - Marketfacil | og:image intacto | imagens 12/12 | "link": 14
+        alt: cupom joompulse como aplicar: MARKETFACIL40. Use o link da Marketfacil. JoomPulse.
+        JSON-LD: Use o link da Marketfacil — MARKETFACIL40. Na assinatura de um plano; confira o valor antes de pagar
+        JSON-LD: cupom joompulse como aplicar: MARKETFACIL40. Use o link da Marketfacil. JoomPulse.
+        JSON-LD: O cupom da Marketfacil para a JoomPulse é MARKETFACIL40. Conferimos o link de parceria e a página da
+        JSON-LD: A Marketfacil indica a JoomPulse e conferiu o link de parceria e a página de destino em 09/12/2026. 
+FALHA 200 joompro | alt: JoomPro: link de parceria - Marketfacil | og:image intacto | imagens 12/12 | "link": 89
+        content: Cupom JoomPro: hoje a indicação da Marketfacil vale pelo link de parceria, sem código. Veja como ped
+        content: Cupom JoomPro: hoje a indicação da Marketfacil vale pelo link de parceria, sem código. Veja como ped
+        content: JoomPro: link de parceria - Marketfacil
+        alt: JoomPro: link de parceria - Marketfacil
+        title: Ir para a JoomPro pelo link de parceria
+FALHA 200 letzee | alt: Cupom Letzee MARKETFACIL - Marketfacil | og:image intacto | imagens 12/12 | "link": 13
+        alt: cupom letzee como aplicar: MARKETFACIL. Use o link da Marketfacil. Letzee.
+        JSON-LD: Use o link da Marketfacil — MARKETFACIL. Ao assinar, no campo de cupom; confira o valor antes de pag
+        JSON-LD: cupom letzee como aplicar: MARKETFACIL. Use o link da Marketfacil. Letzee.
+        JSON-LD: O cupom da Marketfacil para a Letzee é MARKETFACIL. Conferimos o link de parceria e a página da Letz
+        texto: MARKETFACIL Copiar Ir para a Letzee Link de parceria
+FALHA 200 jodda-ia | alt: Cupom Jodda.ia MARKETFACIL30 - Marketfacil | og:image intacto | imagens 12/12 | "link": 13
+        alt: cupom jodda como aplicar: MARKETFACIL30. Use o link da Marketfacil. Jodda.ia.
+        JSON-LD: Use o link da Marketfacil — MARKETFACIL30. Na assinatura, antes de conectar os marketplaces; confira
+        JSON-LD: cupom jodda como aplicar: MARKETFACIL30. Use o link da Marketfacil. Jodda.ia.
+        JSON-LD: O cupom da Marketfacil para a Jodda.ia é MARKETFACIL30. Conferimos o link de parceria e a página da 
+        texto: ia Link de parceria
+FALHA 200 olist-tiny | alt: Cupom Olist Tiny Marketfacil - Marketfacil | og:image intacto | imagens 12/12 | "link": 26
+        content: Cupom Olist Tiny (antigo Tiny ERP): Marketfacil. Pelo link, 30 dias grátis e 6 meses com 50% OFF nos
+        content: Cupom Olist Tiny (antigo Tiny ERP): Marketfacil. Pelo link, 30 dias grátis e 6 meses com 50% OFF nos
+        alt: cupom olist tiny como aplicar: Marketfacil. Use o link da Marketfacil. Olist Tiny.
+        JSON-LD: Confira o campo no cadastro — Marketfacil. O link da Marketfacil já preenche o código. Se faltar, ma
+        JSON-LD: O código entra no cadastro — Marketfacil. Abra o link de parceria e confira o preenchimento antes de
+FALHA 200 contabilidade-para-mercado-livre | alt: Contabilidade para Mercado Livre: Soraia Zogbi Contabilidade - Marketfacil | og:image intacto | imagens 8/8 | "link": 5
+        texto: a Marketfacil Falar com a Soraia no WhatsApp Link de parceria
+        texto: há; é uma indicação Conferido em 09/12/2026: link do WhatsApp Link de parceria Falar com a Sor
+        texto: 026: Página publicada com o contato da página de links da Marketfacil
+        texto: viços que indicamos Aviso de parceria: alguns links desta página são de parceria
+        texto: Links Rápidos Contato Política de Privacidade
+FALHA 200 certificado-digital-para-mercado-livre | alt: Certificado digital para Mercado Livre: Saiber ID - Marketfacil | og:image intacto | imagens 8/8 | "link": 32
+        content: Certificado digital para vender no Mercado Livre: pelo link da Marketfacil, a Saiber ID mostrava e-C
+        content: Certificado digital para vender no Mercado Livre: pelo link da Marketfacil, a Saiber ID mostrava e-C
+        title: Ir para a Saiber ID pelo link de parceria
+        title: Ir para a Saiber ID pelo link de parceria
+        title: Ir para a Saiber ID pelo link de parceria
+FALHA 200 registro-de-fotos-mercado-livre | alt: Registro de fotos para Mercado Livre: Avctoris - Marketfacil | og:image intacto | imagens 8/8 | "link": 19
+        title: Ir para a Avctoris pelo link de parceria
+        title: Ir para a Avctoris pelo link de parceria
+        title: Ir para a Avctoris pelo link de parceria
+        title: Ir para a Avctoris pelo link de parceria
+        title: Ir para a Avctoris pelo link de parceria
+FALHA 200 advogado-mercado-livre | alt: Advogado para Mercado Livre: Dr. Carlos César - Marketfacil | og:image intacto | imagens 8/8 | "link": 6
+        texto: Carlos César Link de parceria
+        texto: há; é uma indicação Conferido em 09/12/2026: link do formulário Link de parceria Falar com o D
+        texto: 026: Página publicada com o contato da página de links da Marketfacil
+        texto: Importação da China para empresas Oferta pelo link Ver detalhes JoomPulse Análise de m
+        texto: viços que indicamos Aviso de parceria: alguns links desta página são de parceria
+=== 11 FALHA(S). Se for o www: no console do wp-admin, await MF.restaurar() volta o .htaccess (ou restaure pelo hPanel com wordpress/backup/htaccess-2026-12-09-antes.txt).

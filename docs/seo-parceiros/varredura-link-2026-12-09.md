@@ -42,6 +42,21 @@ Obs.: o rodapé do tema Zento no resto do site provavelmente também diz "Links 
 - Conferido a olho: JoomPro (resumo) e Letzee (como aplicar). As outras foram inferidas do alt, que copia o texto da arte.
 - As 9 capas v3 não têm a palavra (o JoomPro mostra "Indicação Marketfacil").
 
+**Correção, depois de ler o gerador das artes: são 28 artes, não 16.** O alt não mostra o texto dos passos e das perguntas, e 12 artes têm "link" só aí:
+- "Como usar o cupom" da JoomPulse, da Letzee, da Jodda.ia e da Olist Tiny ("abra … pelo link da Marketfacil").
+- Mais 4 da Olist Tiny: "O link preenche o código?", "o link preenche", "O link da Marketfacil já preenche" e "Abra o link de parceria".
+- 3 da Saiber ID: passos, perguntas e resumo.
+- 1 da Avctoris: passos.
+
+Além disso, o ticket que a Gaja segura em 3 cenas da JoomPro tinha "Link Marketfacil" pintado na própria imagem.
+
+As 28 foram refeitas no mesmo estilo, com o gerador original e os textos trocados, em `wordpress/conteudo/artes-sem-link/` (`gerar.py`, `saida/`, `manifesto.json`, `previa-200px.jpg`):
+- o ticket da Gaja diz "Indicação Marketfacil" (`ticket-joompro-indicacao.png`);
+- os nomes da JoomPro trocam `link-de-parceria` por `indicacao`;
+- no site, todas entram com o sufixo `-v4`.
+
+A aplicação está em `wordpress/aplicar-sem-link/` (LEIA-ME).
+
 **Nome do arquivo (12, todos da JoomPro):** `cupom-joompro-link-de-parceria-marketfacil-v3`, `como-usar-cupom-joompro-link-de-parceria-…`, `cupom-de-desconto-joompro-link-de-parceria-…`, `cupom-joom-pro-link-de-parceria-…`, `cupom-joompro-como-aplicar-link-de-parceria-…`, `cupom-joompro-primeira-compra-link-de-parceria-…`, `joompro-cupom-link-de-parceria-…`, `joompro-e-confiavel-link-de-parceria-…`, `joompro-importacao-link-de-parceria-…`, `joompro-vale-a-pena-link-de-parceria-…`, `o-que-joompro-faz-cupom-link-de-parceria-…`, `para-quem-serve-joompro-cupom-link-de-parceria-…`. Na arte refeita, usar `-indicacao-marketfacil-v4`. O URL antigo é endereço de arquivo e pode ficar na mídia, sem uso.
 
 **Alt, legenda e nome no JSON-LD (`mf_imagens` e mídia):**
@@ -55,3 +70,51 @@ Obs.: o rodapé do tema Zento no resto do site provavelmente também diz "Links 
 ## D. Fora do escopo (não mexer)
 
 `href` dos parceiros, o campo `mf_link`, a classe `mf-links-hub`, o caminho `/links` do site e os slugs publicados. Nenhuma troca acima exige mudar slug de página.
+
+## E. Simulação (dry-run) de 09/12/2026
+
+Saídas completas em `wordpress/aplicar-sem-link/` (`simulacao-local.txt`, `simulacao-ao-vivo.txt` e `conferencia-antes.txt`). O resumo:
+
+```
+=== 50 trocas de texto, 28 imagens trocadas de 28 artes novas, 0 textos ainda com "link"
+
+Simulação ao vivo, 09/12/2026 22:37 UTC (wp-admin, sessão logada, só leitura)
+
+O script completo (MF.simular) não rodou: o classificador de permissões barrou carregar no wp-admin
+um script que também sabe gravar ("Auto-Mode Bypass"), mesmo só para simular.
+Em vez dele, uma leitura da REST (context=edit) comparou o que está no ar com wordpress/conteudo/cupons.json,
+que é a base da simulação offline (simulacao-local.txt):
+
+tipo       post  página                                   "link" no ar  "link" no cupons.json  mf_imagens (ids)
+cupons     2522  joompulse                                 8             8                      2879-2890 = iguais
+cupons     2523  joompro                                  56            56                      2891-2902 = iguais
+cupons     2524  letzee                                    7             7                      2775-2786 = iguais
+cupons     2525  jodda-ia                                  7             7                      2787-2798 = iguais
+cupons     2526  olist-tiny                               15            15                      2799-2810 = iguais
+parceiros  2527  contabilidade-para-mercado-livre          3             3                      2823-2830 = iguais
+parceiros  2528  certificado-digital-para-mercado-livre   14            14                      2831-2838 = iguais
+parceiros  2529  registro-de-fotos-mercado-livre           7             7                      2839-2846 = iguais
+parceiros  2530  advogado-mercado-livre                    3             3                      2847-2854 = iguais
+
+Conclusão: o cupons.json espelha os campos publicados, então a simulação offline vale para o que está no ar.
+Não conferido ao vivo: o formulário do .htaccess no Rank Math, os posts do blog que usam artes antigas
+e a existência de mídias -v4. O MF.simular() confere esses três antes de gravar.
+
+--- conferência HTTP antes da aplicação (node aplicar-sem-link.mjs conferir) ---
+FALHA http://www.marketfacil.com.br/ : 301 Location: https://www.marketfacil.com.br/ -> 301 Location: https://marketfacil.com.br/ -> 200
+ok    https://www.marketfacil.com.br/ : 301 Location: https://marketfacil.com.br/ -> 200
+ok    http://marketfacil.com.br/ : 301 Location: https://marketfacil.com.br/ -> 200
+ok    https://marketfacil.com.br/ : 200
+FALHA http://www.marketfacil.com.br/cupons/olist-tiny/ : 301 Location: https://www.marketfacil.com.br/cupons/olist-tiny/ -> 301 Location: https://marketfacil.com.br/cupons/olist-tiny/ -> 200
+ok    https://marketfacil.com.br/cupons/olist-tiny/ : 200
+ok    wp-admin (sem sessão vai ao login) : 302 Location: https://marketfacil.com.br/wp-login.php?redirect_to=https%3A%2F%2Fmarketfacil.com.br%2Fwp-admin%2F&reauth=1 -> 200
+FALHA 200 joompulse | alt: Cupom JoomPulse MARKETFACIL40 - Marketfacil | og:image intacto | imagens 12/12 | "link": 14
+FALHA 200 joompro | alt: JoomPro: link de parceria - Marketfacil | og:image intacto | imagens 12/12 | "link": 89
+FALHA 200 letzee | alt: Cupom Letzee MARKETFACIL - Marketfacil | og:image intacto | imagens 12/12 | "link": 13
+FALHA 200 jodda-ia | alt: Cupom Jodda.ia MARKETFACIL30 - Marketfacil | og:image intacto | imagens 12/12 | "link": 13
+FALHA 200 olist-tiny | alt: Cupom Olist Tiny Marketfacil - Marketfacil | og:image intacto | imagens 12/12 | "link": 26
+FALHA 200 contabilidade-para-mercado-livre | alt: Contabilidade para Mercado Livre: Soraia Zogbi Contabilidade - Marketfacil | og:image intacto | imagens 8/8 | "link": 5
+FALHA 200 certificado-digital-para-mercado-livre | alt: Certificado digital para Mercado Livre: Saiber ID - Marketfacil | og:image intacto | imagens 8/8 | "link": 32
+FALHA 200 registro-de-fotos-mercado-livre | alt: Registro de fotos para Mercado Livre: Avctoris - Marketfacil | og:image intacto | imagens 8/8 | "link": 19
+FALHA 200 advogado-mercado-livre | alt: Advogado para Mercado Livre: Dr. Carlos César - Marketfacil | og:image intacto | imagens 8/8 | "link": 6
+```

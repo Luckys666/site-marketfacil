@@ -1,0 +1,89 @@
+=== SIMULAÇÃO OFFLINE sobre wordpress/conteudo/cupons.json (espelho dos campos publicados) ===
+-- joompulse: 7 mudanças
+   mf_resumo[5][1]: "09/12/2026: link de parceria e página de destino" -> "09/12/2026: indicação e página de destino"
+   mf_passos[1]: "Abra a JoomPulse pelo botão "Ir para a JoomPulse". O link já leva a indicação da Marketfacil." -> "Abra a JoomPulse pelo botão "Ir para a JoomPulse". O botão já leva a indicação da Marketfacil."
+   mf_faq[0].r: "O cupom da Marketfacil para a JoomPulse é MARKETFACIL40. Conferimos o link de parceria e a página da JoomPulse em 09/12/2026." -> "O cupom da Marketfacil para a JoomPulse é MARKETFACIL40. Conferimos a indicação e a página da JoomPulse em 09/12/2026."
+   mf_faq[5].r: "A Marketfacil indica a JoomPulse e conferiu o link de parceria e a página de destino em 09/12/2026. Para tirar a dúvida sem risco," -> "A Marketfacil indica a JoomPulse e conferiu a indicação e a página de destino em 09/12/2026. Para tirar a dúvida sem risco, use o "
+   mf_historico[0].texto: "Página publicada com o cupom MARKETFACIL40, o mesmo da página de links da Marketfacil." -> "Página publicada com o cupom MARKETFACIL40, o mesmo da página de indicações da Marketfacil."
+   imagem 2879 como-usar-cupom-joompulse-marketfacil40-v3.webp -> (nova) como-usar-cupom-joompulse-marketfacil40-v4.webp | alt: como usar cupom joompulse: MARKETFACIL40. Como usar o cupom. JoomPulse.
+   imagem 2890 cupom-joompulse-como-aplicar-marketfacil40-v3.webp -> (nova) cupom-joompulse-como-aplicar-marketfacil40-v4.webp | alt: cupom joompulse como aplicar: MARKETFACIL40. Acesse pela Marketfacil. JoomPulse.
+-- joompro: 21 mudanças
+   mf_meta_desc: "Cupom JoomPro: hoje a indicação da Marketfacil vale pelo link de parceria, sem código. Veja como pedir a cotação, se a JoomPro é c" -> "Cupom JoomPro: hoje a indicação da Marketfacil vale pelo botão desta página, sem código. Veja como pedir a cotação, se a JoomPro é"
+   mf_resposta: "No momento, a Marketfacil não tem um código de cupom confirmado para a JoomPro: a indicação vale pelo link de parceria. A JoomPro " -> "No momento, a Marketfacil não tem um código de cupom confirmado para a JoomPro: a indicação vale pelo botão desta página. A JoomPr"
+   mf_resumo[1][1]: "Pelo link de parceria da Marketfacil" -> "Pela indicação da Marketfacil"
+   mf_resumo[5][1]: "09/12/2026: link de parceria e página de destino" -> "09/12/2026: indicação e página de destino"
+   mf_passos[0]: "Abra a JoomPro pelo botão "Ir para a JoomPro". O link já leva a indicação da Marketfacil." -> "Abra a JoomPro pelo botão "Ir para a JoomPro". O botão já leva a indicação da Marketfacil."
+   mf_faq[0].r: "Hoje a Marketfacil não tem um código confirmado para a JoomPro. A indicação vale pelo link de parceria. Quando houver um código co" -> "Hoje a Marketfacil não tem um código confirmado para a JoomPro. A indicação vale pelo botão desta página. Quando houver um código "
+   mf_faq[4].r: "Hoje não há código pela Marketfacil: a indicação vale pelo link de parceria. Outros sites divulgam códigos próprios; se usar algum" -> "Hoje não há código pela Marketfacil: a indicação vale pelo botão desta página. Outros sites divulgam códigos próprios; se usar alg"
+   mf_faq[5].r: "A Marketfacil indica a JoomPro e conferiu o link de parceria e a página de destino em 09/12/2026. Antes de um pedido grande, peça " -> "A Marketfacil indica a JoomPro e conferiu a indicação e a página de destino em 09/12/2026. Antes de um pedido grande, peça a cotaç"
+   mf_historico[0].texto: "Página publicada. Indicação pelo link de parceria, sem código confirmado." -> "Página publicada. Indicação da Marketfacil, sem código confirmado."
+   imagem 2891 como-usar-cupom-joompro-link-de-parceria-marketfacil-v3.webp -> (nova) como-usar-cupom-joompro-indicacao-marketfacil-v4.webp | alt: como usar cupom joompro: Indicação Marketfacil. Como funciona a indicação. JoomPro.
+   imagem 2892 o-que-joompro-faz-cupom-link-de-parceria-marketfacil-v3.webp -> (nova) o-que-joompro-faz-cupom-indicacao-marketfacil-v4.webp | alt: o que joompro faz cupom: Indicação Marketfacil. O que a JoomPro faz. JoomPro.
+   imagem 2893 para-quem-serve-joompro-cupom-link-de-parceria-marketfacil-v3.webp -> (nova) para-quem-serve-joompro-cupom-indicacao-marketfacil-v4.webp | alt: para quem serve joompro cupom: Indicação Marketfacil. Para quem serve. JoomPro.
+   imagem 2894 cupom-de-desconto-joompro-link-de-parceria-marketfacil-v3.webp -> (nova) cupom-de-desconto-joompro-indicacao-marketfacil-v4.webp | alt: cupom de desconto joompro: Indicação Marketfacil. Perguntas rápidas. JoomPro.
+   imagem 2895 cupom-joompro-link-de-parceria-marketfacil-v3.webp -> (nova) cupom-joompro-indicacao-marketfacil-v4.webp | alt: cupom joompro: Indicação Marketfacil. Resumo da indicação. JoomPro.
+   imagem 2896 joompro-cupom-link-de-parceria-marketfacil-v3.webp -> (nova) joompro-cupom-indicacao-marketfacil-v4.webp | alt: joompro cupom: Indicação Marketfacil. Sem código confirmado. JoomPro.
+   imagem 2897 cupom-joompro-primeira-compra-link-de-parceria-marketfacil-v3.webp -> (nova) cupom-joompro-primeira-compra-indicacao-marketfacil-v4.webp | alt: cupom joompro primeira compra: Indicação Marketfacil. Primeira compra: acesse pela Marketfacil. JoomPro.
+   imagem 2898 joompro-importacao-link-de-parceria-marketfacil-v3.webp -> (nova) joompro-importacao-indicacao-marketfacil-v4.webp | alt: joompro importação: Indicação Marketfacil. Da China para empresas. JoomPro.
+   imagem 2899 joompro-vale-a-pena-link-de-parceria-marketfacil-v3.webp -> (nova) joompro-vale-a-pena-indicacao-marketfacil-v4.webp | alt: joompro vale a pena: Indicação Marketfacil. A margem decide. JoomPro.
+   imagem 2900 cupom-joom-pro-link-de-parceria-marketfacil-v3.webp -> (nova) cupom-joom-pro-indicacao-marketfacil-v4.webp | alt: cupom joom pro: Indicação Marketfacil. Indicação da Marketfacil. JoomPro.
+   imagem 2901 joompro-e-confiavel-link-de-parceria-marketfacil-v3.webp -> (nova) joompro-e-confiavel-indicacao-marketfacil-v4.webp | alt: joompro é confiável: Indicação Marketfacil. Antes de um pedido grande. JoomPro.
+   imagem 2902 cupom-joompro-como-aplicar-link-de-parceria-marketfacil-v3.webp -> (nova) cupom-joompro-como-aplicar-indicacao-marketfacil-v4.webp | alt: cupom joompro como aplicar: Indicação Marketfacil. Acesse pela Marketfacil. JoomPro.
+-- letzee: 6 mudanças
+   mf_resumo[5][1]: "09/12/2026: link de parceria e página de destino" -> "09/12/2026: indicação e página de destino"
+   mf_passos[1]: "Abra a Letzee pelo botão "Ir para a Letzee". O link já leva a indicação da Marketfacil." -> "Abra a Letzee pelo botão "Ir para a Letzee". O botão já leva a indicação da Marketfacil."
+   mf_faq[0].r: "O cupom da Marketfacil para a Letzee é MARKETFACIL. Conferimos o link de parceria e a página da Letzee em 09/12/2026." -> "O cupom da Marketfacil para a Letzee é MARKETFACIL. Conferimos a indicação e a página da Letzee em 09/12/2026."
+   mf_historico[0].texto: "Página publicada com o cupom MARKETFACIL, o mesmo da página de links da Marketfacil." -> "Página publicada com o cupom MARKETFACIL, o mesmo da página de indicações da Marketfacil."
+   imagem 2775 como-usar-cupom-letzee-marketfacil-v2.webp -> (nova) como-usar-cupom-letzee-marketfacil-v4.webp | alt: como usar cupom letzee: MARKETFACIL. Como usar o cupom. Letzee.
+   imagem 2786 cupom-letzee-como-aplicar-marketfacil.webp -> (nova) cupom-letzee-como-aplicar-marketfacil-v4.webp | alt: cupom letzee como aplicar: MARKETFACIL. Acesse pela Marketfacil. Letzee.
+-- jodda-ia: 6 mudanças
+   mf_resumo[5][1]: "09/12/2026: link de parceria e página de destino" -> "09/12/2026: indicação e página de destino"
+   mf_passos[1]: "Abra a Jodda.ia pelo botão "Ir para a Jodda.ia". O link já leva a indicação da Marketfacil." -> "Abra a Jodda.ia pelo botão "Ir para a Jodda.ia". O botão já leva a indicação da Marketfacil."
+   mf_faq[0].r: "O cupom da Marketfacil para a Jodda.ia é MARKETFACIL30. Conferimos o link de parceria e a página da Jodda.ia em 09/12/2026." -> "O cupom da Marketfacil para a Jodda.ia é MARKETFACIL30. Conferimos a indicação e a página da Jodda.ia em 09/12/2026."
+   mf_historico[0].texto: "Página publicada com o cupom MARKETFACIL30, o mesmo da página de links da Marketfacil." -> "Página publicada com o cupom MARKETFACIL30, o mesmo da página de indicações da Marketfacil."
+   imagem 2787 como-usar-cupom-jodda-marketfacil30-v2.webp -> (nova) como-usar-cupom-jodda-marketfacil30-v4.webp | alt: como usar cupom jodda: MARKETFACIL30. Como usar o cupom. Jodda.ia.
+   imagem 2798 cupom-jodda-como-aplicar-marketfacil30.webp -> (nova) cupom-jodda-como-aplicar-marketfacil30-v4.webp | alt: cupom jodda como aplicar: MARKETFACIL30. Acesse pela Marketfacil. Jodda.ia.
+-- olist-tiny: 14 mudanças
+   mf_meta_desc: "Cupom Olist Tiny (antigo Tiny ERP): Marketfacil. Pelo link, 30 dias grátis e 6 meses com 50% OFF nos planos mensais. Veja como apl" -> "Cupom Olist Tiny (antigo Tiny ERP): Marketfacil. Pela indicação, 30 dias grátis e 6 meses com 50% OFF nos planos mensais. Veja com"
+   mf_resposta: "O cupom de desconto do Olist Tiny pela Marketfacil é <strong>Marketfacil</strong>, e o link de parceria já preenche o código no ca" -> "O cupom de desconto do Olist Tiny pela Marketfacil é <strong>Marketfacil</strong>, e o botão da Marketfacil já preenche o código n"
+   mf_resumo[0][1]: "<code>Marketfacil</code> (o link de parceria já preenche no cadastro)" -> "<code>Marketfacil</code> (já vem preenchido no cadastro)"
+   mf_resumo[4][1]: "09/12/2026: link de parceria e página de destino" -> "09/12/2026: indicação e página de destino"
+   mf_passos[0]: "Abra a Olist pelo botão "Ir para a Olist". O link já leva a indicação da Marketfacil." -> "Abra a Olist pelo botão "Ir para a Olist". O botão já leva a indicação da Marketfacil."
+   mf_faq[0].r: "O cupom da Marketfacil é Marketfacil. O link de parceria já preenche o código no cadastro da Olist. Conferimos em 09/12/2026." -> "O cupom da Marketfacil é Marketfacil. O botão da Marketfacil já preenche o código no cadastro da Olist. Conferimos em 09/12/2026."
+   mf_faq[4].r: "Os preços de cada plano estão na página da Olist. Pelo link da Marketfacil, em 09/12/2026, os planos mensais vinham com 30 dias gr" -> "Os preços de cada plano estão na página da Olist. Pela indicação da Marketfacil, em 09/12/2026, os planos mensais vinham com 30 di"
+   mf_historico[0].texto: "Página publicada com o cupom Marketfacil, que o link de parceria preenche no cadastro, e a condição vista na página da Olist." -> "Página publicada com o cupom Marketfacil, que já vem preenchido no cadastro, e a condição vista na página da Olist."
+   imagem 2799 como-usar-cupom-olist-tiny-marketfacil-v2.webp -> (nova) como-usar-cupom-olist-tiny-marketfacil-v4.webp | alt: como usar cupom olist tiny: Marketfacil. Como usar o cupom. Olist Tiny.
+   imagem 2802 cupom-de-desconto-olist-tiny-marketfacil-v2.webp -> (nova) cupom-de-desconto-olist-tiny-marketfacil-v4.webp | alt: cupom de desconto olist tiny: Marketfacil. Perguntas rápidas. Olist Tiny.
+   imagem 2803 cupom-olist-tiny-marketfacil-resumo-v2.webp -> (nova) cupom-olist-tiny-marketfacil-v4.webp | alt: cupom olist tiny: Marketfacil. Resumo do cupom. Olist Tiny.
+   imagem 2804 olist-tiny-cupom-marketfacil-v2.webp -> (nova) olist-tiny-cupom-marketfacil-v4.webp | alt: olist tiny cupom: Marketfacil. Confira o campo no cadastro. Olist Tiny.
+   imagem 2808 cupom-de-desconto-tiny-olist-marketfacil-v2.webp -> (nova) cupom-de-desconto-tiny-olist-marketfacil-v4.webp | alt: cupom de desconto tiny olist: Marketfacil. O código entra no cadastro. Olist Tiny.
+   imagem 2810 cupom-olist-tiny-como-aplicar-marketfacil.webp -> (nova) cupom-olist-tiny-como-aplicar-marketfacil-v4.webp | alt: cupom olist tiny como aplicar: Marketfacil. Acesse pela Marketfacil. Olist Tiny.
+-- contabilidade-para-mercado-livre: 2 mudanças
+   mf_resumo[4][1]: "09/12/2026: link do WhatsApp" -> "09/12/2026: contato pelo WhatsApp"
+   mf_historico[0].texto: "Página publicada com o contato da página de links da Marketfacil." -> "Página publicada com o contato da página de indicações da Marketfacil."
+-- certificado-digital-para-mercado-livre: 14 mudanças
+   mf_meta_desc: "Certificado digital para vender no Mercado Livre: pelo link da Marketfacil, a Saiber ID mostrava e-CNPJ A1 de 12 meses por R$ 75 n" -> "Certificado digital para vender no Mercado Livre: pela indicação da Marketfacil, a Saiber ID mostrava e-CNPJ A1 de 12 meses por R$"
+   mf_resposta: "Para emitir nota fiscal eletrônica e acessar serviços do governo com o CNPJ, quem vende em marketplace precisa de certificado digi" -> "Para emitir nota fiscal eletrônica e acessar serviços do governo com o CNPJ, quem vende em marketplace precisa de certificado digi"
+   mf_resumo[1][1]: "R$ 75,00 no PIX (de R$ 200,00), visto pelo link da Marketfacil em 09/12/2026" -> "R$ 75,00 no PIX (de R$ 200,00), visto pela indicação da Marketfacil em 09/12/2026"
+   mf_resumo[2][1]: "R$ 75,00 no PIX (de R$ 150,00), visto pelo link da Marketfacil em 09/12/2026" -> "R$ 75,00 no PIX (de R$ 150,00), visto pela indicação da Marketfacil em 09/12/2026"
+   mf_resumo[4][1]: "Não precisa; o preço vem pelo link" -> "Não precisa; o preço aparece na página do parceiro"
+   mf_resumo[5][1]: "09/12/2026: link de indicação e página de destino" -> "09/12/2026: indicação e página de destino"
+   mf_passos[0]: "Abra a Saiber ID pelo botão "Ir para a Saiber ID". O link já leva a indicação da Marketfacil." -> "Abra a Saiber ID pelo botão "Ir para a Saiber ID". O botão já leva a indicação da Marketfacil."
+   mf_faq[1].r: "Em 09/12/2026, a página da Saiber ID aberta pelo link da Marketfacil mostrava e-CNPJ A1 e e-CPF A1 de 12 meses por R$ 75,00 no PIX" -> "Em 09/12/2026, a página da Saiber ID aberta pela indicação da Marketfacil mostrava e-CNPJ A1 e e-CPF A1 de 12 meses por R$ 75,00 n"
+   mf_faq[2].r: "Não. O preço aparece na página aberta pelo link da Marketfacil." -> "Não. O preço aparece na página aberta pela indicação da Marketfacil."
+   mf_faq[4].r: "A Saiber ID emite certificado digital ICP-Brasil, e a Marketfacil conferiu o link de indicação e a página de destino em 09/12/2026" -> "A Saiber ID emite certificado digital ICP-Brasil, e a Marketfacil conferiu a indicação e a página de destino em 09/12/2026."
+   mf_historico[0].texto: "Página publicada com o link da página de links da Marketfacil, que leva à Saiber ID, e o preço visto nessa página." -> "Página publicada com a indicação da Marketfacil para a Saiber ID e o preço visto na página do parceiro."
+   imagem 2831 certificado-digital-para-mercado-livre-indicacao-marketfacil-v2.webp -> (nova) certificado-digital-para-mercado-livre-indicacao-marketfacil-v4.webp | alt: certificado digital para mercado livre: Indicação Marketfacil. Como funciona a indicação. Saiber ID.
+   imagem 2834 certificado-digital-saiber-id-indicacao-marketfacil-v2.webp -> (nova) certificado-digital-saiber-id-indicacao-marketfacil-v4.webp | alt: certificado digital saiber id: Indicação Marketfacil. Perguntas rápidas. Saiber ID.
+   imagem 2835 e-cnpj-a1-indicacao-marketfacil-v2.webp -> (nova) e-cnpj-a1-indicacao-marketfacil-v4.webp | alt: e-cnpj a1: Indicação Marketfacil. Resumo da indicação. Saiber ID.
+-- registro-de-fotos-mercado-livre: 6 mudanças
+   mf_resposta: "Para ter prova de que as fotos e os vídeos dos seus anúncios são seus, a Marketfacil indica a Avctoris, que faz registro de direit" -> "Para ter prova de que as fotos e os vídeos dos seus anúncios são seus, a Marketfacil indica a Avctoris, que faz registro de direit"
+   mf_resumo[5][1]: "Não há; é uma indicação pelo link" -> "Não há; é uma indicação da Marketfacil"
+   mf_resumo[6][1]: "09/12/2026: link de indicação e página de destino" -> "09/12/2026: indicação e página de destino"
+   mf_passos[0]: "Abra a Avctoris pelo botão "Ir para a Avctoris". O link de indicação leva ao cadastro." -> "Abra a Avctoris pelo botão "Ir para a Avctoris". O botão leva ao cadastro."
+   mf_historico[0].texto: "Página publicada com o link de indicação da página de links da Marketfacil." -> "Página publicada com a indicação da Marketfacil."
+   imagem 2839 registro-de-fotos-mercado-livre-indicacao-marketfacil-v2.webp -> (nova) registro-de-fotos-mercado-livre-indicacao-marketfacil-v4.webp | alt: registro de fotos mercado livre: Indicação Marketfacil. Como funciona a indicação. Avctoris.
+-- advogado-mercado-livre: 2 mudanças
+   mf_resumo[4][1]: "09/12/2026: link do formulário" -> "09/12/2026: formulário de contato"
+   mf_historico[0].texto: "Página publicada com o contato da página de links da Marketfacil." -> "Página publicada com o contato da página de indicações da Marketfacil."
+=== 50 trocas de texto, 28 imagens trocadas de 28 artes novas, 0 textos ainda com "link"

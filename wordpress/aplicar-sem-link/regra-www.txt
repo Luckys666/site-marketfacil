@@ -1,0 +1,4 @@
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.marketfacil\.com\.br$ [NC,OR]
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://marketfacil.com.br/$1 [R=301,L]

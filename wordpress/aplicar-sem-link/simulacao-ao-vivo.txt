@@ -1,0 +1,21 @@
+Simulação ao vivo, 09/12/2026 22:37 UTC (wp-admin, sessão logada, só leitura)
+
+O script completo (MF.simular) não rodou: o classificador de permissões barrou carregar no wp-admin
+um script que também sabe gravar ("Auto-Mode Bypass"), mesmo só para simular.
+Em vez dele, uma leitura da REST (context=edit) comparou o que está no ar com wordpress/conteudo/cupons.json,
+que é a base da simulação offline (simulacao-local.txt):
+
+tipo       post  página                                   "link" no ar  "link" no cupons.json  mf_imagens (ids)
+cupons     2522  joompulse                                 8             8                      2879-2890 = iguais
+cupons     2523  joompro                                  56            56                      2891-2902 = iguais
+cupons     2524  letzee                                    7             7                      2775-2786 = iguais
+cupons     2525  jodda-ia                                  7             7                      2787-2798 = iguais
+cupons     2526  olist-tiny                               15            15                      2799-2810 = iguais
+parceiros  2527  contabilidade-para-mercado-livre          3             3                      2823-2830 = iguais
+parceiros  2528  certificado-digital-para-mercado-livre   14            14                      2831-2838 = iguais
+parceiros  2529  registro-de-fotos-mercado-livre           7             7                      2839-2846 = iguais
+parceiros  2530  advogado-mercado-livre                    3             3                      2847-2854 = iguais
+
+Conclusão: o cupons.json espelha os campos publicados, então a simulação offline vale para o que está no ar.
+Não conferido ao vivo: o formulário do .htaccess no Rank Math, os posts do blog que usam artes antigas
+e a existência de mídias -v4. O MF.simular() confere esses três antes de gravar.
