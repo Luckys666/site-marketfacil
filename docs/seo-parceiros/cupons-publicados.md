@@ -190,6 +190,13 @@ Os 5 cupons ficam em `/cupons/{marca}/`. Só a Olist mudou. Os 4 serviços passa
   - Os 92 anexos antigos (2612 a 2703) ficaram na mídia sem uso, sem exclusão.
   - Conferido por curl: as 92 URLs servem o mesmo md5 das artes finais, nenhuma página ou post usa mais um anexo antigo, os links de parceria continuam idênticos e os sitemaps listam 60 e 32 imagens novas.
   - Quando as artes da JoomPulse e do JoomPro com a capivara forem refeitas, a troca no lugar continua bloqueada: o caminho é o mesmo, com nomes `-v3` ou com alguém subindo o arquivo pela mídia.
+- **Artes da Joom com a Gaja 3D (-v3):**
+  - O Codex refez as 24 artes da JoomPulse e do JoomPro (lista em `arquivos-trocados-gaja.md`).
+  - Elas entraram como mídias novas, IDs 2879 a 2902, com o nome do arquivo -v2 trocado por `-v3`.
+  - O alt, o título e a legenda foram copiados dos anexos -v2.
+  - O `mf_imagens` de `/cupons/joompulse/` e `/cupons/joompro/` aponta para os IDs novos. O único post que usava imagens da Joom é o `lista-de-fornecedores-gratuita`, com 2 imagens trocadas, conferido entre os 100 posts.
+  - Os anexos -v2 substituídos (2763 a 2774 e 2811 a 2822) ficaram sem uso, sem exclusão.
+  - Cache do LiteSpeed limpo e IndexNow enviado para as 2 páginas, o post e o sitemap (200). PageSpeed oficial no celular de `/cupons/joompulse/`: 100 nas 4 notas.
 - **Reverter:** reenvie o 1.4.0 (sem CTAs) ou esvazie `mf_imagens`. Nos posts, use a revisão anterior.
 
 ## Rodada 6 (09/12/2026, noite): capas v3 com o cupom grande
