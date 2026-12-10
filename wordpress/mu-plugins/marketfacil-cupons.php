@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Marketfacil Cupons
  * Description: Tipo de conteúdo "cupom" em /cupons/{parceiro}/ e hub /cupons/, com modelo leve próprio (sem tema, sem page builder), JSON-LD e sitemap do Rank Math. LUC-588.
- * Version: 1.4.5
+ * Version: 1.4.6
  * Author: Marketfacil
  * Requires PHP: 7.4
  * License: Proprietário
@@ -24,7 +24,7 @@ defined( 'ABSPATH' ) || exit;
 if ( defined( 'MF_CUPONS_VERSION' ) ) {
 	return;
 }
-define( 'MF_CUPONS_VERSION', '1.4.5' );
+define( 'MF_CUPONS_VERSION', '1.4.6' );
 
 /**
  * Campos do cupom. Tipo "json" = string com JSON, validada na gravação.
@@ -34,6 +34,8 @@ define( 'MF_CUPONS_VERSION', '1.4.5' );
  * mf_codigo_status  "confirmado" ou "a_confirmar". "a_confirmar" mostra um aviso na página.
  * mf_conferido_em   Data da última conferência (AAAA-MM-DD). Alimenta o selo, o dateModified e o mês do title.
  * mf_conferido_fonte  De onde veio a data: "checagem" (ou vazio) = conferida pela Marketfacil; "parceiro" =
+ *                   (1.4.6) "nao_confirmado" = a conferência automática falhou 2 vezes seguidas ou a manual
+ *                   está sem data: a página fica sem selo, sem lastReviewed e sem validFrom.
  *                   informada pelo parceiro, sem checagem. Só "checagem" mostra o selo "Cupom conferido em"
  *                   e vira dateModified/lastReviewed; "parceiro" mostra "Informado pelo parceiro em".
  *                   A rotina de segunda grava mf_conferido_em = AAAA-MM-DD e mf_conferido_fonte = checagem.
@@ -49,7 +51,7 @@ define( 'MF_CUPONS_VERSION', '1.4.5' );
  * mf_tipo           "sistema" ou "servico" (agrupa o hub).
  * mf_categoria      Rótulo curto da área ("Análise de mercado").
  * mf_h1             H1 próprio (para serviço sem cupom). Vazio = "Cupom de desconto {Parceiro}: {código}".
- * mf_titulo_seo     Title próprio. Aceita {mes} e {ano}. Vazio = padrão com o código.
+ * mf_titulo_seo     Title próprio. Desde o 1.4.6, {mes} e {ano} são apagados (cupom fixo, sem data). Vazio = padrão com o código.
  * mf_meta_desc      Meta description.
  * mf_beneficio      Benefício confirmado, em texto curto. Vazio = a página não fala em benefício.
  * mf_resposta       Resposta direta (2 ou 3 frases).
@@ -402,14 +404,13 @@ function mf_cupons_mes_ano( $iso ) {
 function mf_cupons_titulo( $post_id ) {
 	$parceiro = mf_cupons_campo( $post_id, 'mf_parceiro' );
 	$codigo   = mf_cupons_campo( $post_id, 'mf_codigo' );
-	list( $mes, $ano ) = mf_cupons_mes_ano( mf_cupons_campo( $post_id, 'mf_conferido_em' ) );
 	$modelo = mf_cupons_campo( $post_id, 'mf_titulo_seo' );
 	if ( '' === $modelo ) {
-		$modelo = $codigo
-			? 'Cupom de desconto ' . $parceiro . ' {mes} {ano}: ' . $codigo
-			: 'Cupom de desconto ' . $parceiro . ' {mes} {ano}';
+		$modelo = $codigo ? 'Cupom ' . $parceiro . ': ' . $codigo : 'Cupom de desconto ' . $parceiro;
 	}
-	$titulo = str_replace( array( '{mes}', '{ano}' ), array( $mes, $ano ), $modelo );
+	// 1.4.6: cupom fixo de parceiro não leva mês nem ano no title. {mes} e {ano} antigos são apagados.
+	$titulo = trim( preg_replace( '/\s+/u', ' ', str_replace( array( '{mes}', '{ano}' ), '', $modelo ) ) );
+	$titulo = preg_replace( '/\s+([:,.)])/u', '$1', $titulo );
 	return mf_cupons_com_sufixo( $titulo );
 }
 
@@ -488,7 +489,8 @@ function mf_cupons_html_vantagem( $post_id, $codigo ) {
 		return '';
 	}
 	$titulo = isset( $v['titulo'] ) && is_string( $v['titulo'] ) && '' !== $v['titulo'] ? $v['titulo'] : 'Por que assinar com o cupom da Marketfacil';
-	$o = '<section class="mf-vant" aria-labelledby="mf-vant-t"><h2 id="mf-vant-t">' . esc_html( $titulo ) . '</h2>';
+	$o  = '<section class="mf-vant" aria-labelledby="mf-vant-t"><h2 id="mf-vant-t">' . esc_html( $titulo ) . '</h2>';
+	$o .= '<p class="mf-vant-fixo">' . mf_cupons_svg( 'escudo' ) . '<span>' . esc_html( mf_cupons_texto_permanente( $codigo ) ) . '</span></p>';
 	if ( $c ) {
 		list( $preco, $com, $mensal, $total, $meses ) = $c;
 		$plano = isset( $conta['plano'] ) ? (string) $conta['plano'] : '';
@@ -850,6 +852,7 @@ function mf_cupons_css() {
 		'.mf-ir.mf-ir2{margin-top:8px;background:#fff;color:var(--acd);border:2px solid var(--ac);box-shadow:none}',
 		'.mf-inf{display:inline-flex;align-items:center;background:var(--bg2,#f3f3f6);color:var(--tx2,#555);font:600 13px/1 var(--ft);padding:8px 12px;border-radius:100px;white-space:nowrap}',
 		'.mf-vant{margin:20px 0 8px;padding:18px 18px 8px;border:2px solid var(--ok);border-radius:16px;background:var(--okb)}.mf-vant h2{margin:0 0 12px;font-size:20px}',
+		'.mf-vant-fixo{display:flex;gap:8px;align-items:flex-start;margin:0 0 12px;font-weight:700}.mf-vant-fixo svg{flex:none;width:20px;height:20px;margin-top:2px}',
 		'.mf-conta{display:grid;gap:6px;margin:0 0 8px}.mf-conta p{display:flex;justify-content:space-between;gap:12px;margin:0;padding:8px 12px;background:#fff;border-radius:10px;font-size:15px}.mf-conta .mf-eco{font-size:17px;color:var(--ok)}',
 		'.mf-vant-l{list-style:none;margin:8px 0;padding:0}.mf-vant-l li{display:flex;gap:8px;align-items:flex-start;margin:0 0 8px;font-size:15px}.mf-vant-l svg{flex:none;width:18px;height:18px;margin-top:2px;color:var(--ok)}',
 		'.mf-ok{display:inline-flex;align-items:center;gap:6px;background:var(--okb);color:var(--ok);font:700 13px/1 var(--ft);padding:8px 12px 8px 10px;border-radius:100px;white-space:nowrap}.mf-ok svg{width:16px;height:16px}',
@@ -1624,8 +1627,7 @@ function mf_cupons_html_hub() {
 	$posts    = mf_cupons_lista( 'cupom' );
 	$servicos = mf_cupons_lista( 'parceiro' );
 	list( $ultimo, $modificado ) = mf_cupons_datas( $posts );
-	list( $mes, $ano ) = mf_cupons_mes_ano( $ultimo );
-	$titulo    = mf_cupons_com_sufixo( 'Cupons para vendedores: ' . $mes . ' ' . $ano );
+	$titulo    = mf_cupons_com_sufixo( 'Cupons para vendedores de marketplace' );
 	$h1        = 'Cupons de desconto para quem vende no Mercado Livre e na Shopee';
 	$nomes     = array_map(
 		function ( $p ) {
@@ -1736,4 +1738,580 @@ function mf_cupons_html_hub_parceiros() {
 	$o .= '<p class="mf-aviso">' . mf_cupons_texto( mf_cupons_aviso_afiliado() ) . '</p>';
 	$o .= '</main>' . mf_cupons_rodape() . '</body></html>';
 	return $o;
+}
+
+
+/* ------------------------------------------------------------------ */
+/* 1.4.6: conferência semanal automática, mapa dos parceiros e seed     */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Os cupons da Marketfacil são fixos de parceiro, não promoções com prazo. A conferência só confirma,
+ * uma vez por semana, que o destino e o código continuam funcionando, e avisa se a condição pública mudar.
+ *
+ * Campos privados (com "_", fora da REST e da página pública; editados no quadro "Conferência e parceria"):
+ *   _mf_prova_texto      Texto que precisa aparecer no HTML do destino (o código ou o nome do plano). Opcional.
+ *   _mf_conf_modo        "auto" (padrão) ou "manual" (anti-bot, página só em JavaScript).
+ *   _mf_conf_manual_em   Data da última conferência manual (AAAA-MM-DD).
+ *   _mf_portal           Portal de afiliado (só no admin).
+ *   _mf_comissao         Nossa comissão (só no admin; nunca sai em página pública).
+ *   _mf_enderecos        Outros endereços de indicação, um por linha (só no admin).
+ * Estado da conferência (gravado pela rotina):
+ *   _mf_conf_status (ok | falha | manual | sem_destino), _mf_conf_motivo, _mf_conf_falhas, _mf_conf_ultima (ISO),
+ *   _mf_conf_tokens (JSON: partes do endereço de afiliado que o parceiro manteve na 1ª conferência boa),
+ *   _mf_conf_trecho (trecho de texto em volta da prova, para avisar mudança de condição), _mf_conf_rebaixado.
+ */
+function mf_cupons_texto_permanente( $codigo ) {
+	return apply_filters( 'mf_cupons_texto_permanente', $codigo . ' é um cupom exclusivo e permanente da Marketfacil: não é promoção com prazo.', $codigo );
+}
+
+/** Quem vê e mexe no mapa, na comissão e na conferência (filtro mf_cupons_capacidade). */
+function mf_cupons_cap() {
+	return (string) apply_filters( 'mf_cupons_capacidade', 'manage_options' );
+}
+
+function mf_cupons_campos_privados() {
+	return array( '_mf_prova_texto', '_mf_conf_modo', '_mf_conf_manual_em', '_mf_portal', '_mf_comissao', '_mf_enderecos' );
+}
+
+/** Data de hoje no fuso do site (AAAA-MM-DD). */
+function mf_cupons_hoje() {
+	return function_exists( 'wp_date' ) ? wp_date( 'Y-m-d' ) : gmdate( 'Y-m-d' );
+}
+
+// Agenda semanal. Roda no servidor (WP-Cron); o cron real da hospedagem chama o wp-cron.php (veja o pacote da manhã).
+add_action( 'init', 'mf_cupons_agendar', 20 );
+function mf_cupons_agendar() {
+	if ( ! wp_next_scheduled( 'mf_cupons_conferir_todos' ) ) {
+		wp_schedule_event( time() + HOUR_IN_SECONDS, 'weekly', 'mf_cupons_conferir_todos' );
+	}
+}
+if ( function_exists( 'register_deactivation_hook' ) ) {
+	register_deactivation_hook(
+		__FILE__,
+		function () {
+			wp_clear_scheduled_hook( 'mf_cupons_conferir_todos' );
+		}
+	);
+}
+add_action( 'mf_cupons_conferir_todos', 'mf_cupons_conferir_todos' );
+
+/** Confere todos os cupons e parceiros publicados (sem lista fixa) e avisa o IndexNow só das páginas cuja data mudou. */
+function mf_cupons_conferir_todos() {
+	if ( get_transient( 'mf_cupons_conferindo' ) ) {
+		return array(); // outra rodada em andamento
+	}
+	set_transient( 'mf_cupons_conferindo', 1, 30 * MINUTE_IN_SECONDS );
+	if ( function_exists( 'set_time_limit' ) ) {
+		@set_time_limit( 600 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+	}
+	$mudaram = array();
+	foreach ( mf_cupons_tipos() as $tipo ) {
+		foreach ( mf_cupons_lista( $tipo ) as $p ) {
+			$r = mf_cupons_conferir_um( $p->ID );
+			if ( ! empty( $r['data_mudou'] ) ) {
+				$mudaram[] = get_permalink( $p );
+			}
+		}
+	}
+	update_option( 'mf_cupons_conf_ultima_rodada', gmdate( 'c' ), false );
+	delete_transient( 'mf_cupons_conferindo' );
+	if ( $mudaram ) {
+		$mudaram[] = home_url( '/cupons/' );
+		$mudaram[] = home_url( '/parceiros/' );
+		mf_cupons_indexnow( array_values( array_unique( $mudaram ) ) );
+	}
+	return $mudaram;
+}
+
+/**
+ * Partes do endereço de afiliado que identificam a indicação: os valores da query string
+ * e o trecho do caminho igual ao código (ex.: /planos-e-precos/MARKETFACIL/).
+ */
+function mf_cupons_tokens_afiliado( $url, $codigo ) {
+	$tokens = array();
+	$q      = (string) wp_parse_url( $url, PHP_URL_QUERY );
+	if ( '' !== $q ) {
+		parse_str( $q, $vars );
+		foreach ( $vars as $k => $v ) {
+			if ( is_string( $v ) && '' !== $v ) {
+				$tokens[] = $k . '=' . $v;
+			}
+		}
+	}
+	$caminho = trim( (string) wp_parse_url( $url, PHP_URL_PATH ), '/' );
+	foreach ( '' === $caminho ? array() : explode( '/', $caminho ) as $parte ) {
+		if ( $codigo && 0 === strcasecmp( $parte, $codigo ) ) {
+			$tokens[] = '/' . $parte;
+		}
+	}
+	return $tokens;
+}
+
+function mf_cupons_url_tem_token( $url, $token ) {
+	if ( '/' === $token[0] ) {
+		return false !== stripos( '/' . trim( (string) wp_parse_url( $url, PHP_URL_PATH ), '/' ) . '/', $token . '/' );
+	}
+	list( $k, $v ) = array_pad( explode( '=', $token, 2 ), 2, '' );
+	parse_str( (string) wp_parse_url( $url, PHP_URL_QUERY ), $vars );
+	return isset( $vars[ $k ] ) && 0 === strcasecmp( (string) $vars[ $k ], $v );
+}
+
+/** Texto visível em volta da prova (para avisar quando o parceiro muda a condição na página pública). */
+function mf_cupons_trecho_prova( $html, $prova ) {
+	$texto = preg_replace( '/\s+/u', ' ', wp_strip_all_tags( preg_replace( '#<(script|style|noscript)[^>]*>.*?</\1>#is', ' ', (string) $html ) ) );
+	if ( '' === $prova ) {
+		return '';
+	}
+	$i = function_exists( 'mb_stripos' ) ? mb_stripos( $texto, $prova ) : stripos( $texto, $prova );
+	if ( false === $i ) {
+		return '';
+	}
+	$ini = max( 0, $i - 160 );
+	return trim( function_exists( 'mb_substr' ) ? mb_substr( $texto, $ini, 320 + ( function_exists( 'mb_strlen' ) ? mb_strlen( $prova ) : strlen( $prova ) ) ) : substr( $texto, $ini, 320 + strlen( $prova ) ) );
+}
+
+/**
+ * Uma conferência. Devolve array( 'status', 'motivo', 'data_mudou' ).
+ * Passou: grava mf_conferido_em = hoje com fonte "checagem" (dateModified e lastmod acompanham).
+ * Falhou 2 vezes seguidas: fonte "nao_confirmado" (sem selo), código "a_confirmar" e e-mail ao admin.
+ */
+function mf_cupons_conferir_um( $post_id ) {
+	$codigo  = (string) mf_cupons_campo( $post_id, 'mf_codigo' );
+	$link    = (string) mf_cupons_campo( $post_id, 'mf_link' );
+	$modo    = (string) get_post_meta( $post_id, '_mf_conf_modo', true );
+	$antes   = (string) mf_cupons_campo( $post_id, 'mf_conferido_em' );
+	$fonte0  = (string) mf_cupons_campo( $post_id, 'mf_conferido_fonte' );
+	update_post_meta( $post_id, '_mf_conf_ultima', gmdate( 'c' ) );
+
+	if ( 'manual' === $modo ) {
+		$manual = (string) get_post_meta( $post_id, '_mf_conf_manual_em', true );
+		mf_cupons_aplicar_manual( $post_id, $manual );
+		update_post_meta( $post_id, '_mf_conf_status', 'manual' );
+		update_post_meta( $post_id, '_mf_conf_motivo', $manual ? 'Conferência manual em ' . mf_cupons_data_br( $manual ) : ( 'nao_confirmado' === (string) mf_cupons_campo( $post_id, 'mf_conferido_fonte' ) ? 'Manual, sem data: página sem selo' : 'Manual, sem data nova: mantida a última conferência real' ) );
+		return array( 'status' => 'manual', 'motivo' => '', 'data_mudou' => $antes !== (string) mf_cupons_campo( $post_id, 'mf_conferido_em' ) || $fonte0 !== (string) mf_cupons_campo( $post_id, 'mf_conferido_fonte' ) );
+	}
+	if ( ! mf_cupons_link_ok( $link ) ) {
+		update_post_meta( $post_id, '_mf_conf_status', 'sem_destino' );
+		update_post_meta( $post_id, '_mf_conf_motivo', 'Sem endereço de destino' );
+		return array( 'status' => 'sem_destino', 'motivo' => '', 'data_mudou' => false );
+	}
+
+	$prova  = trim( (string) get_post_meta( $post_id, '_mf_prova_texto', true ) );
+	$motivo = '';
+	$resp   = ( function_exists( 'wp_safe_remote_get' ) ? 'wp_safe_remote_get' : 'wp_remote_get' )(
+		$link,
+		array(
+			'timeout'     => 15,
+			'redirection' => 10,
+			'user-agent'  => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36 MarketfacilCupons/' . MF_CUPONS_VERSION,
+			'headers'     => array( 'Accept-Language' => 'pt-BR,pt;q=0.9' ),
+		)
+	);
+	$html    = '';
+	$final   = $link;
+	$antibot = false;
+	if ( is_wp_error( $resp ) ) {
+		$motivo = 'Erro de conexão: ' . $resp->get_error_message();
+	} else {
+		$cod  = (int) wp_remote_retrieve_response_code( $resp );
+		$html = (string) wp_remote_retrieve_body( $resp );
+		if ( isset( $resp['http_response'] ) && is_object( $resp['http_response'] ) && method_exists( $resp['http_response'], 'get_response_object' ) ) {
+			$obj   = $resp['http_response']->get_response_object();
+			$final = ( is_object( $obj ) && ! empty( $obj->url ) ) ? (string) $obj->url : $link;
+		}
+		$antibot = ( 403 === $cod || 503 === $cod || 429 === $cod ) && preg_match( '/cf-chl|challenge-platform|Just a moment|Attention Required|captcha/i', $html );
+		if ( $antibot ) {
+			$motivo = 'Bloqueado por anti-bot (HTTP ' . $cod . '): marque a conferência como manual';
+		} elseif ( 200 !== $cod ) {
+			$motivo = 'O destino respondeu HTTP ' . $cod;
+		}
+	}
+	if ( '' === $motivo ) {
+		// O parâmetro de afiliado continua na URL final quando o parceiro o mantinha na 1ª conferência boa.
+		// Os tokens valem para o destino em que foram guardados; se o mf_link mudar, são recalculados.
+		$guardados = json_decode( (string) get_post_meta( $post_id, '_mf_conf_tokens', true ), true );
+		$tokens    = mf_cupons_tokens_afiliado( $link, $codigo );
+		if ( ! is_array( $guardados ) || md5( $link ) !== (string) get_post_meta( $post_id, '_mf_conf_tokens_de', true ) ) {
+			$guardados = array_values( array_filter( $tokens, function ( $t ) use ( $final ) { return mf_cupons_url_tem_token( $final, $t ); } ) );
+			update_post_meta( $post_id, '_mf_conf_tokens', wp_json_encode( $guardados ) );
+			update_post_meta( $post_id, '_mf_conf_tokens_de', md5( $link ) );
+		}
+		foreach ( $guardados as $t ) {
+			if ( ! mf_cupons_url_tem_token( $final, $t ) ) {
+				$motivo = 'O parceiro tirou ' . $t . ' do endereço final (' . $final . ')';
+				break;
+			}
+		}
+	}
+	if ( '' === $motivo && '' !== $prova && false === stripos( $html, $prova ) ) {
+		$motivo = 'O texto de prova "' . $prova . '" não aparece na página do parceiro';
+	}
+
+	$titulo = get_the_title( $post_id );
+	if ( $antibot ) {
+		// Anti-bot não prova que o cupom morreu: não conta falha nem tira o selo; avisa uma vez para marcar como manual.
+		if ( 'bloqueado' !== (string) get_post_meta( $post_id, '_mf_conf_status', true ) ) {
+			mf_cupons_email(
+				'Conferência bloqueada por anti-bot: ' . $titulo,
+				"O site do parceiro bloqueou a conferência automática.\n\nDestino: $link\nMotivo: $motivo\n\nConfira à mão e marque o cupom como conferência manual, com a data, no quadro \"Conferência e parceria\".\nMapa dos parceiros: " . admin_url( 'edit.php?post_type=cupom&page=mf-cupons-mapa' )
+			);
+		}
+		update_post_meta( $post_id, '_mf_conf_status', 'bloqueado' );
+		update_post_meta( $post_id, '_mf_conf_motivo', $motivo );
+		return array( 'status' => 'bloqueado', 'motivo' => $motivo, 'data_mudou' => false );
+	}
+	if ( '' === $motivo ) {
+		update_post_meta( $post_id, '_mf_conf_falhas', 0 );
+		update_post_meta( $post_id, '_mf_conf_status', 'ok' );
+		update_post_meta( $post_id, '_mf_conf_motivo', 'Destino 200' . ( $prova ? ' e prova "' . $prova . '" encontrada' : '' ) );
+		update_post_meta( $post_id, 'mf_conferido_em', mf_cupons_hoje() );
+		update_post_meta( $post_id, 'mf_conferido_fonte', 'checagem' );
+		$rebaixado = (string) get_post_meta( $post_id, '_mf_conf_rebaixado', true );
+		if ( '' !== $rebaixado ) {
+			// Volta o status que o código tinha antes do rebaixamento ('1' = gravado pela 1ª versão desta rotina).
+			update_post_meta( $post_id, 'mf_codigo_status', '1' === $rebaixado ? 'confirmado' : $rebaixado );
+			delete_post_meta( $post_id, '_mf_conf_rebaixado' );
+		}
+		// Mudou a condição pública? Compara o trecho em volta da prova com o da conferência anterior.
+		$trecho   = mf_cupons_trecho_prova( $html, $prova );
+		$anterior = (string) get_post_meta( $post_id, '_mf_conf_trecho', true );
+		if ( '' !== $trecho && '' !== $anterior && $trecho !== $anterior ) {
+			mf_cupons_email(
+				'Condição mudou na página do parceiro: ' . $titulo,
+				"A página do parceiro mudou em volta do texto de prova \"$prova\".\n\nAntes:\n$anterior\n\nAgora:\n$trecho\n\nConfira o benefício publicado em " . get_permalink( $post_id ) . "\nMapa dos parceiros: " . admin_url( 'edit.php?post_type=cupom&page=mf-cupons-mapa' )
+			);
+		}
+		if ( '' !== $trecho ) {
+			update_post_meta( $post_id, '_mf_conf_trecho', $trecho );
+		}
+	} else {
+		$falhas = (int) get_post_meta( $post_id, '_mf_conf_falhas', true ) + 1;
+		update_post_meta( $post_id, '_mf_conf_falhas', $falhas );
+		update_post_meta( $post_id, '_mf_conf_status', 'falha' );
+		update_post_meta( $post_id, '_mf_conf_motivo', $motivo );
+		if ( $falhas >= 2 && 'nao_confirmado' !== $fonte0 ) {
+			// Nenhum cupom morto fica com selo.
+			update_post_meta( $post_id, 'mf_conferido_fonte', 'nao_confirmado' );
+			$status0 = (string) mf_cupons_campo( $post_id, 'mf_codigo_status' );
+			if ( $codigo && 'a_confirmar' !== $status0 ) {
+				update_post_meta( $post_id, 'mf_codigo_status', 'a_confirmar' );
+				update_post_meta( $post_id, '_mf_conf_rebaixado', '' !== $status0 ? $status0 : 'confirmado' );
+			}
+			mf_cupons_email(
+				'Cupom não confirmado: ' . $titulo,
+				"A conferência automática falhou 2 vezes seguidas.\n\nCupom: $titulo (" . ( $codigo ? $codigo : 'sem código' ) . ")\nDestino: $link\nMotivo: $motivo\n\nO selo saiu da página e o código aparece como \"a confirmar\" até a próxima conferência boa.\nPágina: " . get_permalink( $post_id ) . "\nMapa dos parceiros: " . admin_url( 'edit.php?post_type=cupom&page=mf-cupons-mapa' )
+			);
+		}
+	}
+	$depois = (string) mf_cupons_campo( $post_id, 'mf_conferido_em' );
+	$fonte1 = (string) mf_cupons_campo( $post_id, 'mf_conferido_fonte' );
+	return array( 'status' => '' === $motivo ? 'ok' : 'falha', 'motivo' => $motivo, 'data_mudou' => $antes !== $depois || $fonte0 !== $fonte1 );
+}
+
+/** AAAA-MM-DD válida e não futura. */
+function mf_cupons_data_valida( $data ) {
+	$data = (string) $data;
+	return (bool) preg_match( '/^(\d{4})-(\d{2})-(\d{2})$/', $data, $m ) && checkdate( (int) $m[2], (int) $m[3], (int) $m[1] ) && $data <= mf_cupons_hoje();
+}
+
+/**
+ * Conferência manual: com data, a página mostra essa data no selo. Sem data, mantém a última conferência real
+ * que já estava gravada (fonte "checagem"); se não houver nenhuma, fica sem selo. Nenhuma data inventada.
+ */
+function mf_cupons_aplicar_manual( $post_id, $data ) {
+	if ( mf_cupons_data_valida( $data ) ) {
+		update_post_meta( $post_id, 'mf_conferido_em', $data );
+		update_post_meta( $post_id, 'mf_conferido_fonte', 'checagem' );
+		return;
+	}
+	$real = preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) mf_cupons_campo( $post_id, 'mf_conferido_em' ) )
+		&& in_array( (string) mf_cupons_campo( $post_id, 'mf_conferido_fonte' ), array( '', 'checagem' ), true );
+	if ( ! $real ) {
+		update_post_meta( $post_id, 'mf_conferido_fonte', 'nao_confirmado' );
+	}
+}
+
+function mf_cupons_email( $assunto, $texto ) {
+	$para = apply_filters( 'mf_cupons_email_admin', get_option( 'admin_email' ) );
+	return $para ? wp_mail( $para, '[Marketfacil Cupons] ' . $assunto, $texto ) : false;
+}
+
+/**
+ * IndexNow: reaproveita a chave do Instant Indexing do Rank Math (o arquivo /{chave}.txt já responde 200).
+ * O filtro mf_cupons_indexnow_chave permite informar outra chave.
+ */
+function mf_cupons_indexnow_chave() {
+	$chave = '';
+	$opcoes = get_option( 'rank-math-options-instant-indexing' );
+	if ( is_array( $opcoes ) && ! empty( $opcoes['indexnow_api_key'] ) ) {
+		$chave = (string) $opcoes['indexnow_api_key'];
+	}
+	return (string) apply_filters( 'mf_cupons_indexnow_chave', $chave );
+}
+
+function mf_cupons_indexnow( $urls ) {
+	$chave = mf_cupons_indexnow_chave();
+	if ( ! $urls || ! preg_match( '/^[a-zA-Z0-9-]{8,128}$/', $chave ) ) {
+		update_option( 'mf_cupons_indexnow_ultimo', array( 'em' => gmdate( 'c' ), 'resultado' => $urls ? 'sem chave do Rank Math' : 'nada a enviar', 'urls' => $urls ), false );
+		return false;
+	}
+	$host = (string) wp_parse_url( home_url( '/' ), PHP_URL_HOST );
+	$resp = wp_remote_post(
+		'https://api.indexnow.org/indexnow',
+		array(
+			'timeout' => 15,
+			'headers' => array( 'Content-Type' => 'application/json; charset=utf-8' ),
+			'body'    => wp_json_encode(
+				array(
+					'host'        => $host,
+					'key'         => $chave,
+					'keyLocation' => home_url( '/' . $chave . '.txt' ),
+					'urlList'     => array_values( $urls ),
+				)
+			),
+		)
+	);
+	$cod = is_wp_error( $resp ) ? $resp->get_error_message() : (int) wp_remote_retrieve_response_code( $resp );
+	update_option( 'mf_cupons_indexnow_ultimo', array( 'em' => gmdate( 'c' ), 'resultado' => $cod, 'urls' => $urls ), false );
+	return $cod;
+}
+
+// Cupom ou parceiro novo publicado: hub e sitemap já o incluem sozinhos (consulta sem lista fixa); aqui vai o IndexNow.
+add_action( 'transition_post_status', 'mf_cupons_ao_publicar', 10, 3 );
+function mf_cupons_ao_publicar( $novo, $antigo, $post ) {
+	if ( 'publish' === $novo && 'publish' !== $antigo && in_array( $post->post_type, mf_cupons_tipos(), true ) ) {
+		$lista = array( get_permalink( $post ), home_url( 'parceiro' === $post->post_type ? '/parceiros/' : '/cupons/' ) );
+		if ( function_exists( 'wp_schedule_single_event' ) ) {
+			wp_schedule_single_event( time() + 60, 'mf_cupons_indexnow_evento', array( $lista ) );
+		} else {
+			mf_cupons_indexnow( $lista );
+		}
+	}
+}
+add_action( 'mf_cupons_indexnow_evento', 'mf_cupons_indexnow' );
+
+// lastmod do sitemap do Rank Math acompanha a última conferência real.
+add_filter(
+	'rank_math/sitemap/entry',
+	function ( $url, $tipo, $objeto ) {
+		if ( is_object( $objeto ) && isset( $objeto->post_type ) && in_array( $objeto->post_type, mf_cupons_tipos(), true ) ) {
+			$real = mf_cupons_conferido_real( $objeto->ID );
+			if ( $real ) {
+				$url['mod'] = $real . 'T12:00:00+00:00';
+			}
+		}
+		return $url;
+	},
+	10,
+	3
+);
+
+/* ---------- seed do cadastro (portal, comissão, prova, modo e campos do 1.4.5 das páginas novas) ---------- */
+
+/**
+ * Lê seed-parceiros.php (junto do plugin; PHP que devolve um array, para não ficar baixável como JSON)
+ * e preenche só os campos vazios. Cada página recebe o seed uma vez por versão; página que ainda não existe
+ * recebe quando for criada.
+ * Formato: {"versao":"…","parceiros":{"slug":{"_mf_portal":"…","_mf_comissao":"…","_mf_prova_texto":"…",
+ *          "_mf_conf_modo":"auto|manual","campos":{"mf_link2":"…","mf_vantagem":{…}}}}}
+ */
+add_action( 'init', 'mf_cupons_aplicar_seed', 30 );
+function mf_cupons_aplicar_seed( $arquivo = '' ) {
+	$arquivo = $arquivo ? $arquivo : __DIR__ . '/seed-parceiros.php';
+	if ( ! is_readable( $arquivo ) ) {
+		return 0;
+	}
+	$seed = include $arquivo;
+	if ( ! is_array( $seed ) || empty( $seed['parceiros'] ) || get_option( 'mf_cupons_seed_versao' ) === ( $seed['versao'] ?? '' ) ) {
+		return 0;
+	}
+	$feitos  = 0;
+	$estado  = get_option( 'mf_cupons_seed_slugs' );
+	$prontos = ( is_array( $estado ) && ( $estado['versao'] ?? '' ) === ( $seed['versao'] ?? '' ) ) ? (array) $estado['slugs'] : array();
+	foreach ( $seed['parceiros'] as $slug => $dados ) {
+		if ( in_array( $slug, $prontos, true ) ) {
+			continue;
+		}
+		$achado = get_posts( array( 'post_type' => mf_cupons_tipos(), 'name' => $slug, 'post_status' => array( 'publish', 'draft', 'pending', 'private' ), 'posts_per_page' => 1, 'no_found_rows' => true ) );
+		if ( ! $achado ) {
+			continue;
+		}
+		$id        = $achado[0]->ID;
+		$prontos[] = $slug;
+		foreach ( $dados as $chave => $valor ) {
+			if ( 'campos' === $chave && is_array( $valor ) ) {
+				$campos = mf_cupons_campos();
+				foreach ( $valor as $k => $v ) {
+					if ( isset( $campos[ $k ] ) && '' === (string) get_post_meta( $id, $k, true ) ) {
+						$v = is_array( $v ) ? wp_json_encode( $v, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) : (string) $v;
+						update_post_meta( $id, $k, mf_cupons_sanitizar( $v, $campos[ $k ] ) );
+						$feitos++;
+					}
+				}
+			} elseif ( in_array( $chave, mf_cupons_campos_privados(), true ) && '' === (string) get_post_meta( $id, $chave, true ) ) {
+				update_post_meta( $id, $chave, sanitize_textarea_field( (string) $valor ) );
+				$feitos++;
+			}
+		}
+	}
+	update_option( 'mf_cupons_seed_slugs', array( 'versao' => (string) ( $seed['versao'] ?? '' ), 'slugs' => $prontos ), false );
+	if ( count( $prontos ) === count( $seed['parceiros'] ) ) {
+		update_option( 'mf_cupons_seed_versao', (string) ( $seed['versao'] ?? '' ), true );
+	}
+	return $feitos;
+}
+
+/* ---------- cadastro do cupom: quadro "Conferência e parceria" ---------- */
+
+add_action( 'add_meta_boxes', 'mf_cupons_quadro' );
+function mf_cupons_quadro() {
+	if ( ! current_user_can( mf_cupons_cap() ) ) {
+		return;
+	}
+	foreach ( mf_cupons_tipos() as $tipo ) {
+		add_meta_box( 'mf-cupons-conf', 'Conferência e parceria (só no admin)', 'mf_cupons_quadro_html', $tipo, 'normal', 'high' );
+	}
+}
+
+function mf_cupons_quadro_html( $post ) {
+	wp_nonce_field( 'mf_cupons_quadro', 'mf_cupons_quadro_nonce' );
+	$v    = function ( $k ) use ( $post ) { return (string) get_post_meta( $post->ID, $k, true ); };
+	$modo = $v( '_mf_conf_modo' ) ? $v( '_mf_conf_modo' ) : 'auto';
+	echo '<table class="form-table"><tbody>';
+	echo '<tr><th><label for="mf_prova">Texto de prova</label></th><td><input class="regular-text" id="mf_prova" name="_mf_prova_texto" value="' . esc_attr( $v( '_mf_prova_texto' ) ) . '"><p class="description">Opcional. Precisa aparecer no HTML da página do parceiro (o código ou o nome do plano). Se o texto em volta mudar, o admin recebe um e-mail.</p></td></tr>';
+	echo '<tr><th>Conferência</th><td><label><input type="radio" name="_mf_conf_modo" value="auto"' . checked( $modo, 'auto', false ) . '> Automática, toda semana</label><br><label><input type="radio" name="_mf_conf_modo" value="manual"' . checked( $modo, 'manual', false ) . '> Manual (anti-bot ou página só em JavaScript)</label></td></tr>';
+	echo '<tr><th><label for="mf_manual">Última conferência manual</label></th><td><input type="date" id="mf_manual" name="_mf_conf_manual_em" value="' . esc_attr( $v( '_mf_conf_manual_em' ) ) . '"><p class="description">Só vale no modo manual. Sem data, a página fica sem selo.</p></td></tr>';
+	echo '<tr><th><label for="mf_portal">Portal de afiliado</label></th><td><input class="regular-text" id="mf_portal" name="_mf_portal" value="' . esc_attr( $v( '_mf_portal' ) ) . '"></td></tr>';
+	echo '<tr><th><label for="mf_comissao">Nossa comissão</label></th><td><input class="regular-text" id="mf_comissao" name="_mf_comissao" value="' . esc_attr( $v( '_mf_comissao' ) ) . '"><p class="description">Nunca aparece na página pública.</p></td></tr>';
+	echo '<tr><th><label for="mf_end">Outros endereços de indicação</label></th><td><textarea class="large-text" rows="3" id="mf_end" name="_mf_enderecos">' . esc_textarea( $v( '_mf_enderecos' ) ) . '</textarea><p class="description">Um por linha. O endereço principal e o segundo botão ficam nos campos mf_link e mf_link2.</p></td></tr>';
+	$st = $v( '_mf_conf_status' );
+	if ( $st ) {
+		echo '<tr><th>Último resultado</th><td>' . esc_html( $st . ': ' . $v( '_mf_conf_motivo' ) ) . '</td></tr>';
+	}
+	echo '</tbody></table>';
+}
+
+add_action( 'save_post', 'mf_cupons_salvar_quadro', 10, 2 );
+function mf_cupons_salvar_quadro( $post_id, $post ) {
+	if ( ! isset( $_POST['mf_cupons_quadro_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['mf_cupons_quadro_nonce'] ) ), 'mf_cupons_quadro' ) ) {
+		return;
+	}
+	if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || ! current_user_can( 'edit_post', $post_id ) || ! current_user_can( mf_cupons_cap() ) || ! in_array( $post->post_type, mf_cupons_tipos(), true ) ) {
+		return;
+	}
+	foreach ( mf_cupons_campos_privados() as $k ) {
+		$val = isset( $_POST[ $k ] ) ? sanitize_textarea_field( wp_unslash( $_POST[ $k ] ) ) : '';
+		if ( '_mf_conf_modo' === $k ) {
+			$val = 'manual' === $val ? 'manual' : 'auto';
+		}
+		if ( '_mf_conf_manual_em' === $k && ! mf_cupons_data_valida( $val ) ) {
+			$val = '';
+		}
+		update_post_meta( $post_id, $k, $val );
+	}
+	if ( 'manual' === get_post_meta( $post_id, '_mf_conf_modo', true ) ) {
+		mf_cupons_aplicar_manual( $post_id, (string) get_post_meta( $post_id, '_mf_conf_manual_em', true ) );
+	}
+}
+
+/* ---------- mapa dos parceiros (Cupons → Mapa dos parceiros) ---------- */
+
+add_action( 'admin_menu', 'mf_cupons_menu_admin' );
+function mf_cupons_menu_admin() {
+	add_submenu_page( 'edit.php?post_type=cupom', 'Mapa dos parceiros', 'Mapa dos parceiros', mf_cupons_cap(), 'mf-cupons-mapa', 'mf_cupons_mapa_html' );
+}
+
+/** Conteúdo cru da /links (para a coluna "Na /links"). */
+function mf_cupons_conteudo_links() {
+	$p = get_page_by_path( 'links' );
+	return $p ? (string) $p->post_content : '';
+}
+
+/** Linhas do mapa: um parceiro por linha, sem lista fixa. */
+function mf_cupons_mapa_linhas() {
+	$links  = mf_cupons_conteudo_links();
+	$linhas = array();
+	foreach ( mf_cupons_tipos() as $tipo ) {
+		foreach ( mf_cupons_lista( $tipo ) as $p ) {
+			$id    = $p->ID;
+			$ends  = array_values( array_filter( array_merge( array( mf_cupons_campo( $id, 'mf_link' ), mf_cupons_campo( $id, 'mf_link2' ) ), preg_split( '/\R/', (string) get_post_meta( $id, '_mf_enderecos', true ) ) ) ) );
+			$na    = array();
+			foreach ( $ends as $e ) {
+				$na[ $e ] = '' !== $links && ( false !== strpos( $links, 'href="' . $e . '"' ) || false !== strpos( $links, 'href="' . esc_attr( $e ) . '"' ) );
+			}
+			$vant = mf_cupons_campo( $id, 'mf_vantagem' );
+			$ben  = (string) mf_cupons_campo( $id, 'mf_beneficio' );
+			if ( '' === $ben && ! empty( $vant['conta']['pct'] ) ) {
+				$ben = $vant['conta']['pct'] . '% por ' . (int) $vant['conta']['meses'] . ' mês(es)';
+			}
+			$linhas[] = array(
+				'id'        => $id,
+				'parceiro'  => mf_cupons_campo( $id, 'mf_parceiro' ) ? mf_cupons_campo( $id, 'mf_parceiro' ) : get_the_title( $p ),
+				'tipo'      => $tipo,
+				'codigo'    => (string) mf_cupons_campo( $id, 'mf_codigo' ),
+				'portal'    => (string) get_post_meta( $id, '_mf_portal', true ),
+				'enderecos' => $na,
+				'beneficio' => $ben,
+				'comissao'  => (string) get_post_meta( $id, '_mf_comissao', true ),
+				'conferido' => (string) mf_cupons_campo( $id, 'mf_conferido_em' ),
+				'fonte'     => (string) mf_cupons_campo( $id, 'mf_conferido_fonte' ),
+				'modo'      => get_post_meta( $id, '_mf_conf_modo', true ) ? (string) get_post_meta( $id, '_mf_conf_modo', true ) : 'auto',
+				'status'    => (string) get_post_meta( $id, '_mf_conf_status', true ),
+				'motivo'    => (string) get_post_meta( $id, '_mf_conf_motivo', true ),
+				'ultima'    => (string) get_post_meta( $id, '_mf_conf_ultima', true ),
+			);
+		}
+	}
+	return $linhas;
+}
+
+function mf_cupons_mapa_html() {
+	if ( ! current_user_can( mf_cupons_cap() ) ) {
+		return;
+	}
+	$prox = wp_next_scheduled( 'mf_cupons_conferir_todos' );
+	echo '<div class="wrap"><h1>Mapa dos parceiros</h1>';
+	if ( isset( $_GET['mf_conferido'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		echo '<div class="notice notice-success"><p>Conferência feita.</p></div>';
+	}
+	echo '<p>Conferência automática toda semana. Última rodada: ' . esc_html( (string) get_option( 'mf_cupons_conf_ultima_rodada', '-' ) ) . '. Próxima: ' . esc_html( $prox ? gmdate( 'Y-m-d H:i', $prox ) . ' UTC' : 'não agendada' ) . '. Comissão e portal aparecem só aqui.</p>';
+	echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+	wp_nonce_field( 'mf_cupons_conferir_agora' );
+	echo '<input type="hidden" name="action" value="mf_cupons_conferir_agora"><p><button class="button button-primary" name="id" value="todos">Conferir todos agora</button></p>';
+	echo '<table class="widefat striped"><thead><tr><th>Parceiro</th><th>Código</th><th>Portal</th><th>Endereços de indicação (na /links?)</th><th>Benefício do cliente</th><th>Nossa comissão</th><th>Última conferência</th><th>Resultado</th><th></th></tr></thead><tbody>';
+	foreach ( mf_cupons_mapa_linhas() as $l ) {
+		$ends = '';
+		foreach ( $l['enderecos'] as $e => $na ) {
+			$ends .= '<div><code style="word-break:break-all">' . esc_html( $e ) . '</code> ' . ( $na ? '✅ na /links' : '— fora da /links' ) . '</div>';
+		}
+		$data = $l['conferido'] ? mf_cupons_data_br( $l['conferido'] ) . ' (' . ( $l['fonte'] ? $l['fonte'] : 'checagem' ) . ')' : '-';
+		echo '<tr><td><a href="' . esc_url( get_edit_post_link( $l['id'] ) ) . '">' . esc_html( $l['parceiro'] ) . '</a><br><small>' . esc_html( $l['tipo'] . ', ' . $l['modo'] ) . '</small></td>';
+		echo '<td>' . esc_html( $l['codigo'] ? $l['codigo'] : '-' ) . '</td>';
+		$portal = $l['portal'] ? ( preg_match( '#^https?://#i', $l['portal'] ) ? '<a href="' . esc_url( $l['portal'] ) . '" target="_blank" rel="noopener">' . esc_html( (string) wp_parse_url( $l['portal'], PHP_URL_HOST ) ) . '</a>' : esc_html( $l['portal'] ) ) : '-';
+		echo '<td>' . $portal . '</td>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		echo '<td>' . $ends . '</td><td>' . esc_html( $l['beneficio'] ? $l['beneficio'] : '-' ) . '</td><td>' . esc_html( $l['comissao'] ? $l['comissao'] : '-' ) . '</td>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		echo '<td>' . esc_html( $data ) . '</td><td>' . esc_html( ( $l['status'] ? $l['status'] : 'ainda não conferido' ) . ( $l['motivo'] ? ': ' . $l['motivo'] : '' ) ) . '</td>';
+		echo '<td><button class="button" name="id" value="' . (int) $l['id'] . '">Conferir agora</button></td></tr>';
+	}
+	echo '</tbody></table></form></div>';
+}
+
+add_action( 'admin_post_mf_cupons_conferir_agora', 'mf_cupons_conferir_agora' );
+function mf_cupons_conferir_agora() {
+	if ( ! current_user_can( mf_cupons_cap() ) ) {
+		wp_die( 'Sem permissão.' );
+	}
+	check_admin_referer( 'mf_cupons_conferir_agora' );
+	$id = isset( $_POST['id'] ) ? sanitize_text_field( wp_unslash( $_POST['id'] ) ) : '';
+	if ( 'todos' === $id ) {
+		mf_cupons_conferir_todos();
+	} elseif ( absint( $id ) && in_array( get_post_type( absint( $id ) ), mf_cupons_tipos(), true ) ) {
+		$r = mf_cupons_conferir_um( absint( $id ) );
+		if ( ! empty( $r['data_mudou'] ) ) {
+			mf_cupons_indexnow( array( get_permalink( absint( $id ) ) ) );
+		}
+	}
+	wp_safe_redirect( admin_url( 'edit.php?post_type=cupom&page=mf-cupons-mapa&mf_conferido=1' ) );
+	exit;
 }
