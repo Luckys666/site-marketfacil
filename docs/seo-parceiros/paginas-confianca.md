@@ -266,7 +266,8 @@ Cada página tem um bloco em primeira pessoa (`mf_depoimentos.visita`) montado s
 
 | Parceiro | Como conhece (texto da página) |
 |---|---|
-| JoomPulse, JoomPro | Conheci os escritórios e a equipe e estive em eventos com eles |
+| JoomPulse | A Marketfacil foi o primeiro parceiro da JoomPulse; conheci os escritórios e a equipe e estive em eventos com eles |
+| JoomPro | Conheci os escritórios e a equipe e estive em eventos com eles |
 | Olist | Tenho contato com a Olist há anos |
 | Letzee, Jodda.ia | Conheci a equipe em eventos do setor |
 | Saiber iD, Bling, Avctoris | Conheço pessoalmente o pessoal |
@@ -274,7 +275,7 @@ Cada página tem um bloco em primeira pessoa (`mf_depoimentos.visita`) montado s
 
 Marcadores que continuam abertos (comentário HTML, não aparecem na página):
 
-- **JoomPulse:** `uso` (há quanto tempo usa, para quê, uma decisão que a ferramenta ajudou a tomar) e `para_quem` (o que incomoda, para quem não indicaria).
+- **JoomPulse:** `para_quem` (o que incomoda, para quem não indicaria). O `uso` foi preenchido com a fala do Lucas: a Marketfacil foi o primeiro parceiro da JoomPulse e, desde o começo, ela ajuda os clientes a encontrar produtos novos com margem e a analisar a concorrência.
 - **Soraia:** [Lucas: número do registro da Soraia no CRC-SP, se ela autorizar]
 - **Dr. Carlos César:** [Lucas: número da OAB do Dr. Carlos César e cidade do escritório, para conferência no CNA]
 
