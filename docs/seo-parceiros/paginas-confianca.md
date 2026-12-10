@@ -258,7 +258,7 @@ O plugin 1.5.0 foi refeito sobre o 1.4.6 (workspace `seo-cupons-construcao`), ma
 | `/analises/saiber-id-e-confiavel/` | `/parceiros/certificado-digital-para-mercado-livre/` | Ótima, verificada, 9,6 (100% resolvidas, 18 h) | 64.003.507/0001-81, desde 12/2025 |
 | `/analises/avctoris-e-confiavel/` | `/parceiros/registro-de-fotos-mercado-livre/` | Sem reputação, não verificada, 0 reclamações | 50.833.129/0001-59, desde 05/2023 |
 | `/analises/soraia-zogbi-contabilidade-e-confiavel/` | `/parceiros/contabilidade-para-mercado-livre/` | Não se aplica (escritório) | 14.940.443/0001-77, desde 01/2012 |
-| `/analises/advogado-dr-carlos-cesar-e-confiavel/` | `/parceiros/advogado-mercado-livre/` | Não se aplica (advocacia) | Não conferido (falta a OAB) |
+| `/analises/advogado-dr-carlos-cesar-e-confiavel/` | `/parceiros/advogado-mercado-livre/` | Não se aplica (advocacia) | Carlos Cesar Soares, OAB/SP 390.510, Franca (SP) |
 
 ### Fala do Lucas
 
@@ -276,8 +276,7 @@ Cada página tem um bloco em primeira pessoa (`mf_depoimentos.visita`) montado s
 Marcadores que continuam abertos (comentário HTML, não aparecem na página):
 
 - **JoomPulse:** `para_quem` (o que incomoda, para quem não indicaria). O `uso` foi preenchido com a fala do Lucas: a Marketfacil foi o primeiro parceiro da JoomPulse e, desde o começo, ela ajuda os clientes a encontrar produtos novos com margem e a analisar a concorrência.
-- **Soraia:** [Lucas: número do registro da Soraia no CRC-SP, se ela autorizar]
-- **Dr. Carlos César:** [Lucas: número da OAB do Dr. Carlos César e cidade do escritório, para conferência no CNA]
+- Soraia e Dr. Carlos César: preenchidos em 10/12/2026 (CRC nº 1SP210826/O-3, autorizado pela Soraia; OAB/SP 390.510, Franca/SP).
 
 ### Como publicar (quando entrar no zip único)
 
