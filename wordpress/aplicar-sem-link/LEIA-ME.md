@@ -6,7 +6,7 @@ Tudo pronto para uma aplicação só, feita por quem tiver permissão de publica
 
 1. **Simulação completa.** Para se houver bloqueio. Exemplos: texto que ainda teria "link", arquivo com SHA-256 diferente ou arquivo faltando.
 2. **Backup.** Guarda os campos `mf_*` das 9 páginas, a versão do plugin e o `.htaccess`. Vai para um arquivo JSON baixado, para o `localStorage` e para `window.MF_BACKUP`.
-3. **Plugin 1.4.3.** Sobe por *Enviar plugin → Substituir*, confere a versão e confere que ficou ativo. O 1.4.2 fica de fora, porque punha "link de parceria" no alt da capa da JoomPro.
+3. **Plugin 1.4.5.** Sobe por *Enviar plugin → Substituir*, confere a versão e confere que ficou ativo. Junta o 1.4.3 (textos sem "link"), o 1.4.4 (capa com `srcset`, miniaturas, descrições dos hubs) e o 1.4.5 (selo pela origem da data, bloco "Por que assinar", segundo botão, tabela sem "Link de parceria"). Depois do envio, o script relê as páginas, porque `mf_conferido_fonte`, `mf_vantagem` e `mf_link2` só existem na REST a partir do 1.4.5. O 1.4.2 e o 1.5.0 ficam de fora: os dois põem "link" em texto visível.
 4. **28 artes.** Entram como mídias novas com nome `-v4`, com alt, legenda e título. Se o arquivo já existe, é reaproveitado, então pode rodar de novo.
 5. **Campos.** Troca os textos dos campos (`trocas.json`) e as 28 entradas do `mf_imagens` (id, alt, legenda, arquivo, w, h).
 6. **Cache.** Limpa o cache do LiteSpeed (*Purge All*).
@@ -22,7 +22,9 @@ As mídias antigas ficam na biblioteca, sem uso. Nada é apagado.
 ## JoomPro com o cupom MARKETFACIL10 (10/12/2026)
 
 - A JoomPro não usa as trocas de texto: `substituir.json` traz os campos dela por inteiro e a capa nova, que vira a imagem destacada (`featured_media`). As 12 artes dela saem de `../conteudo/artes-joompro-codigo/` (com o código), não das -v4 "indicação".
-- Já foi aplicada sozinha, com `await MF.aplicar({so:['joompro'], plugin:false, www:false})` (mídias 2904 a 2916). Na aplicação completa, as mídias são reaproveitadas e os campos já batem, então nada dela é regravado.
+- Foi aplicada sozinha em 10/12, com `await MF.aplicar({so:['joompro'], plugin:false, www:false})` (mídias 2904 a 2916). Depois o Lucas confirmou os 10%: os campos dela mudam de novo, entram as 12 artes -v5 (`../conteudo/artes-cupom-percentual/`) e, com o plugin 1.4.5, `mf_conferido_fonte = parceiro` (selo "Informado pelo parceiro em") e o bloco "Por que usar".
+- Jodda.ia (10/12): MARKETFACIL30 = 30% por 3 meses, lido no painel de afiliado; Starter a R$ 97,90 conferido em joddaia.com.br/planos. Campos inteiros em `substituir.json` e 12 artes -v5.
+- `rest-ajustes.js` (otimização de 09/12) está nesta pasta sem as descrições da JoomPro e da Jodda, que voltariam por cima das novas.
 - `esperado.json` agora espera o `og:image` novo da JoomPro e confere o código visível nas 5 páginas com cupom.
 - Arquivos sem colar no console: `node wordpress/aplicar-sem-link/servir-arquivos.mjs` serve `dist/` em `http://127.0.0.1:8765/` (CORS só para marketfacil.com.br). No console: `eval(await (await fetch('http://127.0.0.1:8765/navegador.js')).text()); window.MF_ARQUIVOS_BASE='http://127.0.0.1:8765/arquivos/'`.
 

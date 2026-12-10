@@ -109,6 +109,7 @@
       ],
       "mf_conferido_fonte": "parceiro",
       "mf_vantagem": {
+        "titulo": "Por que usar o cupom da Marketfacil",
         "itens": [
           "Código exclusivo da Marketfacil: 10% de desconto na primeira compra (primeira importação) na JoomPro.",
           "O valor de uma importação depende da cotação, então a economia em reais aparece nela: são 10% do pedido. Confira o desconto na cotação antes de fechar.",
@@ -255,7 +256,7 @@
         "itens": [
           "Código exclusivo da Marketfacil: <code>MARKETFACIL</code>, para usar na assinatura da Letzee.",
           "Dá para testar antes: em 09/12/2026, a Letzee oferecia 15 dias grátis, sem cartão de crédito.",
-          "Sem fidelidade e sem multa, segundo a Letzee. Confira o desconto na tela de pagamento antes de assinar."
+          "Confira o valor final na tela de pagamento antes de assinar."
         ]
       }
     }

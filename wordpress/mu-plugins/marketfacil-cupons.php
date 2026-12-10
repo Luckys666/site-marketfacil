@@ -39,7 +39,8 @@ define( 'MF_CUPONS_VERSION', '1.4.5' );
  *                   A rotina de segunda grava mf_conferido_em = AAAA-MM-DD e mf_conferido_fonte = checagem.
  * mf_vantagem       JSON do bloco "Por que assinar com o cupom da Marketfacil" (logo abaixo do código):
  *                   {"itens":["..."],"conta":{"plano":"Starter","preco":97.9,"pct":30,"meses":3,
- *                   "visto_em":"AAAA-MM-DD","fonte":"página de planos da Jodda.ia"}}. Sem "conta" = sem cálculo.
+ *                   "visto_em":"AAAA-MM-DD","fonte":"página de planos da Jodda.ia"},"titulo":"..."}. Sem "conta" = sem cálculo.
+ *                   "titulo" é opcional (padrão "Por que assinar com o cupom da Marketfacil").
  * mf_link           Endereço de parceria (vai com rel="sponsored nofollow").
  * mf_link_rotulo    Texto do botão ("Ir para a JoomPulse").
  * mf_link2          Segundo destino de parceria, opcional (ex.: Olist Envios para quem já usa o Tiny). Byte a byte, mesmo rel.
@@ -460,6 +461,10 @@ function mf_cupons_conta( $conta ) {
 	if ( ! is_array( $conta ) || ! isset( $conta['preco'], $conta['pct'], $conta['meses'] ) ) {
 		return array();
 	}
+	// "97,90" viraria 97 com (float): sem número de verdade, sem conta.
+	if ( ! is_numeric( $conta['preco'] ) || ! is_numeric( $conta['pct'] ) || ! is_numeric( $conta['meses'] ) ) {
+		return array();
+	}
 	$preco = (float) $conta['preco'];
 	$pct   = (float) $conta['pct'];
 	$meses = (int) $conta['meses'];
@@ -482,7 +487,8 @@ function mf_cupons_html_vantagem( $post_id, $codigo ) {
 	if ( ! $itens && ! $c ) {
 		return '';
 	}
-	$o = '<section class="mf-vant" aria-labelledby="mf-vant-t"><h2 id="mf-vant-t">Por que assinar com o cupom da Marketfacil</h2>';
+	$titulo = isset( $v['titulo'] ) && is_string( $v['titulo'] ) && '' !== $v['titulo'] ? $v['titulo'] : 'Por que assinar com o cupom da Marketfacil';
+	$o = '<section class="mf-vant" aria-labelledby="mf-vant-t"><h2 id="mf-vant-t">' . esc_html( $titulo ) . '</h2>';
 	if ( $c ) {
 		list( $preco, $com, $mensal, $total, $meses ) = $c;
 		$plano = isset( $conta['plano'] ) ? (string) $conta['plano'] : '';
@@ -1272,8 +1278,8 @@ function mf_cupons_html_cupom( $post ) {
 				'name'  => 'BR',
 			),
 		);
-		if ( $conferido ) {
-			$oferta['validFrom'] = $conferido;
+		if ( $conf_real ) {
+			$oferta['validFrom'] = $conf_real;
 		}
 		if ( $logo ) {
 			$oferta['image'] = $logo[0];
@@ -1627,7 +1633,7 @@ function mf_cupons_html_hub() {
 		},
 		$posts
 	);
-	$descricao = 'Cupons da Marketfacil para quem vende em marketplace: ' . implode( ', ', array_filter( $nomes ) ) . '. Códigos conferidos e com data.';
+	$descricao = 'Cupons da Marketfacil para quem vende em marketplace: ' . implode( ', ', array_filter( $nomes ) ) . '. Data e fonte em cada página.';
 
 	$o  = mf_cupons_head(
 		array(
@@ -1644,7 +1650,7 @@ function mf_cupons_html_hub() {
 	$o .= '<main class="mf-w">';
 	$o .= '<nav class="mf-bc" aria-label="Trilha"><a href="' . esc_url( $casa ) . '">Início</a> › Cupons</nav>';
 	$o .= '<h1>' . esc_html( $h1 ) . '</h1>';
-	$o .= '<p class="mf-lead" style="margin-top:0">Aqui ficam os cupons da Marketfacil para quem vende em marketplace. Cada página mostra o código, o acesso ao parceiro e a data em que conferimos.</p>';
+	$o .= '<p class="mf-lead" style="margin-top:0">Aqui ficam os cupons da Marketfacil para quem vende em marketplace. Cada página mostra o código, o acesso ao parceiro e a data da informação: conferida pela Marketfacil ou informada pelo parceiro.</p>';
 	$o .= '<ul class="mf-pills" style="margin-top:18px"><li>' . count( $posts ) . ' cupons</li><li>' . count( $servicos ) . ' serviços indicados</li>';
 	if ( $ultimo ) {
 		$o .= '<li>Conferidos em ' . mf_cupons_time( $ultimo ) . '</li>';
@@ -1671,7 +1677,15 @@ function mf_cupons_html_hub() {
 			$o .= '<tr><td><a href="' . esc_url( get_permalink( $p ) ) . '">' . esc_html( mf_cupons_campo( $p->ID, 'mf_parceiro' ) ) . '</a></td>';
 			$o .= '<td><code>' . esc_html( mf_cupons_campo( $p->ID, 'mf_codigo' ) ) . '</code></td>';
 			$real = mf_cupons_conferido_real( $p->ID );
-			$o   .= '<td>' . ( $real ? mf_cupons_time( $real ) : ( mf_cupons_time( mf_cupons_campo( $p->ID, 'mf_conferido_em' ) ) . ' (informado pelo parceiro)' ) ) . '</td></tr>';
+			$data = (string) mf_cupons_campo( $p->ID, 'mf_conferido_em' );
+			if ( $real ) {
+				$celula = mf_cupons_time( $real );
+			} elseif ( 'parceiro' === mf_cupons_campo( $p->ID, 'mf_conferido_fonte' ) && preg_match( '/^\d{4}-\d{2}-\d{2}$/', $data ) ) {
+				$celula = mf_cupons_time( $data ) . ' (informado pelo parceiro)';
+			} else {
+				$celula = '-';
+			}
+			$o .= '<td>' . $celula . '</td></tr>';
 		}
 		$o .= '</tbody></table></div>';
 	}

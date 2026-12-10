@@ -129,10 +129,38 @@ foreach ( $GLOBALS['mf_posts'] as $p ) {
 		exit( 1 );
 	}
 	$vant = $GLOBALS['mf_meta'][ $p->ID ]['mf_vantagem'] ?? '';
-	if ( $vant && '' !== $GLOBALS['mf_meta'][ $p->ID ]['mf_codigo'] && false === strpos( $html, 'Por que assinar com o cupom da Marketfacil' ) ) {
+	if ( $vant && '' !== $GLOBALS['mf_meta'][ $p->ID ]['mf_codigo'] && false === strpos( $html, '<section class="mf-vant"' ) ) {
 		fwrite( STDERR, "FALHA: {$p->post_name} tem mf_vantagem e não mostrou o bloco
 " );
 		exit( 1 );
+	}
+	foreach ( array( '"Review"', 'AggregateRating', 'ratingValue' ) as $proibido ) {
+		if ( false !== strpos( $html, $proibido ) ) {
+			fwrite( STDERR, "FALHA: {$p->post_name} tem $proibido no schema
+" );
+			exit( 1 );
+		}
+	}
+	$fonte = $GLOBALS['mf_meta'][ $p->ID ]['mf_conferido_fonte'] ?? '';
+	if ( 'parceiro' === $fonte && ( false === strpos( $html, 'Informado pelo parceiro em' ) || false !== strpos( $html, 'lastReviewed' ) || false !== strpos( $html, 'validFrom' ) || false !== strpos( $html, 'Cupom conferido em' ) ) ) {
+		fwrite( STDERR, "FALHA: {$p->post_name} com data do parceiro tem selo de conferido, lastReviewed ou validFrom
+" );
+		exit( 1 );
+	}
+	if ( 'parceiro' !== $fonte && '' !== ( $GLOBALS['mf_meta'][ $p->ID ]['mf_conferido_em'] ?? '' ) && false === strpos( $html, '"dateModified":"' . $GLOBALS['mf_meta'][ $p->ID ]['mf_conferido_em'] . '"' ) ) {
+		fwrite( STDERR, "FALHA: {$p->post_name} com checagem real não usa a data no dateModified
+" );
+		exit( 1 );
+	}
+	// Conta da Jodda.ia: Starter R$ 97,90, 30% por 3 meses.
+	if ( 'jodda-ia' === $p->post_name && $vant ) {
+		foreach ( array( 'R$ 97,90 por mês', 'R$ 68,53 por mês', 'R$ 88,11 no total', 'R$ 29,37 a menos por mês durante 3 meses' ) as $valor ) {
+			if ( false === strpos( $html, $valor ) ) {
+				fwrite( STDERR, "FALHA: jodda-ia sem \"$valor\" no bloco Por que assinar
+" );
+				exit( 1 );
+			}
+		}
 	}
 	if ( false !== stripos( $html, 'noreferrer' ) ) {
 		fwrite( STDERR, "FALHA: {$p->post_name} tem noreferrer\n" );
