@@ -262,12 +262,21 @@ O plugin 1.5.0 foi refeito sobre o 1.4.6 (workspace `seo-cupons-construcao`), ma
 
 ### Fala do Lucas
 
-Em todas as páginas, a fala dele, literal: "Todos eles são bons parceiros. Eu não indico coisas ruins. Fui pessoalmente conhecer cada um." (campo `mf_depoimentos.visita`). Nada da visita foi inventado. Os detalhes ficam como marcadores, que não aparecem na página (comentário HTML):
+Cada página tem um bloco em primeira pessoa (`mf_depoimentos.visita`) montado só com o que o Lucas disse em 10/12/2026 (fonte: `orquinha-1/memory/seo-parceiros/relacao-com-parceiros.md`): mais de 10 anos no e-commerce e nos marketplaces, como conhece aquele parceiro e "fui pessoalmente conhecer cada um; todos são bons parceiros; não indico coisas ruins". Nenhuma data, nome ou evento específico foi acrescentado.
 
-- **Todas as 10:** `mf_depoimentos.visita_detalhe`. [Lucas: como foi a visita, quem conheceu]
-- **JoomPulse:** `evento` (o evento da Joom da foto do @joompulse), `uso` (há quanto tempo usa, para quê, uma decisão que a ferramenta ajudou a tomar) e `para_quem` (o que incomoda, para quem não indicaria).
-- **Soraia:** comentário no corpo. [Lucas: número do registro da Soraia no CRC-SP, se ela autorizar]
-- **Dr. Carlos César:** comentário no corpo. [Lucas: número da OAB do Dr. Carlos César e cidade do escritório, para conferência no CNA]
+| Parceiro | Como conhece (texto da página) |
+|---|---|
+| JoomPulse, JoomPro | Conheci os escritórios e a equipe e estive em eventos com eles |
+| Olist | Tenho contato com a Olist há anos |
+| Letzee, Jodda.ia | Conheci a equipe em eventos do setor |
+| Saiber iD, Bling, Avctoris | Conheço pessoalmente o pessoal |
+| Dr. Carlos César, Soraia | Conheço pessoalmente |
+
+Marcadores que continuam abertos (comentário HTML, não aparecem na página):
+
+- **JoomPulse:** `uso` (há quanto tempo usa, para quê, uma decisão que a ferramenta ajudou a tomar) e `para_quem` (o que incomoda, para quem não indicaria).
+- **Soraia:** [Lucas: número do registro da Soraia no CRC-SP, se ela autorizar]
+- **Dr. Carlos César:** [Lucas: número da OAB do Dr. Carlos César e cidade do escritório, para conferência no CNA]
 
 ### Como publicar (quando entrar no zip único)
 
@@ -275,4 +284,4 @@ Em todas as páginas, a fala dele, literal: "Todos eles são bons parceiros. Eu 
 2. Para cada item de `wordpress/conteudo/analises.json`: `POST /wp-json/wp/v2/analises` com `slug`, `title`, `status: publish`, `menu_order`, `featured_media: capa_id`, `content` (o HTML de `conteudo`) e `meta` (campos JSON como texto), mais `mf_cupom_id` = ID do post de `cupom_slug` (2522 joompulse, 2523 joompro, 2525 jodda-ia, 2524 letzee, 2526 olist-tiny, 2973 bling, 2528 certificado, 2529 registro de fotos, 2527 contabilidade, 2530 advogado). `links_extras` é só para o teste.
 3. FAQ "A JoomPulse é confiável?" do cupom 2522 apontando para a análise (já está em `cupons.json`).
 4. Limpar o cache do LiteSpeed, conferir `analise-sitemap.xml` no `sitemap_index.xml` e mandar IndexNow das 10 URLs, de `/analises/` e das páginas de cupom e de serviço.
-5. Antes de publicar, preencher ou aceitar vazios os marcadores acima.
+5. Os marcadores acima podem ficar vazios na publicação: não aparecem na página.
