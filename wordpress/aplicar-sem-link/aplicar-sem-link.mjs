@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 const AQUI = dirname(fileURLToPath(import.meta.url));
 const RAIZ = join(AQUI, '..', '..');
 const ARTES = join(RAIZ, 'wordpress', 'conteudo', 'artes-sem-link');
-const ARTES_JOOMPRO = join(RAIZ, 'wordpress', 'conteudo', 'artes-joompro-codigo');
+const ARTES_PCT = join(RAIZ, 'wordpress', 'conteudo', 'artes-cupom-percentual');
 const DIST = join(AQUI, 'dist');
 const ler = (p) => readFileSync(p, 'utf8');
 const lerJson = (p) => JSON.parse(ler(p));
@@ -21,11 +21,14 @@ const sha = (buf) => createHash('sha256').update(buf).digest('hex');
 
 const ESPERADO = lerJson(join(AQUI, 'esperado.json'));
 const TROCAS = lerJson(join(AQUI, 'trocas.json'));
-// JoomPro com cupom (10/12/2026): as 12 artes dela saem de artes-joompro-codigo, e os campos e a capa de substituir.json.
+// JoomPro (10%) e Jodda.ia (30% por 3 meses), 10/12/2026: as 12 artes de cada uma saem de artes-cupom-percentual (-v5),
+// e os campos (e a capa da JoomPro) de substituir.json. As outras páginas usam as -v4 de artes-sem-link.
 const SUBST = lerJson(join(AQUI, 'substituir.json'));
+const PCT = lerJson(join(ARTES_PCT, 'manifesto.json'));
+const PAGINAS_PCT = new Set(PCT.map((a) => a.pagina));
 const MANIFESTO = [
-	...lerJson(join(ARTES, 'manifesto.json')).filter((a) => a.pagina !== 'joompro').map((a) => ({ ...a, pasta: join(ARTES, 'saida') })),
-	...lerJson(join(ARTES_JOOMPRO, 'manifesto.json')).map((a) => ({ ...a, pasta: join(ARTES_JOOMPRO, 'saida') })),
+	...lerJson(join(ARTES, 'manifesto.json')).filter((a) => !PAGINAS_PCT.has(a.pagina)).map((a) => ({ ...a, pasta: join(ARTES, 'saida') })),
+	...PCT.map((a) => ({ ...a, pasta: join(ARTES_PCT, 'saida') })),
 ];
 const SUBSTITUIR = Object.fromEntries(Object.entries(SUBST).filter(([k]) => !k.startsWith('_')));
 const CODIGOS = Object.fromEntries(ESPERADO.paginas.filter((p) => p.codigo).map((p) => [p.slug, p.codigo]));

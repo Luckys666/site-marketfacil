@@ -1,9 +1,9 @@
 {
   "plugin": {
     "arquivo": "marketfacil-cupons/marketfacil-cupons.php",
-    "versao_nova": "1.4.3",
+    "versao_nova": "1.4.5",
     "versao_backup": "1.4.1",
-    "zip_novo": "marketfacil-cupons-1.4.3.zip",
+    "zip_novo": "marketfacil-cupons-1.4.5.zip",
     "zip_backup": "marketfacil-cupons-1.4.1.zip"
   },
   "paginas": [

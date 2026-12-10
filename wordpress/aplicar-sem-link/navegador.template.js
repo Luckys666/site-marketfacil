@@ -4,7 +4,7 @@
  *
  * Roda no console de uma página do wp-admin de marketfacil.com.br, com a sessão logada.
  *   await MF.simular()             só leitura: mostra tudo o que mudaria e confere os pré-requisitos
- *   await MF.aplicar()             backup, plugin 1.4.3, 28 artes, mf_imagens, campos, cache, conferência e regra do www
+ *   await MF.aplicar()             backup, plugin novo (esperado.json), artes, mf_imagens, campos, cache, conferência e regra do www
  *   await MF.aplicar({www:false})  o mesmo, sem a regra do www
  *   await MF.restaurar()           volta campos, mf_imagens, imagem destacada, .htaccess e plugin 1.4.1 a partir do backup
  *   await MF.aplicar({so:['joompro'], plugin:false, www:false})
@@ -115,7 +115,7 @@
 	}
 
 	function planejarPagina(p, novasMidias) {
-		const mudancas = [], restos = [], trocasImagem = [];
+		const mudancas = [], restos = [], trocasImagem = [], semCampo = [];
 		const novaMeta = {};
 		const sub = SUB[p.slug];
 		let capa = null;
@@ -127,7 +127,8 @@
 		if (sub) {
 			// Campos substituídos por inteiro (substituir.json); as trocas de texto não valem para eles.
 			for (const [k, v] of Object.entries(sub.meta)) {
-				if (!(k in (p.meta || {}))) restos.push({ onde: k, texto: 'campo não registrado na REST (plugin antigo?)' });
+				// Campo que o plugin no ar ainda não registra (ex.: mf_vantagem antes do 1.4.5): fica para depois do envio do plugin.
+				if (!(k in (p.meta || {}))) { semCampo.push(k); continue; }
 				const serial = typeof v === 'string' ? v : JSON.stringify(v);
 				const { valor } = lerJsonCampo((p.meta || {})[k]);
 				if (JSON.stringify(valor) !== JSON.stringify(v)) {
@@ -160,7 +161,7 @@
 			const serial = json ? JSON.stringify(novo) : novo;
 			if (JSON.stringify(serial) !== JSON.stringify(bruto)) novaMeta[k] = serial;
 		}
-		return { mudancas, restos, trocasImagem, novaMeta, capa };
+		return { mudancas, restos, trocasImagem, novaMeta, capa, semCampo };
 	}
 
 	async function midiasExistentes() {
@@ -421,6 +422,7 @@
 			for (const t of plano.trocasImagem) log('   imagem ' + t.de + ' -> ' + t.para);
 			if (plano.capa) log('   imagem destacada ' + plano.capa.de + ' -> ' + (plano.capa.para > 0 ? plano.capa.para : '(nova)') + ' ' + plano.capa.arquivo);
 			for (const x of plano.restos) log('   AINDA COM "link": ' + x.onde + ': ' + x.texto.slice(0, 140));
+			if (plano.semCampo.length) log('   campos que o plugin ' + v.versao + ' ainda não registra (' + (plugin ? 'entram depois do envio do plugin ' + D.plugin.versao_nova : 'ficam para quando o plugin ' + D.plugin.versao_nova + ' subir') + '): ' + plano.semCampo.join(', '));
 		}
 		const arquivos = await conferirArquivos(plugin);
 		log('Arquivos: ' + (arquivos.faltam.length ? 'FALTAM ' + arquivos.faltam.length + ' (' + arquivos.faltam.slice(0, 3).join(', ') + '...)' : 'todos presentes') + (arquivos.errados.length ? '; SHA-256 diferente em ' + arquivos.errados.join(', ') : ''));
@@ -469,6 +471,9 @@
 			log('2. plugin ' + D.plugin.versao_nova);
 			await enviarPlugin(D.plugin.zip_novo, D.plugin.versao_nova);
 		} else log('2. plugin: pulado (plugin:false)');
+
+		// Depois do plugin novo, os campos que ele registra passam a existir na REST: relê as páginas.
+		if (plugin) s.paginas = await lerPaginas();
 
 		log('3. artes e capas');
 		const midias = { ...s.existentes };
