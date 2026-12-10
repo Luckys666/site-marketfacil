@@ -1,16 +1,16 @@
 {
-  "_leia": "JoomPro com cupom (Lucas, 10/12/2026). Estes campos substituem por inteiro os da página joompro (as trocas de texto não se aplicam a eles). A capa vira a imagem destacada do post (featured_media). O benefício do código não foi confirmado em fonte oficial da JoomPro: nenhum percentual ou valor.",
+  "_leia": "JoomPro com cupom (Lucas, 10/12/2026). Estes campos substituem por inteiro os da página joompro (as trocas de texto não se aplicam a eles). A capa vira a imagem destacada do post (featured_media). O benefício do código não foi confirmado em fonte oficial da JoomPro: nenhum percentual ou valor. Atualização 10/12/2026: JoomPro com 10% (informado pela JoomPro, mf_conferido_fonte = parceiro), Jodda.ia com MARKETFACIL30 = 30% por 3 meses (painel de afiliado e página de planos, mf_conferido_fonte = checagem) e o bloco \"Por que assinar\" (mf_vantagem) nas 5 páginas com cupom. Campos que só existem a partir do plugin 1.4.5: mf_conferido_fonte e mf_vantagem.",
   "joompro": {
     "meta": {
       "mf_codigo": "MARKETFACIL10",
       "mf_codigo_status": "confirmado",
       "mf_conferido_em": "2026-12-10",
-      "mf_beneficio": "Válido na primeira compra (primeira importação) na JoomPro",
+      "mf_beneficio": "10% de desconto na primeira compra (primeira importação) na JoomPro",
       "mf_categoria": "Importação da China para empresas",
-      "mf_h1": "Cupom JoomPro: MARKETFACIL10 na primeira compra",
-      "mf_titulo_seo": "Cupom JoomPro {mes} {ano}: MARKETFACIL10",
-      "mf_meta_desc": "Cupom JoomPro: MARKETFACIL10, válido na primeira compra (primeira importação). Veja como usar o código, como pedir a cotação e se a JoomPro vale a pena.",
-      "mf_resposta": "O cupom da JoomPro pela Marketfacil é <strong>MARKETFACIL10</strong>, válido na primeira compra (a primeira importação) na JoomPro. A JoomPro faz importação da China para empresas, com cotação em reais, impostos e frete inclusos e entrega no seu estoque, segundo o site dela. O benefício e as regras do código são definidos pela JoomPro.",
+      "mf_h1": "Cupom MARKETFACIL10: 10% na primeira compra na JoomPro",
+      "mf_titulo_seo": "Cupom JoomPro {mes} {ano}: 10% na primeira compra",
+      "mf_meta_desc": "Cupom JoomPro MARKETFACIL10: 10% de desconto na primeira compra (primeira importação). Veja como usar o código, pedir a cotação e se a JoomPro vale a pena.",
+      "mf_resposta": "O cupom da JoomPro pela Marketfacil é <strong>MARKETFACIL10</strong>: 10% de desconto na primeira compra (a primeira importação) na JoomPro. A JoomPro faz importação da China para empresas, com cotação em reais, impostos e frete inclusos e entrega no seu estoque, segundo o site dela. As regras do código são definidas pela JoomPro.",
       "mf_resumo": [
         [
           "Código",
@@ -34,11 +34,11 @@
         ],
         [
           "Desconto",
-          "Definido pela JoomPro; confira na cotação antes de fechar"
+          "10% na primeira compra (primeira importação), informado pela JoomPro à Marketfacil"
         ],
         [
           "Conferido em",
-          "10/12/2026: código da Marketfacil e página de destino"
+          "10/12/2026: código e desconto informados pela JoomPro; página de destino conferida"
         ]
       ],
       "mf_passos": [
@@ -62,15 +62,15 @@
       "mf_faq": [
         {
           "p": "Qual é o cupom da JoomPro?",
-          "r": "O cupom da Marketfacil para a JoomPro é MARKETFACIL10. Ele vale na primeira compra (primeira importação) na JoomPro."
+          "r": "O cupom da Marketfacil para a JoomPro é MARKETFACIL10: 10% de desconto na primeira compra (primeira importação)."
         },
         {
           "p": "Tem cupom JoomPro para a primeira compra?",
-          "r": "Sim: MARKETFACIL10. Use o código na sua primeira importação pela JoomPro. O benefício e as regras são definidos pela JoomPro; confira o valor na cotação antes de fechar."
+          "r": "Sim: MARKETFACIL10, com 10% de desconto na sua primeira importação pela JoomPro. As regras são definidas pela JoomPro; confira o desconto na cotação antes de fechar."
         },
         {
           "p": "Quanto de desconto o MARKETFACIL10 dá?",
-          "r": "O desconto é definido pela JoomPro e não aparece publicado no site dela. Confira o valor na cotação antes de fechar o pedido."
+          "r": "10% de desconto na primeira compra (a primeira importação) na JoomPro. O valor em reais depende da cotação do pedido: confira o desconto nela antes de fechar."
         },
         {
           "p": "O MARKETFACIL10 vale nas compras seguintes?",
@@ -104,9 +104,17 @@
         },
         {
           "data": "2026-12-10",
-          "texto": "Entrou o cupom MARKETFACIL10, válido na primeira compra na JoomPro."
+          "texto": "Entrou o cupom MARKETFACIL10, com 10% de desconto na primeira compra na JoomPro (informado pela JoomPro à Marketfacil)."
         }
-      ]
+      ],
+      "mf_conferido_fonte": "parceiro",
+      "mf_vantagem": {
+        "itens": [
+          "Código exclusivo da Marketfacil: 10% de desconto na primeira compra (primeira importação) na JoomPro.",
+          "O valor de uma importação depende da cotação, então a economia em reais aparece nela: são 10% do pedido. Confira o desconto na cotação antes de fechar.",
+          "Junto com o código, o botão desta página já leva a indicação da Marketfacil."
+        ]
+      }
     },
     "capa": {
       "arquivo": "cupom-joompro-codigo-marketfacil10.webp",
@@ -119,5 +127,148 @@
     },
     "codigo_visivel": "MARKETFACIL10",
     "og_image": "https://marketfacil.com.br/wp-content/uploads/2026/12/cupom-joompro-codigo-marketfacil10.webp"
+  },
+  "jodda-ia": {
+    "meta": {
+      "mf_conferido_em": "2026-12-10",
+      "mf_conferido_fonte": "checagem",
+      "mf_beneficio": "30% de desconto por 3 meses na assinatura",
+      "mf_h1": "Cupom MARKETFACIL30: 30% por 3 meses na Jodda.ia",
+      "mf_titulo_seo": "Cupom Jodda.ia {mes} {ano}: 30% por 3 meses",
+      "mf_meta_desc": "Cupom Jodda.ia MARKETFACIL30: 30% de desconto por 3 meses na assinatura, já preenchido pelo botão da Marketfacil. Veja a conta em reais e como usar.",
+      "mf_resposta": "O cupom da Jodda.ia pela Marketfacil é <strong>MARKETFACIL30</strong>: 30% de desconto por 3 meses na assinatura. Pelo botão da Marketfacil, o cupom já vai preenchido no pagamento; sem ele, digite MARKETFACIL30 no campo de cupom. A Jodda.ia calcula o lucro de cada pedido no Mercado Livre, na Shopee, na Amazon, no Magalu, no TikTok Shop e na Shein, descontando comissão, frete, Ads, tributos e custo do produto.",
+      "mf_resumo": [
+        [
+          "Código",
+          "<code>MARKETFACIL30</code>"
+        ],
+        [
+          "Desconto",
+          "30% por 3 meses na assinatura"
+        ],
+        [
+          "Como usar",
+          "Pelo botão da Marketfacil o cupom já vem preenchido no pagamento; sem ele, digite MARKETFACIL30"
+        ],
+        [
+          "O que é",
+          "Painel de lucro pedido a pedido para quem vende em marketplace"
+        ],
+        [
+          "Canais",
+          "Mercado Livre, Shopee, Amazon, Magalu, TikTok Shop e Shein, e outros pelo ERP"
+        ],
+        [
+          "ERP",
+          "Lê os dados do Bling, do Tiny e da UpSeller sem alterar nada neles"
+        ],
+        [
+          "Planos",
+          "Pelo volume de pedidos do mês. Em 10/12/2026, o Starter (até 500 pedidos por mês) aparecia por R$ 97,90 por mês. Não há teste gratuito, segundo a Jodda.ia"
+        ],
+        [
+          "Conferido em",
+          "10/12/2026: condições no painel de afiliado da Jodda e preços na página de planos"
+        ]
+      ],
+      "mf_passos": [
+        "Abra a Jodda.ia pelo botão \"Ir para a Jodda.ia\". O cupom <code>MARKETFACIL30</code> já vai preenchido no pagamento.",
+        "Escolha o plano pelo volume de pedidos que você tem por mês.",
+        "No pagamento, confira se o <code>MARKETFACIL30</code> está aplicado. Se não estiver, digite o código no campo de cupom.",
+        "Confira o valor com os 30% de desconto antes de pagar.",
+        "Conecte seus marketplaces direto ou pelo seu ERP."
+      ],
+      "mf_faq": [
+        {
+          "p": "Qual é o cupom da Jodda.ia?",
+          "r": "O cupom da Marketfacil para a Jodda.ia é MARKETFACIL30, com 30% de desconto por 3 meses na assinatura. Conferimos as condições no painel de afiliado da Jodda em 10/12/2026."
+        },
+        {
+          "p": "Quanto de desconto o MARKETFACIL30 dá?",
+          "r": "30% por 3 meses na assinatura. No plano Starter, que aparecia por R$ 97,90 por mês em 10/12/2026, são R$ 68,53 por mês nos 3 primeiros meses: R$ 88,11 a menos no total."
+        },
+        {
+          "p": "Preciso digitar o cupom MARKETFACIL30?",
+          "r": "Pelo botão da Marketfacil, o cupom já vai preenchido no pagamento. Se você entrar na Jodda.ia por outro caminho, digite MARKETFACIL30 no campo de cupom."
+        },
+        {
+          "p": "A Jodda.ia funciona com o meu ERP?",
+          "r": "Segundo a Jodda.ia, ela lê os dados do Bling, do Tiny e da UpSeller sem alterar nada neles. Nos marketplaces com integração nativa, ela recomenda conectar direto."
+        },
+        {
+          "p": "A Jodda.ia tem aplicativo?",
+          "r": "Sim. Em 09/12/2026, a Jodda.ia anunciava app para iPhone e Android, com faturamento, lucro, margem e pedidos."
+        },
+        {
+          "p": "Jodda.ia ou Letzee: qual escolher?",
+          "r": "As duas mostram o lucro por venda. Pelo que cada site mostra, a Jodda.ia cobre mais canais e operações com vários CNPJs, e a Letzee é focada no Mercado Livre e na Shopee, com central de promoções e planejamento de reposição do Full. Veja também a <a href=\"/cupons/letzee/\">página do cupom da Letzee</a>."
+        },
+        {
+          "p": "Quanto custam os planos da Jodda.ia?",
+          "r": "O preço vai pelo volume de pedidos do mês. Em 10/12/2026, o plano Starter, para até 500 pedidos por mês, aparecia por R$ 97,90 por mês, e a página de planos dizia que não há teste gratuito. Com o MARKETFACIL30, os 3 primeiros meses saem com 30% de desconto."
+        },
+        {
+          "p": "O que mostra o dashboard de vendas da Jodda.ia?",
+          "r": "O lucro de cada pedido no Mercado Livre, na Shopee, na Amazon, no Magalu, no TikTok Shop e na Shein, já descontando comissão, frete, Ads, tributos e custo do produto."
+        }
+      ],
+      "mf_historico": [
+        {
+          "data": "2026-12-09",
+          "texto": "Página publicada com o cupom MARKETFACIL30, o mesmo da página de indicações da Marketfacil."
+        },
+        {
+          "data": "2026-12-10",
+          "texto": "Condições do MARKETFACIL30 conferidas no painel de afiliado da Jodda: 30% de desconto por 3 meses na assinatura, já preenchido pelo botão da Marketfacil."
+        }
+      ],
+      "mf_vantagem": {
+        "conta": {
+          "plano": "Starter, até 500 pedidos por mês",
+          "preco": 97.9,
+          "pct": 30,
+          "meses": 3,
+          "visto_em": "2026-12-10",
+          "fonte": "página de planos da Jodda.ia"
+        },
+        "itens": [
+          "Código exclusivo da Marketfacil: 30% de desconto por 3 meses na assinatura.",
+          "Pelo botão desta página, o cupom já vai preenchido no pagamento. Sem ele, digite <code>MARKETFACIL30</code>."
+        ]
+      }
+    }
+  },
+  "joompulse": {
+    "meta": {
+      "mf_vantagem": {
+        "itens": [
+          "Código exclusivo da Marketfacil: <code>MARKETFACIL40</code>, para usar na assinatura de um plano da JoomPulse.",
+          "Dá para testar antes: em 09/12/2026, a JoomPulse oferecia teste grátis sem cartão de crédito.",
+          "O botão desta página já leva a indicação da Marketfacil. Confira o desconto na tela de pagamento antes de assinar."
+        ]
+      }
+    }
+  },
+  "letzee": {
+    "meta": {
+      "mf_vantagem": {
+        "itens": [
+          "Código exclusivo da Marketfacil: <code>MARKETFACIL</code>, para usar na assinatura da Letzee.",
+          "Dá para testar antes: em 09/12/2026, a Letzee oferecia 15 dias grátis, sem cartão de crédito.",
+          "Sem fidelidade e sem multa, segundo a Letzee. Confira o desconto na tela de pagamento antes de assinar."
+        ]
+      }
+    }
+  },
+  "olist-tiny": {
+    "meta": {
+      "mf_vantagem": {
+        "itens": [
+          "Código exclusivo da Marketfacil: <code>Marketfacil</code>. O botão desta página já preenche o código no cadastro.",
+          "Dá para testar antes: em 10/12/2026, a página da Olist oferecia 30 dias grátis no ERP.",
+          "Confira as condições do plano na tela de contratação antes de assinar."
+        ]
+      }
+    }
   }
 }

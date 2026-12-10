@@ -78,7 +78,8 @@ require $RAIZ . '/mu-plugins/marketfacil-cupons.php';
 mf_cupons_registrar();
 
 $artes  = $RAIZ . '/conteudo/artes';
-$dados  = json_decode( file_get_contents( $RAIZ . '/conteudo/cupons.json' ), true );
+// MF_CUPONS_JSON: outro cupons.json (ex.: o espelho do estado depois da aplicação, gerado por aplicar-sem-link.mjs espelho).
+$dados  = json_decode( file_get_contents( getenv( 'MF_CUPONS_JSON' ) ?: $RAIZ . '/conteudo/cupons.json' ), true );
 is_dir( $saida . '/cupons/img' ) || mkdir( $saida . '/cupons/img', 0777, true );
 $id = 100;
 foreach ( $dados as $c ) {
@@ -120,6 +121,18 @@ foreach ( $GLOBALS['mf_posts'] as $p ) {
 " );
 			exit( 1 );
 		}
+	}
+	$link2 = $GLOBALS['mf_meta'][ $p->ID ]['mf_link2'] ?? '';
+	if ( $link2 && substr_count( $html, 'href="' . esc_attr( $link2 ) . '" rel="sponsored nofollow noopener"' ) < 2 ) {
+		fwrite( STDERR, "FALHA: {$p->post_name} não tem o segundo destino no botão e no resumo
+" );
+		exit( 1 );
+	}
+	$vant = $GLOBALS['mf_meta'][ $p->ID ]['mf_vantagem'] ?? '';
+	if ( $vant && '' !== $GLOBALS['mf_meta'][ $p->ID ]['mf_codigo'] && false === strpos( $html, 'Por que assinar com o cupom da Marketfacil' ) ) {
+		fwrite( STDERR, "FALHA: {$p->post_name} tem mf_vantagem e não mostrou o bloco
+" );
+		exit( 1 );
 	}
 	if ( false !== stripos( $html, 'noreferrer' ) ) {
 		fwrite( STDERR, "FALHA: {$p->post_name} tem noreferrer\n" );

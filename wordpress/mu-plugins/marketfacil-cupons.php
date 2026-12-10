@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Marketfacil Cupons
  * Description: Tipo de conteúdo "cupom" em /cupons/{parceiro}/ e hub /cupons/, com modelo leve próprio (sem tema, sem page builder), JSON-LD e sitemap do Rank Math. LUC-588.
- * Version: 1.4.4
+ * Version: 1.4.5
  * Author: Marketfacil
  * Requires PHP: 7.4
  * License: Proprietário
@@ -24,7 +24,7 @@ defined( 'ABSPATH' ) || exit;
 if ( defined( 'MF_CUPONS_VERSION' ) ) {
 	return;
 }
-define( 'MF_CUPONS_VERSION', '1.4.4' );
+define( 'MF_CUPONS_VERSION', '1.4.5' );
 
 /**
  * Campos do cupom. Tipo "json" = string com JSON, validada na gravação.
@@ -32,9 +32,18 @@ define( 'MF_CUPONS_VERSION', '1.4.4' );
  * mf_parceiro       Nome do parceiro como aparece no texto ("JoomPulse").
  * mf_codigo         Código do cupom. Vazio = parceiro sem cupom (serviço ou oferta por link).
  * mf_codigo_status  "confirmado" ou "a_confirmar". "a_confirmar" mostra um aviso na página.
- * mf_conferido_em   Data da última conferência (AAAA-MM-DD). Alimenta o "Conferido em" e o mês do title.
- * mf_link           Link de parceria (vai com rel="sponsored nofollow").
+ * mf_conferido_em   Data da última conferência (AAAA-MM-DD). Alimenta o selo, o dateModified e o mês do title.
+ * mf_conferido_fonte  De onde veio a data: "checagem" (ou vazio) = conferida pela Marketfacil; "parceiro" =
+ *                   informada pelo parceiro, sem checagem. Só "checagem" mostra o selo "Cupom conferido em"
+ *                   e vira dateModified/lastReviewed; "parceiro" mostra "Informado pelo parceiro em".
+ *                   A rotina de segunda grava mf_conferido_em = AAAA-MM-DD e mf_conferido_fonte = checagem.
+ * mf_vantagem       JSON do bloco "Por que assinar com o cupom da Marketfacil" (logo abaixo do código):
+ *                   {"itens":["..."],"conta":{"plano":"Starter","preco":97.9,"pct":30,"meses":3,
+ *                   "visto_em":"AAAA-MM-DD","fonte":"página de planos da Jodda.ia"}}. Sem "conta" = sem cálculo.
+ * mf_link           Endereço de parceria (vai com rel="sponsored nofollow").
  * mf_link_rotulo    Texto do botão ("Ir para a JoomPulse").
+ * mf_link2          Segundo destino de parceria, opcional (ex.: Olist Envios para quem já usa o Tiny). Byte a byte, mesmo rel.
+ * mf_link2_rotulo   Texto do segundo botão ("Já uso o Tiny: ativar o Olist Envios").
  * mf_site           Site oficial do parceiro (Organization.url no JSON-LD).
  * mf_tipo           "sistema" ou "servico" (agrupa o hub).
  * mf_categoria      Rótulo curto da área ("Análise de mercado").
@@ -63,8 +72,12 @@ function mf_cupons_campos() {
 		'mf_codigo'        => 'texto',
 		'mf_codigo_status' => 'texto',
 		'mf_conferido_em'  => 'texto',
+		'mf_conferido_fonte' => 'texto',
+		'mf_vantagem'      => 'json',
 		'mf_link'          => 'url',
 		'mf_link_rotulo'   => 'texto',
+		'mf_link2'         => 'url',
+		'mf_link2_rotulo'  => 'texto',
 		'mf_site'          => 'url',
 		'mf_tipo'          => 'texto',
 		'mf_categoria'     => 'texto',
@@ -411,6 +424,89 @@ function mf_cupons_time( $iso ) {
 	return $t ? '<time datetime="' . esc_attr( gmdate( 'Y-m-d', $t ) ) . '">' . esc_html( gmdate( 'd/m/Y', $t ) ) . '</time>' : '';
 }
 
+/** Data da última checagem real (AAAA-MM-DD) ou '' se não houver ou se a data veio do parceiro. */
+function mf_cupons_conferido_real( $post_id ) {
+	$data = (string) mf_cupons_campo( $post_id, 'mf_conferido_em' );
+	if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $data ) ) {
+		return '';
+	}
+	$fonte = (string) mf_cupons_campo( $post_id, 'mf_conferido_fonte' );
+	return ( '' === $fonte || 'checagem' === $fonte ) ? $data : '';
+}
+
+/** Selo da caixa: "Cupom conferido em" só com checagem real; "Informado pelo parceiro em", sem escudo, quando a data veio do parceiro. */
+function mf_cupons_selo( $post_id, $codigo ) {
+	$real = mf_cupons_conferido_real( $post_id );
+	if ( $real ) {
+		return '<span class="mf-ok">' . mf_cupons_svg( 'escudo' ) . ( $codigo ? 'Cupom conferido em ' : 'Conferido em ' ) . mf_cupons_time( $real ) . '</span>';
+	}
+	$data = (string) mf_cupons_campo( $post_id, 'mf_conferido_em' );
+	if ( 'parceiro' === mf_cupons_campo( $post_id, 'mf_conferido_fonte' ) && preg_match( '/^\d{4}-\d{2}-\d{2}$/', $data ) ) {
+		return '<span class="mf-inf">Informado pelo parceiro em ' . mf_cupons_time( $data ) . '</span>';
+	}
+	return '';
+}
+
+/** Valor em reais no formato brasileiro ("R$ 1.234,56"). */
+function mf_cupons_reais( $valor ) {
+	return 'R$ ' . number_format( (float) $valor, 2, ',', '.' );
+}
+
+/**
+ * Conta do bloco "Por que assinar": só com preço, percentual e meses válidos.
+ * Devolve array( preço, preço com cupom, economia por mês, economia total, meses ) ou array().
+ */
+function mf_cupons_conta( $conta ) {
+	if ( ! is_array( $conta ) || ! isset( $conta['preco'], $conta['pct'], $conta['meses'] ) ) {
+		return array();
+	}
+	$preco = (float) $conta['preco'];
+	$pct   = (float) $conta['pct'];
+	$meses = (int) $conta['meses'];
+	if ( $preco <= 0 || $pct <= 0 || $pct >= 100 || $meses < 1 ) {
+		return array();
+	}
+	$mensal = round( $preco * $pct / 100, 2 );
+	return array( $preco, round( $preco - $mensal, 2 ), $mensal, round( $mensal * $meses, 2 ), $meses );
+}
+
+/** Bloco "Por que assinar com o cupom da Marketfacil" (logo abaixo do código). */
+function mf_cupons_html_vantagem( $post_id, $codigo ) {
+	$v = mf_cupons_campo( $post_id, 'mf_vantagem' );
+	if ( ! $codigo || ! $v ) {
+		return '';
+	}
+	$itens = isset( $v['itens'] ) && is_array( $v['itens'] ) ? array_filter( $v['itens'], 'is_string' ) : array();
+	$conta = isset( $v['conta'] ) && is_array( $v['conta'] ) ? $v['conta'] : array();
+	$c     = mf_cupons_conta( $conta );
+	if ( ! $itens && ! $c ) {
+		return '';
+	}
+	$o = '<section class="mf-vant" aria-labelledby="mf-vant-t"><h2 id="mf-vant-t">Por que assinar com o cupom da Marketfacil</h2>';
+	if ( $c ) {
+		list( $preco, $com, $mensal, $total, $meses ) = $c;
+		$plano = isset( $conta['plano'] ) ? (string) $conta['plano'] : '';
+		$o .= '<div class="mf-conta">';
+		$o .= '<p><span>Sem cupom' . ( $plano ? ' (' . esc_html( $plano ) . ')' : '' ) . '</span><strong>' . esc_html( mf_cupons_reais( $preco ) ) . ' por mês</strong></p>';
+		$o .= '<p><span>Com ' . esc_html( $codigo ) . ', ' . ( 1 === $meses ? 'no primeiro mês' : 'nos ' . $meses . ' primeiros meses' ) . '</span><strong>' . esc_html( mf_cupons_reais( $com ) ) . ' por mês</strong></p>';
+		$o .= '<p class="mf-eco"><span>Você economiza</span><strong>' . esc_html( mf_cupons_reais( $total ) ) . ' no total</strong></p>';
+		$o .= '</div>';
+		$nota = esc_html( mf_cupons_reais( $mensal ) ) . ' a menos por mês durante ' . ( 1 === $meses ? '1 mês' : $meses . ' meses' ) . '.';
+		if ( ! empty( $conta['visto_em'] ) ) {
+			$nota .= ' Preço visto em ' . esc_html( mf_cupons_data_br( $conta['visto_em'] ) ) . ( empty( $conta['fonte'] ) ? '' : ' na ' . esc_html( $conta['fonte'] ) ) . '.';
+		}
+		$o .= '<p class="mf-nota">' . $nota . ' Confira o total na tela de pagamento.</p>';
+	}
+	if ( $itens ) {
+		$o .= '<ul class="mf-vant-l">';
+		foreach ( $itens as $item ) {
+			$o .= '<li>' . mf_cupons_svg( 'check' ) . '<span>' . mf_cupons_texto( $item ) . '</span></li>';
+		}
+		$o .= '</ul>';
+	}
+	return $o . '</section>';
+}
+
 function mf_cupons_h1( $post_id ) {
 	$h1 = mf_cupons_campo( $post_id, 'mf_h1' );
 	if ( '' !== $h1 ) {
@@ -745,6 +841,11 @@ function mf_cupons_css() {
 		'@media(min-width:900px){.mf-w{max-width:900px}.mf-box{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center}.mf-capa{margin:18px 0 0 18px;width:calc(100% - 18px);border-radius:18px;box-shadow:var(--shm)}.mf-fig figcaption{padding:10px 0 16px 18px}.mf-box-in{padding:24px 26px}.mf-cod code{font-size:26px}}',
 		'.mf-box-hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;margin-bottom:18px}',
 		'.mf-par{font:800 24px/1.15 var(--ft);margin:0}.mf-cat{margin:4px 0 0;color:var(--mu);font-size:14px;line-height:1.4}',
+		'.mf-ir.mf-ir2{margin-top:8px;background:#fff;color:var(--acd);border:2px solid var(--ac);box-shadow:none}',
+		'.mf-inf{display:inline-flex;align-items:center;background:var(--bg2,#f3f3f6);color:var(--tx2,#555);font:600 13px/1 var(--ft);padding:8px 12px;border-radius:100px;white-space:nowrap}',
+		'.mf-vant{margin:20px 0 8px;padding:18px 18px 8px;border:2px solid var(--ok);border-radius:16px;background:var(--okb)}.mf-vant h2{margin:0 0 12px;font-size:20px}',
+		'.mf-conta{display:grid;gap:6px;margin:0 0 8px}.mf-conta p{display:flex;justify-content:space-between;gap:12px;margin:0;padding:8px 12px;background:#fff;border-radius:10px;font-size:15px}.mf-conta .mf-eco{font-size:17px;color:var(--ok)}',
+		'.mf-vant-l{list-style:none;margin:8px 0;padding:0}.mf-vant-l li{display:flex;gap:8px;align-items:flex-start;margin:0 0 8px;font-size:15px}.mf-vant-l svg{flex:none;width:18px;height:18px;margin-top:2px;color:var(--ok)}',
 		'.mf-ok{display:inline-flex;align-items:center;gap:6px;background:var(--okb);color:var(--ok);font:700 13px/1 var(--ft);padding:8px 12px 8px 10px;border-radius:100px;white-space:nowrap}.mf-ok svg{width:16px;height:16px}',
 		'.mf-rot{margin:0 0 8px;font:700 12px/1.2 var(--ft);letter-spacing:.09em;text-transform:uppercase;color:var(--mu)}',
 		'.mf-cod{display:flex;align-items:stretch;gap:6px;padding:6px;border:2px dashed var(--ac);border-radius:18px;background:var(--acl)}',
@@ -1032,10 +1133,15 @@ function mf_cupons_html_cupom( $post ) {
 	$codigo    = mf_cupons_campo( $id, 'mf_codigo' );
 	$a_conf    = 'a_confirmar' === mf_cupons_campo( $id, 'mf_codigo_status' );
 	$conferido = mf_cupons_campo( $id, 'mf_conferido_em' );
+	$conf_real = mf_cupons_conferido_real( $id );
 	$link      = mf_cupons_campo( $id, 'mf_link' );
 	$link      = mf_cupons_link_ok( $link ) ? $link : '';
 	$rotulo    = mf_cupons_campo( $id, 'mf_link_rotulo' );
 	$rotulo    = $rotulo ? $rotulo : 'Ir para ' . $parceiro;
+	$link2     = mf_cupons_campo( $id, 'mf_link2' );
+	$link2     = mf_cupons_link_ok( $link2 ) ? $link2 : '';
+	$rotulo2   = mf_cupons_campo( $id, 'mf_link2_rotulo' );
+	$rotulo2   = $rotulo2 ? $rotulo2 : 'Outra opção da ' . $parceiro;
 	$site      = mf_cupons_campo( $id, 'mf_site' );
 	$beneficio = mf_cupons_campo( $id, 'mf_beneficio' );
 	$categoria = mf_cupons_campo( $id, 'mf_categoria' );
@@ -1055,7 +1161,8 @@ function mf_cupons_html_cupom( $post ) {
 	$capa_srcset = $logo ? mf_cupons_capa_srcset( $id ) : '';
 	$imagens   = mf_cupons_imagens_pagina( $id );
 	$publicado = get_post_time( 'c', true, $post );
-	$modificado = get_post_modified_time( 'c', true, $post );
+	// dateModified segue a data da última checagem real (selo "Cupom conferido em"); sem ela, a do post.
+	$modificado = $conf_real ? $conf_real : get_post_modified_time( 'c', true, $post );
 	$indexar   = 'publish' === $post->post_status;
 	$rel       = 'sponsored nofollow noopener';
 
@@ -1102,8 +1209,8 @@ function mf_cupons_html_cupom( $post ) {
 		'about'         => array( '@id' => $url . '#parceiro' ),
 		'breadcrumb'    => array( '@id' => $url . '#breadcrumb' ),
 	);
-	if ( $conferido ) {
-		$pagina['lastReviewed'] = $conferido;
+	if ( $conf_real ) {
+		$pagina['lastReviewed'] = $conf_real;
 	}
 	if ( $logo ) {
 		// Arte própria da Marketfacil: metadados de licença (Google Imagens mostra o selo "Licenciável").
@@ -1255,9 +1362,7 @@ function mf_cupons_html_cupom( $post ) {
 		$o .= '<p class="mf-cat">' . esc_html( $categoria ) . '</p>';
 	}
 	$o .= '</div>';
-	if ( $conferido ) {
-		$o .= '<span class="mf-ok">' . mf_cupons_svg( 'escudo' ) . 'Conferido em ' . mf_cupons_time( $conferido ) . '</span>';
-	}
+	$o .= mf_cupons_selo( $id, $codigo );
 	$o .= '</div>';
 	if ( $codigo ) {
 		$o .= '<p class="mf-rot">Código do cupom</p><div class="mf-cod"><code id="mf-codigo">' . esc_html( $codigo ) . '</code>';
@@ -1275,9 +1380,13 @@ function mf_cupons_html_cupom( $post ) {
 	if ( $link ) {
 		// esc_attr só troca & por &amp; (o navegador desfaz): a URL chega igual ao parceiro.
 		$o .= '<a class="mf-ir" href="' . esc_attr( $link ) . '" rel="' . esc_attr( $rel ) . '" target="_blank">' . esc_html( $rotulo ) . mf_cupons_svg( 'seta' ) . '</a>';
+		if ( $link2 ) {
+			$o .= '<a class="mf-ir mf-ir2" href="' . esc_attr( $link2 ) . '" rel="' . esc_attr( $rel ) . '" target="_blank">' . esc_html( $rotulo2 ) . mf_cupons_svg( 'seta' ) . '</a>';
+		}
 		$o .= '<p class="mf-nota">Indicação com parceria. Veja o aviso no fim da página.</p>';
 	}
 	$o .= '</div></section>';
+	$o .= mf_cupons_html_vantagem( $id, $codigo );
 
 	if ( $resposta ) {
 		$o .= '<p class="mf-lead">' . mf_cupons_texto( $resposta ) . '</p>';
@@ -1297,7 +1406,7 @@ function mf_cupons_html_cupom( $post ) {
 		}
 		if ( $link ) {
 			// Mesmo link do botão, com os mesmos parâmetros e o mesmo rel.
-			$o .= '<tr><th scope="row">Link de parceria</th><td><a href="' . esc_attr( $link ) . '" rel="' . esc_attr( $rel ) . '" target="_blank">' . esc_html( $rotulo ) . '</a></td></tr>';
+			$o .= '<tr><th scope="row">Acesse pela Marketfacil</th><td><a href="' . esc_attr( $link ) . '" rel="' . esc_attr( $rel ) . '" target="_blank">' . esc_html( $rotulo ) . '</a>' . ( $link2 ? '<br><a href="' . esc_attr( $link2 ) . '" rel="' . esc_attr( $rel ) . '" target="_blank">' . esc_html( $rotulo2 ) . '</a>' : '' ) . '</td></tr>';
 		}
 		$o .= '</tbody></table></div>';
 		$o .= mf_cupons_html_secao_imagens( $imagens, 'resumo', $cta_img, $n_img );
@@ -1439,8 +1548,8 @@ function mf_cupons_datas( $posts ) {
 	$conf = '';
 	$mod  = '';
 	foreach ( $posts as $p ) {
-		$c = mf_cupons_campo( $p->ID, 'mf_conferido_em' );
-		$m = get_post_modified_time( 'c', true, $p );
+		$c = mf_cupons_conferido_real( $p->ID );
+		$m = $c ? $c : get_post_modified_time( 'c', true, $p );
 		$conf = $c > $conf ? $c : $conf;
 		$mod  = $m > $mod ? $m : $mod;
 	}
@@ -1561,7 +1670,8 @@ function mf_cupons_html_hub() {
 		foreach ( $com_codigo as $p ) {
 			$o .= '<tr><td><a href="' . esc_url( get_permalink( $p ) ) . '">' . esc_html( mf_cupons_campo( $p->ID, 'mf_parceiro' ) ) . '</a></td>';
 			$o .= '<td><code>' . esc_html( mf_cupons_campo( $p->ID, 'mf_codigo' ) ) . '</code></td>';
-			$o .= '<td>' . mf_cupons_time( mf_cupons_campo( $p->ID, 'mf_conferido_em' ) ) . '</td></tr>';
+			$real = mf_cupons_conferido_real( $p->ID );
+			$o   .= '<td>' . ( $real ? mf_cupons_time( $real ) : ( mf_cupons_time( mf_cupons_campo( $p->ID, 'mf_conferido_em' ) ) . ' (informado pelo parceiro)' ) ) . '</td></tr>';
 		}
 		$o .= '</tbody></table></div>';
 	}

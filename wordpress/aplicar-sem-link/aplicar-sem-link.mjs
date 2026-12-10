@@ -3,6 +3,8 @@
 //   node wordpress/aplicar-sem-link/aplicar-sem-link.mjs montar          gera dist/ (script do navegador + 30 arquivos)
 //   node wordpress/aplicar-sem-link/aplicar-sem-link.mjs simular-local   simulação offline sobre wordpress/conteudo/cupons.json
 //   node wordpress/aplicar-sem-link/aplicar-sem-link.mjs conferir        confere no ar: saltos do www, 9 páginas, wp-admin
+//   node wordpress/aplicar-sem-link/aplicar-sem-link.mjs espelho <json>  cupons.json como fica depois da aplicação (para o teste local)
+//   node wordpress/aplicar-sem-link/aplicar-sem-link.mjs varrer-local <pasta>  procura "link" no HTML renderizado pelo teste local
 import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -125,6 +127,47 @@ function simularLocal() {
 	return restos === 0 && semUso.length === 0 && imgs === MANIFESTO.length;
 }
 
+// ---------- espelho local (estado esperado depois da aplicação) e varredura do HTML renderizado ----------
+function espelho(destino) {
+	const cupons = lerJson(join(RAIZ, 'wordpress', 'conteudo', 'cupons.json'));
+	const walk = (v) => {
+		if (typeof v === 'string') return /^https?:\/\//.test(v) ? v : trocar(v);
+		if (Array.isArray(v)) return v.map(walk);
+		if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x)]));
+		return v;
+	};
+	for (const c of cupons) {
+		const sub = SUBSTITUIR[c.slug];
+		for (const [k, v] of Object.entries(c.meta)) {
+			if (TROCAS.pular_campos.includes(k) || (sub && k in sub.meta)) continue;
+			if (k === 'mf_imagens') {
+				c.meta[k] = v.map((e) => {
+					const arte = MANIFESTO.find((a) => a.pagina === c.slug && baseArquivo(a.arquivo_antes) === baseArquivo(e.arquivo));
+					return arte ? { ...e, alt: arte.alt, legenda: arte.legenda, arquivo: arte.arquivo_site, w: arte.largura, h: arte.altura } : { ...e, alt: walk(e.alt || ''), legenda: walk(e.legenda || '') };
+				});
+			} else c.meta[k] = walk(v);
+		}
+		if (sub) Object.assign(c.meta, sub.meta);
+	}
+	writeFileSync(destino, JSON.stringify(cupons, null, 2));
+	console.log('espelho gravado em ' + destino + ' (' + cupons.length + ' páginas)');
+}
+
+function varrerLocal(pasta) {
+	let falhas = 0;
+	const arquivos = [];
+	const andar = (d) => readdirSync(d, { withFileTypes: true }).forEach((e) => (e.isDirectory() ? andar(join(d, e.name)) : e.name === 'index.html' && arquivos.push(join(d, e.name))));
+	andar(pasta);
+	for (const f of arquivos) {
+		const achados = varrerLink(ler(f));
+		if (achados.length) falhas++;
+		console.log((achados.length ? 'FALHA' : 'ok   ') + ' ' + f.slice(pasta.length) + ' "link": ' + achados.length);
+		achados.slice(0, 8).forEach((l) => console.log('        ' + l));
+	}
+	console.log(falhas ? '=== ' + falhas + ' página(s) com "link"' : '=== ' + arquivos.length + ' páginas sem "link"');
+	return falhas === 0;
+}
+
 // ---------- conferência por HTTP ----------
 async function saltos(url) {
 	const cadeia = [];
@@ -197,4 +240,6 @@ const cmd = process.argv[2];
 if (cmd === 'montar') montar();
 else if (cmd === 'simular-local') process.exitCode = simularLocal() ? 0 : 1;
 else if (cmd === 'conferir') await conferir();
-else console.log('uso: node wordpress/aplicar-sem-link/aplicar-sem-link.mjs montar | simular-local | conferir');
+else if (cmd === 'espelho') espelho(process.argv[3]);
+else if (cmd === 'varrer-local') process.exitCode = varrerLocal(process.argv[3]) ? 0 : 1;
+else console.log('uso: node wordpress/aplicar-sem-link/aplicar-sem-link.mjs montar | simular-local | conferir | espelho <arquivo.json> | varrer-local <pasta>');
