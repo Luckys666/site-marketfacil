@@ -1,4 +1,4 @@
-"""Capas v3 (cupom grande) das 9 páginas. Aprovadas pelo Lucas em 09/12/2026 ("manda como está").
+"""Capas v3 (cupom grande) das 11 páginas (Bling e Olist Envios desde 10/12/2026). Aprovadas pelo Lucas em 09/12/2026 ("manda como está").
 
 python wordpress/conteudo/artes-v3/renderizar.py [slug ...]   (sem slug: as 9)
 
@@ -30,6 +30,11 @@ PARCEIROS = [
     # (cupom-joompro-indicacao-marketfacil, sem código) fica no git e na biblioteca de mídia.
     {'slug': 'joompro', 'arquivo': 'cupom-joompro-codigo-marketfacil10', 'nome': 'JoomPro', 'logo': 'joompro.svg',
      'codigo': 'MARKETFACIL10', 'fundo': '#0F172A', 'fundo2': '#26345A'},
+    # Bling e Olist Envios (10/12/2026): código MARKETFACIL, sem benefício confirmado; a arte só mostra o código.
+    {'slug': 'bling', 'arquivo': 'cupom-bling-codigo-marketfacil', 'nome': 'Bling', 'logo': 'bling.svg',
+     'codigo': 'MARKETFACIL', 'fundo': '#002726', 'fundo2': '#0E5A55'},
+    {'slug': 'olist-envios', 'arquivo': 'cupom-olist-envios-codigo-marketfacil', 'nome': 'Olist Envios', 'logo': 'olist.svg',
+     'codigo': 'MARKETFACIL', 'rotulo': 'Cupom<br>de frete', 'fundo': '#062A8C', 'fundo2': '#1565F0'},
     {'slug': 'contabilidade-para-mercado-livre', 'arquivo': 'cupom-soraia-zogbi-contabilidade-para-mercado-livre',
      'nome': 'Soraia Zogbi', 'logo': 'soraia-zogbi-contabilidade.png', 'codigo': '',
      'rotulo': 'Contabilidade<br>para Mercado Livre', 'fundo': '#14120C', 'fundo2': '#3D3420'},

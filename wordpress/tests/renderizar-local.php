@@ -74,10 +74,11 @@ function get_posts( $a ) {
 	return array_slice( $r, 0, $a['posts_per_page'] );
 }
 
-require $RAIZ . '/mu-plugins/marketfacil-cupons.php';
+// MF_PLUGIN: outro arquivo do plugin (ex.: wordpress/backup/marketfacil-cupons-1.4.1-no-ar-2026-12-09.php, o que está no ar).
+require getenv( 'MF_PLUGIN' ) ?: $RAIZ . '/mu-plugins/marketfacil-cupons.php';
 mf_cupons_registrar();
 
-$artes  = $RAIZ . '/conteudo/artes';
+$artes  = getenv( 'MF_ARTES' ) ?: $RAIZ . '/conteudo/artes';
 // MF_CUPONS_JSON: outro cupons.json (ex.: o espelho do estado depois da aplicação, gerado por aplicar-sem-link.mjs espelho).
 $dados  = json_decode( file_get_contents( getenv( 'MF_CUPONS_JSON' ) ?: $RAIZ . '/conteudo/cupons.json' ), true );
 is_dir( $saida . '/cupons/img' ) || mkdir( $saida . '/cupons/img', 0777, true );
@@ -147,7 +148,8 @@ foreach ( $GLOBALS['mf_posts'] as $p ) {
 " );
 		exit( 1 );
 	}
-	if ( 'parceiro' !== $fonte && '' !== ( $GLOBALS['mf_meta'][ $p->ID ]['mf_conferido_em'] ?? '' ) && false === strpos( $html, '"dateModified":"' . $GLOBALS['mf_meta'][ $p->ID ]['mf_conferido_em'] . '"' ) ) {
+	// MF_141=1: o 1.4.1 (no ar) usa a data do post no dateModified; esta checagem é do 1.4.5 em diante.
+	if ( ! getenv( 'MF_141' ) && 'parceiro' !== $fonte && '' !== ( $GLOBALS['mf_meta'][ $p->ID ]['mf_conferido_em'] ?? '' ) && false === strpos( $html, '"dateModified":"' . $GLOBALS['mf_meta'][ $p->ID ]['mf_conferido_em'] . '"' ) ) {
 		fwrite( STDERR, "FALHA: {$p->post_name} com checagem real não usa a data no dateModified
 " );
 		exit( 1 );

@@ -1,0 +1,470 @@
+[
+ {
+  "slug": "bling",
+  "title": "Cupom de desconto Bling",
+  "menu_order": 7,
+  "capa": "cupom-bling-codigo-marketfacil.webp",
+  "card": "cupom-bling-codigo-marketfacil-600x600.webp",
+  "meta": {
+   "mf_parceiro": "Bling",
+   "mf_codigo": "MARKETFACIL",
+   "mf_codigo_status": "confirmado",
+   "mf_conferido_em": "2026-12-10",
+   "mf_link": "https://www.bling.com.br/planos-e-precos/MARKETFACIL/",
+   "mf_link_rotulo": "Ir para o Bling",
+   "mf_site": "https://www.bling.com.br/",
+   "mf_tipo": "sistema",
+   "mf_categoria": "ERP para quem vende online",
+   "mf_beneficio": "",
+   "mf_h1": "Cupom Bling: código MARKETFACIL para assinar o ERP",
+   "mf_titulo_seo": "Cupom Bling {mes} {ano}: código MARKETFACIL",
+   "mf_meta_desc": "Cupom Bling MARKETFACIL: a página de planos aberta pela Marketfacil já guarda o código. Veja como usar, para quem serve e o teste grátis do Bling.",
+   "mf_resposta": "O cupom do Bling pela Marketfacil é <strong>MARKETFACIL</strong>. Em 10/12/2026, a página de planos do Bling aberta pelo botão da Marketfacil já guardava esse código para o cadastro. A página pública não mostra um desconto específico para o código: a condição é do Bling, e você confere o valor na tela de pagamento.",
+   "mf_resumo": [
+    [
+     "Código",
+     "<code>MARKETFACIL</code> (vai junto pelo botão da Marketfacil)"
+    ],
+    [
+     "Benefício",
+     "Definido pelo Bling. A página pública não mostra um desconto para o código (10/12/2026)"
+    ],
+    [
+     "Teste grátis",
+     "Sem cartão de crédito, nos planos Cobalto, Titânio e Diamante, segundo a página de planos"
+    ],
+    [
+     "O que é",
+     "Sistema de gestão (ERP) para quem vende em marketplace, loja virtual e loja física"
+    ],
+    [
+     "Conferido em",
+     "10/12/2026: página de planos aberta com o código"
+    ]
+   ],
+   "mf_passos": [
+    "Copie o código <code>MARKETFACIL</code> no botão \"Copiar\".",
+    "Acesse o Bling pelo botão \"Ir para o Bling\". A página de planos abre com o código da Marketfacil.",
+    "Escolha o plano pelo número de pedidos de marketplace por mês e clique em \"Comece grátis\".",
+    "No cadastro ou na contratação, se aparecer o campo de cupom, confira se está <code>MARKETFACIL</code>. Confira o valor antes de pagar."
+   ],
+   "mf_para_quem": [
+    "Quem vende em marketplace e precisa juntar pedidos, estoque e notas fiscais num sistema só.",
+    "Quem emite muitas notas e quer emitir no fluxo do pedido.",
+    "Quem está escolhendo entre Bling e Olist Tiny e quer testar antes de pagar."
+   ],
+   "mf_nao_serve": [
+    "Quem já usa outro ERP e não quer migrar agora.",
+    "Quem precisa trabalhar sem internet: o Bling é online e não tem modo offline, segundo a página de planos."
+   ],
+   "mf_faq": [
+    {
+     "p": "Qual é o cupom do Bling?",
+     "r": "O cupom da Marketfacil é MARKETFACIL. Pelo botão da Marketfacil, a página de planos do Bling já abre com o código. Conferimos em 10/12/2026."
+    },
+    {
+     "p": "Quanto de desconto o cupom dá?",
+     "r": "A página pública do Bling não mostra um desconto específico para o código. A condição é do Bling: confira o valor na tela de pagamento antes de assinar."
+    },
+    {
+     "p": "O cupom do Bling tem validade?",
+     "r": "Não. MARKETFACIL é um cupom exclusivo e permanente da Marketfacil, não uma promoção com prazo. A Marketfacil confere de tempos em tempos se o código continua aceito."
+    },
+    {
+     "p": "O Bling tem teste grátis?",
+     "r": "Sim. Em 10/12/2026, a página de planos mostrava teste grátis sem cartão de crédito nos planos Cobalto, Titânio e Diamante. O plano Elite é contratado com o time de vendas."
+    },
+    {
+     "p": "Quais são os planos do Bling?",
+     "r": "Em 10/12/2026: Cobalto, Titânio, Diamante e Elite. Eles mudam pelo número de pedidos de marketplace por mês, pelos usuários e pelo armazenamento. Os preços estão na página do Bling."
+    },
+    {
+     "p": "Bling ou Olist Tiny: qual escolher?",
+     "r": "A Marketfacil tem um comparativo: <a href=\"https://marketfacil.com.br/martketplaces/qual-o-melhor-tiny-ou-bling/\">Qual o melhor: Tiny ou Bling?</a> O Olist Tiny também tem cupom: <a href=\"/cupons/olist-tiny/\">cupom do Olist Tiny</a>."
+    },
+    {
+     "p": "Preciso de certificado digital para emitir nota pelo Bling?",
+     "r": "Para emitir nota fiscal eletrônica da empresa, sim. Veja a <a href=\"/parceiros/certificado-digital-para-mercado-livre/\">página do certificado digital da Saiber ID</a>."
+    }
+   ],
+   "mf_historico": [
+    {
+     "data": "2026-12-10",
+     "texto": "Página publicada com o cupom MARKETFACIL. A página de planos do Bling, aberta pela Marketfacil, guardava o código; nenhum desconto específico aparecia."
+    }
+   ],
+   "mf_sameas": [],
+   "mf_slugs_antigos": [],
+   "mf_guia_url": "https://marketfacil.com.br/martketplaces/qual-o-melhor-tiny-ou-bling/",
+   "mf_guia_titulo": "Qual o melhor: Tiny ou Bling?",
+   "mf_conferido_fonte": "checagem",
+   "mf_vantagem": {
+    "titulo": "Por que assinar com o cupom da Marketfacil",
+    "itens": [
+     "MARKETFACIL é um cupom exclusivo e permanente da Marketfacil, não uma promoção com prazo.",
+     "O código vai junto pelo botão: a página de planos do Bling já abre com ele.",
+     "Você confere o valor final na tela de pagamento do Bling antes de assinar."
+    ]
+   },
+   "mf_imagens": [
+    {
+     "id": 9000,
+     "secao": "passos",
+     "alt": "como usar cupom bling: MARKETFACIL. Como usar o cupom. Bling.",
+     "legenda": "Como usar o cupom — MARKETFACIL. Resumo visual das informações publicadas pela Marketfacil.",
+     "arquivo": "como-usar-cupom-bling-marketfacil.webp",
+     "mensal": false,
+     "w": 1200,
+     "h": 1500
+    },
+    {
+     "id": 9001,
+     "secao": "lead",
+     "alt": "o que bling faz cupom: MARKETFACIL. O que o Bling faz. Bling.",
+     "legenda": "O que o Bling faz — MARKETFACIL. Resumo visual das informações publicadas pela Marketfacil.",
+     "arquivo": "o-que-bling-faz-cupom-marketfacil.webp",
+     "mensal": false,
+     "w": 1200,
+     "h": 1500
+    },
+    {
+     "id": 9002,
+     "secao": "para_quem",
+     "alt": "para quem serve bling cupom: MARKETFACIL. Para quem serve. Bling.",
+     "legenda": "Para quem serve — MARKETFACIL. Resumo visual das informações publicadas pela Marketfacil.",
+     "arquivo": "para-quem-serve-bling-cupom-marketfacil.webp",
+     "mensal": false,
+     "w": 1200,
+     "h": 1200
+    },
+    {
+     "id": 9003,
+     "secao": "faq",
+     "alt": "cupom de desconto bling: MARKETFACIL. Perguntas rápidas. Bling.",
+     "legenda": "Perguntas rápidas — MARKETFACIL. Resumo visual das informações publicadas pela Marketfacil.",
+     "arquivo": "cupom-de-desconto-bling-marketfacil.webp",
+     "mensal": false,
+     "w": 1200,
+     "h": 1500
+    },
+    {
+     "id": 9004,
+     "secao": "resumo",
+     "alt": "cupom bling: MARKETFACIL. Resumo do cupom. Bling.",
+     "legenda": "Resumo do cupom — MARKETFACIL. Resumo visual das informações publicadas pela Marketfacil.",
+     "arquivo": "cupom-bling-marketfacil.webp",
+     "mensal": false,
+     "w": 1200,
+     "h": 1500
+    },
+    {
+     "id": 9005,
+     "secao": "galeria",
+     "alt": "bling cupom: MARKETFACIL. Código MARKETFACIL. Bling.",
+     "legenda": "Código MARKETFACIL — MARKETFACIL. A página de planos aberta pela Marketfacil já guarda o código para o cadastro.",
+     "arquivo": "bling-cupom-marketfacil.webp",
+     "mensal": false,
+     "w": 1200,
+     "h": 675
+    },
+    {
+     "id": 9006,
+     "secao": "galeria",
+     "alt": "bling erp cupom: MARKETFACIL. ERP para quem vende online. Bling.",
+     "legenda": "ERP para quem vende online — MARKETFACIL. Pedidos, estoque, notas fiscais e financeiro no mesmo sistema.",
+     "arquivo": "bling-erp-cupom-marketfacil.webp",
+     "mensal": false,
+     "w": 1200,
+     "h": 1200
+    },
+    {
+     "id": 9007,
+     "secao": "galeria",
+     "alt": "bling planos: MARKETFACIL. Plano pelo volume de pedidos. Bling.",
+     "legenda": "Plano pelo volume de pedidos — MARKETFACIL. Os planos mudam conforme os pedidos de marketplace no mês.",
+     "arquivo": "bling-planos-marketfacil.webp",
+     "mensal": false,
+     "w": 1200,
+     "h": 675
+    },
+    {
+     "id": 9008,
+     "secao": "galeria",
+     "alt": "bling vale a pena: MARKETFACIL. Teste antes de pagar. Bling.",
+     "legenda": "Teste antes de pagar — MARKETFACIL. Comece pelo teste grátis e veja se o Bling serve para a sua operação.",
+     "arquivo": "bling-vale-a-pena-marketfacil.webp",
+     "mensal": false,
+     "w": 1200,
+     "h": 1200
+    },
+    {
+     "id": 9009,
+     "secao": "galeria",
+     "alt": "cupom de desconto bling erp: MARKETFACIL. O código vai no cadastro. Bling.",
+     "legenda": "O código vai no cadastro — MARKETFACIL. Acesse pela Marketfacil e confira o código antes de assinar.",
+     "arquivo": "cupom-de-desconto-bling-erp-marketfacil.webp",
+     "mensal": false,
+     "w": 1200,
+     "h": 675
+    },
+    {
+     "id": 9010,
+     "secao": "galeria",
+     "alt": "bling desconto: MARKETFACIL. Confira antes de pagar. Bling.",
+     "legenda": "Confira antes de pagar — MARKETFACIL. O Bling define a condição do código. Confira o valor na tela de pagamento.",
+     "arquivo": "bling-desconto-marketfacil.webp",
+     "mensal": false,
+     "w": 1200,
+     "h": 1200
+    },
+    {
+     "id": 9011,
+     "secao": "galeria",
+     "alt": "cupom bling como aplicar: MARKETFACIL. Acesse pela Marketfacil. Bling.",
+     "legenda": "Acesse pela Marketfacil — MARKETFACIL. Acesse pela Marketfacil: o MARKETFACIL vai junto para o cadastro.",
+     "arquivo": "cupom-bling-como-aplicar-marketfacil.webp",
+     "mensal": false,
+     "w": 1200,
+     "h": 675
+    }
+   ]
+  }
+ },
+ {
+  "slug": "olist-envios",
+  "title": "Cupom de desconto Olist Envios",
+  "menu_order": 6,
+  "capa": "cupom-olist-envios-codigo-marketfacil.webp",
+  "card": "cupom-olist-envios-codigo-marketfacil-600x600.webp",
+  "meta": {
+   "mf_parceiro": "Olist Envios",
+   "mf_codigo": "MARKETFACIL",
+   "mf_codigo_status": "confirmado",
+   "mf_conferido_em": "2026-12-10",
+   "mf_link": "https://olist.com/envios/?parceiro=MARKETFACIL",
+   "mf_link_rotulo": "Criar conta no Olist Envios",
+   "mf_site": "https://olist.com/envios/",
+   "mf_tipo": "sistema",
+   "mf_categoria": "Frete e etiquetas para quem vende online",
+   "mf_beneficio": "",
+   "mf_h1": "Cupom Olist Envios: código MARKETFACIL para o frete",
+   "mf_titulo_seo": "Cupom Olist Envios {mes} {ano}: MARKETFACIL",
+   "mf_meta_desc": "Cupom Olist Envios MARKETFACIL: cadastro pela Marketfacil ou ativação dentro do Olist Tiny. Veja como usar, para quem serve e o que a Olist pede.",
+   "mf_resposta": "O cupom do Olist Envios (o Envios da Olist) pela Marketfacil é <strong>MARKETFACIL</strong>. Quem ainda não tem conta usa o botão de cadastro; quem já usa o Olist Tiny ativa o Envios dentro do ERP. Em 10/12/2026, a página do Envios aberta pela Marketfacil guardava o código, mas não mostrava um desconto específico para ele: a condição é da Olist.",
+   "mf_resumo": [
+    [
+     "Código",
+     "<code>MARKETFACIL</code>"
+    ],
+    [
+     "Conta nova",
+     "<a href=\"https://olist.com/envios/?parceiro=MARKETFACIL\" rel=\"sponsored nofollow noopener\" target=\"_blank\">Cadastro no Olist Envios pela Marketfacil</a>"
+    ],
+    [
+     "Já usa o Olist Tiny",
+     "<a href=\"https://erp.tiny.com.br/olist_envios?cupom=MARKETFACIL\" rel=\"sponsored nofollow noopener\" target=\"_blank\">Ativar o Envios no ERP com o código</a>"
+    ],
+    [
+     "Benefício",
+     "Definido pela Olist. A página pública não mostra um desconto para o código (10/12/2026)"
+    ],
+    [
+     "Exige",
+     "CNPJ e emissão de nota fiscal, segundo a Olist"
+    ],
+    [
+     "Conferido em",
+     "10/12/2026: página do Envios aberta com o código"
+    ]
+   ],
+   "mf_passos": [
+    "Copie o código <code>MARKETFACIL</code> no botão \"Copiar\".",
+    "Se você ainda não tem conta, use o botão \"Criar conta no Olist Envios\". Informe o CEP de coleta, o CNPJ e o volume de pedidos por mês.",
+    "Se você já usa o Olist Tiny, <a href=\"https://erp.tiny.com.br/olist_envios?cupom=MARKETFACIL\" rel=\"sponsored nofollow noopener\" target=\"_blank\">ative o Envios dentro do ERP</a> com o código MARKETFACIL, depois de entrar na sua conta.",
+    "Simule o frete, escolha a transportadora e gere a etiqueta. Confira o valor antes de pagar."
+   ],
+   "mf_para_quem": [
+    "Quem vende em marketplace, loja virtual ou rede social e quer frete sem contrato com cada transportadora.",
+    "Quem já usa o Olist Tiny e quer gerar etiquetas dentro do ERP.",
+    "Quem quer comparar prazo e preço de várias transportadoras antes de enviar."
+   ],
+   "mf_nao_serve": [
+    "Quem não tem CNPJ: a Olist pede CNPJ e nota fiscal para usar o Envios.",
+    "Quem envia tudo pelo frete do próprio marketplace e não tem pedidos de outros canais."
+   ],
+   "mf_faq": [
+    {
+     "p": "Qual é o cupom do Olist Envios?",
+     "r": "O cupom da Marketfacil é MARKETFACIL. A página do Envios aberta pela Marketfacil já guarda o código. Conferimos em 10/12/2026."
+    },
+    {
+     "p": "Quanto de desconto o cupom dá?",
+     "r": "A página pública da Olist não mostra um desconto específico para o código. A condição é da Olist: confira o valor na simulação de frete antes de gerar a etiqueta."
+    },
+    {
+     "p": "O cupom do Olist Envios tem validade?",
+     "r": "Não. MARKETFACIL é um cupom exclusivo e permanente da Marketfacil, não uma promoção com prazo. A Marketfacil confere de tempos em tempos se o código continua aceito."
+    },
+    {
+     "p": "Já uso o Olist Tiny. Onde ativo o Envios?",
+     "r": "Entre na sua conta e <a href=\"https://erp.tiny.com.br/olist_envios?cupom=MARKETFACIL\" rel=\"sponsored nofollow noopener\" target=\"_blank\">ative o Envios no ERP com o código</a>. Veja também o <a href=\"/cupons/olist-tiny/\">cupom do Olist Tiny</a>."
+    },
+    {
+     "p": "Preciso usar o ERP da Olist?",
+     "r": "Não. Segundo a Olist, o Envios funciona integrado ao ERP da Olist ou de forma independente."
+    },
+    {
+     "p": "Preciso ter CNPJ?",
+     "r": "Sim. A Olist pede CNPJ e emissão de nota fiscal para usar o Envios."
+    },
+    {
+     "p": "Posso enviar pedidos vendidos no Instagram ou no WhatsApp?",
+     "r": "Sim, segundo a Olist. Sem integração com a loja, a etiqueta é gerada à mão."
+    }
+   ],
+   "mf_historico": [
+    {
+     "data": "2026-12-10",
+     "texto": "Página publicada com o cupom MARKETFACIL, com o cadastro novo e a ativação dentro do Olist Tiny. A página do Envios guardava o código; nenhum desconto específico aparecia."
+    }
+   ],
+   "mf_sameas": [],
+   "mf_slugs_antigos": [],
+   "mf_guia_url": "",
+   "mf_guia_titulo": "",
+   "mf_conferido_fonte": "checagem",
+   "mf_link2": "https://erp.tiny.com.br/olist_envios?cupom=MARKETFACIL",
+   "mf_link2_rotulo": "Já uso o Olist Tiny: ativar o Envios",
+   "mf_vantagem": {
+    "titulo": "Por que usar o cupom da Marketfacil",
+    "itens": [
+     "MARKETFACIL é um cupom exclusivo e permanente da Marketfacil, não uma promoção com prazo.",
+     "Dois caminhos com o mesmo código: cadastro novo ou ativação dentro do Olist Tiny.",
+     "O valor final aparece na simulação de frete: confira antes de gerar a etiqueta."
+    ]
+   },
+   "mf_imagens": [
+    {
+     "id": 9100,
+     "secao": "passos",
+     "alt": "como usar cupom olist envios: MARKETFACIL. Como usar o cupom. Olist Envios.",
+     "legenda": "Como usar o cupom — MARKETFACIL. Resumo visual das informações publicadas pela Marketfacil.",
+     "arquivo": "como-usar-cupom-olist-envios-marketfacil.webp",
+     "mensal": false,
+     "w": 1200,
+     "h": 1500
+    },
+    {
+     "id": 9101,
+     "secao": "lead",
+     "alt": "o que olist envios faz cupom: MARKETFACIL. O que o Olist Envios faz. Olist Envios.",
+     "legenda": "O que o Olist Envios faz — MARKETFACIL. Resumo visual das informações publicadas pela Marketfacil.",
+     "arquivo": "o-que-olist-envios-faz-cupom-marketfacil.webp",
+     "mensal": false,
+     "w": 1200,
+     "h": 1500
+    },
+    {
+     "id": 9102,
+     "secao": "para_quem",
+     "alt": "para quem serve olist envios cupom: MARKETFACIL. Para quem serve. Olist Envios.",
+     "legenda": "Para quem serve — MARKETFACIL. Resumo visual das informações publicadas pela Marketfacil.",
+     "arquivo": "para-quem-serve-olist-envios-cupom-marketfacil.webp",
+     "mensal": false,
+     "w": 1200,
+     "h": 1200
+    },
+    {
+     "id": 9103,
+     "secao": "faq",
+     "alt": "cupom de desconto olist envios: MARKETFACIL. Perguntas rápidas. Olist Envios.",
+     "legenda": "Perguntas rápidas — MARKETFACIL. Resumo visual das informações publicadas pela Marketfacil.",
+     "arquivo": "cupom-de-desconto-olist-envios-marketfacil.webp",
+     "mensal": false,
+     "w": 1200,
+     "h": 1500
+    },
+    {
+     "id": 9104,
+     "secao": "resumo",
+     "alt": "cupom olist envios: MARKETFACIL. Resumo do cupom. Olist Envios.",
+     "legenda": "Resumo do cupom — MARKETFACIL. Resumo visual das informações publicadas pela Marketfacil.",
+     "arquivo": "cupom-olist-envios-marketfacil.webp",
+     "mensal": false,
+     "w": 1200,
+     "h": 1500
+    },
+    {
+     "id": 9105,
+     "secao": "galeria",
+     "alt": "olist envios cupom: MARKETFACIL. Código MARKETFACIL. Olist Envios.",
+     "legenda": "Código MARKETFACIL — MARKETFACIL. O acesso pela Marketfacil leva o código para o cadastro do Envios da Olist.",
+     "arquivo": "olist-envios-cupom-marketfacil.webp",
+     "mensal": false,
+     "w": 1200,
+     "h": 675
+    },
+    {
+     "id": 9106,
+     "secao": "galeria",
+     "alt": "envios da olist cupom: MARKETFACIL. Já usa o Olist Tiny?. Olist Envios.",
+     "legenda": "Já usa o Olist Tiny? — MARKETFACIL. Ative o Envios dentro do ERP pelo segundo botão da página.",
+     "arquivo": "envios-da-olist-cupom-marketfacil.webp",
+     "mensal": false,
+     "w": 1200,
+     "h": 1200
+    },
+    {
+     "id": 9107,
+     "secao": "galeria",
+     "alt": "olist envios etiqueta: MARKETFACIL. Etiqueta avulsa ou em massa. Olist Envios.",
+     "legenda": "Etiqueta avulsa ou em massa — MARKETFACIL. Gere uma etiqueta por vez ou várias de uma vez, por planilha.",
+     "arquivo": "olist-envios-etiqueta-marketfacil.webp",
+     "mensal": false,
+     "w": 1200,
+     "h": 675
+    },
+    {
+     "id": 9108,
+     "secao": "galeria",
+     "alt": "olist envios vale a pena: MARKETFACIL. Simule antes de enviar. Olist Envios.",
+     "legenda": "Simule antes de enviar — MARKETFACIL. Compare prazo e preço das transportadoras antes de gerar a etiqueta.",
+     "arquivo": "olist-envios-vale-a-pena-marketfacil.webp",
+     "mensal": false,
+     "w": 1200,
+     "h": 1200
+    },
+    {
+     "id": 9109,
+     "secao": "galeria",
+     "alt": "cupom de desconto envios da olist: MARKETFACIL. O código vai no cadastro. Olist Envios.",
+     "legenda": "O código vai no cadastro — MARKETFACIL. Acesse pela Marketfacil e confira o código antes do primeiro envio.",
+     "arquivo": "cupom-de-desconto-envios-da-olist-marketfacil.webp",
+     "mensal": false,
+     "w": 1200,
+     "h": 675
+    },
+    {
+     "id": 9110,
+     "secao": "galeria",
+     "alt": "olist envios frete: MARKETFACIL. Coleta ou ponto de postagem. Olist Envios.",
+     "legenda": "Coleta ou ponto de postagem — MARKETFACIL. Escolha a coleta no endereço ou a postagem num ponto parceiro.",
+     "arquivo": "olist-envios-frete-marketfacil.webp",
+     "mensal": false,
+     "w": 1200,
+     "h": 1200
+    },
+    {
+     "id": 9111,
+     "secao": "galeria",
+     "alt": "cupom olist envios como aplicar: MARKETFACIL. Acesse pela Marketfacil. Olist Envios.",
+     "legenda": "Acesse pela Marketfacil — MARKETFACIL. Conta nova: botão de cadastro. Já usa o Tiny: botão do Envios no ERP.",
+     "arquivo": "cupom-olist-envios-como-aplicar-marketfacil.webp",
+     "mensal": false,
+     "w": 1200,
+     "h": 675
+    }
+   ]
+  }
+ }
+]
