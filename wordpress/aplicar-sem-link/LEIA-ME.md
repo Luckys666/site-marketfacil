@@ -19,6 +19,13 @@ Tudo pronto para uma aplicação só, feita por quem tiver permissão de publica
 
 As mídias antigas ficam na biblioteca, sem uso. Nada é apagado.
 
+## JoomPro com o cupom MARKETFACIL10 (10/12/2026)
+
+- A JoomPro não usa as trocas de texto: `substituir.json` traz os campos dela por inteiro e a capa nova, que vira a imagem destacada (`featured_media`). As 12 artes dela saem de `../conteudo/artes-joompro-codigo/` (com o código), não das -v4 "indicação".
+- Já foi aplicada sozinha, com `await MF.aplicar({so:['joompro'], plugin:false, www:false})` (mídias 2904 a 2916). Na aplicação completa, as mídias são reaproveitadas e os campos já batem, então nada dela é regravado.
+- `esperado.json` agora espera o `og:image` novo da JoomPro e confere o código visível nas 5 páginas com cupom.
+- Arquivos sem colar no console: `node wordpress/aplicar-sem-link/servir-arquivos.mjs` serve `dist/` em `http://127.0.0.1:8765/` (CORS só para marketfacil.com.br). No console: `eval(await (await fetch('http://127.0.0.1:8765/navegador.js')).text()); window.MF_ARQUIVOS_BASE='http://127.0.0.1:8765/arquivos/'`.
+
 ## Comando exato
 
 No terminal, na raiz do repositório:

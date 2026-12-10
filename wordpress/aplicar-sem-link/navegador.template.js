@@ -6,7 +6,10 @@
  *   await MF.simular()             só leitura: mostra tudo o que mudaria e confere os pré-requisitos
  *   await MF.aplicar()             backup, plugin 1.4.3, 28 artes, mf_imagens, campos, cache, conferência e regra do www
  *   await MF.aplicar({www:false})  o mesmo, sem a regra do www
- *   await MF.restaurar()           volta campos, mf_imagens, .htaccess e plugin 1.4.1 a partir do backup
+ *   await MF.restaurar()           volta campos, mf_imagens, imagem destacada, .htaccess e plugin 1.4.1 a partir do backup
+ *   await MF.aplicar({so:['joompro'], plugin:false, www:false})
+ *                                  só a JoomPro com o cupom MARKETFACIL10 (capa, 12 artes e campos), sem plugin nem www
+ * A JoomPro (substituir.json) tem os campos trocados por inteiro e a capa nova como imagem destacada.
  * Os arquivos (28 artes e os 2 zips) vêm embutidos em navegador-completo.js. Com navegador.js, escolha os
  * arquivos de wordpress/aplicar-sem-link/dist/arquivos/ no seletor que aparece no canto da tela.
  */
@@ -64,6 +67,12 @@
 	const trocar = (s) => D.trocas.reduce((acc, [a, b]) => acc.split(a).join(b), s);
 	const temLink = (s) => /link/i.test(s);
 	const ehUrl = (s) => /^https?:\/\//i.test(s.trim());
+	const SUB = D.substituir || {};
+	let SO = null; // slugs da rodada (opção so); null = as 9
+	const paginasDaRodada = () => (SO ? D.paginas.filter((s) => SO.includes(s)) : D.paginas);
+	const artesDaRodada = () => D.artes.filter((a) => !SO || SO.includes(a.pagina));
+	const capasDaRodada = () => Object.entries(SUB).filter(([s, x]) => x.capa && (!SO || SO.includes(s))).map(([s, x]) => ({ pagina: s, arquivo_site: x.capa.arquivo, alt: x.capa.alt, legenda: x.capa.legenda, titulo: x.capa.titulo }));
+	const semHref = (s) => String(s).replace(/href="[^"]*"/g, '');
 
 	function trocarValor(v, onde, mudancas, restos) {
 		if (typeof v === 'string') {
@@ -89,9 +98,9 @@
 		const paginas = [];
 		for (const tipo of ['cupons', 'parceiros']) {
 			const { j } = await api('/wp/v2/' + tipo + '?per_page=50&context=edit&status=publish');
-			for (const p of j) if (D.paginas.includes(p.slug)) paginas.push({ tipo, id: p.id, slug: p.slug, link: p.link, meta: p.meta });
+			for (const p of j) if (paginasDaRodada().includes(p.slug)) paginas.push({ tipo, id: p.id, slug: p.slug, link: p.link, meta: p.meta, featured_media: p.featured_media });
 		}
-		const faltando = D.paginas.filter((s) => !paginas.find((p) => p.slug === s));
+		const faltando = paginasDaRodada().filter((s) => !paginas.find((p) => p.slug === s));
 		if (faltando.length) falha('páginas não encontradas na REST: ' + faltando.join(', '));
 		return paginas;
 	}
@@ -108,8 +117,30 @@
 	function planejarPagina(p, novasMidias) {
 		const mudancas = [], restos = [], trocasImagem = [];
 		const novaMeta = {};
+		const sub = SUB[p.slug];
+		let capa = null;
+		if (sub && sub.capa) {
+			const m = novasMidias[sub.capa.arquivo];
+			const id = m ? m.id : -1;
+			if (id !== p.featured_media) capa = { de: p.featured_media, para: id, arquivo: sub.capa.arquivo };
+		}
+		if (sub) {
+			// Campos substituídos por inteiro (substituir.json); as trocas de texto não valem para eles.
+			for (const [k, v] of Object.entries(sub.meta)) {
+				if (!(k in (p.meta || {}))) restos.push({ onde: k, texto: 'campo não registrado na REST (plugin antigo?)' });
+				const serial = typeof v === 'string' ? v : JSON.stringify(v);
+				const { valor } = lerJsonCampo((p.meta || {})[k]);
+				if (JSON.stringify(valor) !== JSON.stringify(v)) {
+					novaMeta[k] = serial;
+					const antes = (p.meta || {})[k];
+					mudancas.push({ onde: k, antes: typeof antes === 'string' ? antes : JSON.stringify(antes === undefined ? '' : antes), depois: serial });
+				}
+				if (temLink(semHref(serial))) restos.push({ onde: k, texto: serial });
+			}
+		}
 		for (const [k, bruto] of Object.entries(p.meta || {})) {
 			if (!k.startsWith('mf_') || D.pular_campos.includes(k)) continue;
+			if (sub && k in sub.meta) continue;
 			const { valor, json } = lerJsonCampo(bruto);
 			let novo;
 			if (k === 'mf_imagens' && Array.isArray(valor)) {
@@ -129,12 +160,12 @@
 			const serial = json ? JSON.stringify(novo) : novo;
 			if (JSON.stringify(serial) !== JSON.stringify(bruto)) novaMeta[k] = serial;
 		}
-		return { mudancas, restos, trocasImagem, novaMeta };
+		return { mudancas, restos, trocasImagem, novaMeta, capa };
 	}
 
 	async function midiasExistentes() {
 		const achadas = {};
-		for (const a of D.artes) {
+		for (const a of [...artesDaRodada(), ...capasDaRodada()]) {
 			const nome = a.arquivo_site.replace(/\.webp$/, '');
 			const { j } = await api('/wp/v2/media?per_page=20&context=edit&search=' + encodeURIComponent(nome));
 			const m = j.find((x) => (x.source_url || '').split('/').pop() === a.arquivo_site);
@@ -221,6 +252,12 @@
 			for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
 			return new File([u], nome, { type: nome.endsWith('.zip') ? 'application/zip' : 'image/webp' });
 		}
+		if (window.MF_ARQUIVOS_BASE) {
+			// Servidor local com dist/arquivos (ex.: node wordpress/aplicar-sem-link/servir-arquivos.mjs).
+			const r = await fetch(window.MF_ARQUIVOS_BASE.replace(/\/?$/, '/') + encodeURIComponent(nome), { cache: 'no-store' });
+			if (!r.ok) falha('arquivo ' + nome + ' -> HTTP ' + r.status + ' em ' + window.MF_ARQUIVOS_BASE);
+			return new File([await r.blob()], nome, { type: nome.endsWith('.zip') ? 'application/zip' : 'image/webp' });
+		}
 		const input = document.getElementById('mf-sem-link-arquivos');
 		const f = input && [...input.files].find((x) => x.name === nome);
 		if (!f) falha('arquivo ' + nome + ' não foi escolhido no seletor do painel nem está embutido');
@@ -230,8 +267,8 @@
 		const h = await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
 		return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, '0')).join('');
 	}
-	async function conferirArquivos() {
-		const nomes = [...D.artes.map((a) => a.arquivo_site), D.plugin.zip_novo, D.plugin.zip_backup];
+	async function conferirArquivos(plugin = true) {
+		const nomes = [...artesDaRodada().map((a) => a.arquivo_site), ...capasDaRodada().map((a) => a.arquivo_site), ...(plugin ? [D.plugin.zip_novo, D.plugin.zip_backup] : [])];
 		const faltam = [], errados = [];
 		for (const n of nomes) {
 			let f;
@@ -281,7 +318,7 @@
 			cabecalhos: { 'Content-Type': 'image/webp', 'Content-Disposition': 'attachment; filename="' + a.arquivo_site + '"' },
 		});
 		if ((j.source_url || '').split('/').pop() !== a.arquivo_site) falha('o WordPress renomeou ' + a.arquivo_site + ' para ' + j.source_url);
-		await api('/wp/v2/media/' + j.id, { method: 'POST', json: { alt_text: a.alt, caption: a.legenda, title: a.alt.split(':')[0] } });
+		await api('/wp/v2/media/' + j.id, { method: 'POST', json: { alt_text: a.alt, caption: a.legenda, title: a.titulo || a.alt.split(':')[0] } });
 		log('  subiu ' + a.arquivo_site + ' -> mídia ' + j.id);
 		return { id: j.id, url: j.source_url };
 	}
@@ -310,10 +347,10 @@
 		for (const m of corpo.textContent.matchAll(/[^.\n]{0,60}link[^.\n]{0,60}/gi)) if (!/linkedin/i.test(m[0])) achados.push('texto: ' + m[0].trim());
 		return achados;
 	}
-	async function conferirPaginas() {
+	async function conferirPaginas({ ignorarLink = false } = {}) {
 		const linhas = [];
 		let erros = 0;
-		for (const slug of D.paginas) {
+		for (const slug of paginasDaRodada()) {
 			const url = D.urls[slug];
 			const { r, doc } = await html(semCache(url), { cache: 'no-store' });
 			const capa = doc.querySelector('img.mf-capa');
@@ -321,13 +358,15 @@
 			const galeria = doc.querySelectorAll('figure.mf-fx, figure.mf-gfig').length;
 			const links = varrerLink(doc);
 			const ogOk = og && og.content === D.og[slug];
-			const ok = r.status === 200 && ogOk && links.length === 0 && galeria === D.imagens[slug];
+			const cod = doc.querySelector('#mf-codigo');
+			const codOk = !D.codigos[slug] || (cod && cod.textContent.trim() === D.codigos[slug]);
+			const ok = r.status === 200 && ogOk && codOk && (ignorarLink || links.length === 0) && galeria === D.imagens[slug];
 			if (!ok) erros++;
-			linhas.push({ pagina: slug, http: r.status, alt_capa: capa ? capa.alt : '(sem capa)', og_image_intacto: !!ogOk, galeria: galeria + '/' + D.imagens[slug], link: links.length });
+			linhas.push({ pagina: slug, http: r.status, alt_capa: capa ? capa.alt : '(sem capa)', og_image_intacto: !!ogOk, codigo: cod ? cod.textContent.trim() : '-', galeria: galeria + '/' + D.imagens[slug], link: links.length });
 			for (const l of links.slice(0, 8)) log('    ' + slug + ' ainda tem: ' + l);
 		}
 		console.table(linhas);
-		linhas.forEach((l) => log('  ' + l.http + ' ' + l.pagina + ' | alt: ' + l.alt_capa + ' | og:image intacto: ' + l.og_image_intacto + ' | galeria: ' + l.galeria + ' | "link": ' + l.link));
+		linhas.forEach((l) => log('  ' + l.http + ' ' + l.pagina + ' | alt: ' + l.alt_capa + ' | og:image esperado: ' + l.og_image_intacto + ' | código: ' + l.codigo + ' | galeria: ' + l.galeria + ' | "link": ' + l.link));
 		return erros;
 	}
 
@@ -361,14 +400,15 @@
 	}
 
 	// ---------- modos ----------
-	async function simular() {
+	async function simular({ so = null, plugin = true } = {}) {
 		painel();
-		log('=== SIMULAÇÃO (nada é gravado) ' + new Date().toISOString());
+		SO = so ? [].concat(so) : null;
+		log('=== SIMULAÇÃO (nada é gravado) ' + new Date().toISOString() + (SO ? ' só ' + SO.join(', ') : ''));
 		const v = await versaoPlugin();
 		log('Plugin no ar: ' + v.versao + (v.ativo ? ' (ativo)' : ' (INATIVO)') + ' -> vai para ' + D.plugin.versao_nova);
 		const paginas = await lerPaginas();
 		const existentes = await midiasExistentes();
-		log('Artes: ' + D.artes.length + ' a subir como mídia nova (' + Object.keys(existentes).length + ' já existem e serão reaproveitadas)');
+		log('Artes: ' + artesDaRodada().length + ' + ' + capasDaRodada().length + ' capa(s) a subir como mídia nova (' + Object.keys(existentes).length + ' já existem e serão reaproveitadas)');
 		let restosTotal = 0, campos = 0;
 		const planos = {};
 		for (const p of paginas) {
@@ -379,9 +419,10 @@
 			log('-- ' + p.tipo + '/' + p.slug + ' (post ' + p.id + '): ' + plano.mudancas.length + ' trocas de texto, ' + plano.trocasImagem.length + ' imagens trocadas, campos alterados: ' + (Object.keys(plano.novaMeta).join(', ') || 'nenhum'));
 			for (const m of plano.mudancas) log('   ' + m.onde + ': "' + m.antes.slice(0, 140) + '" -> "' + m.depois.slice(0, 140) + '"');
 			for (const t of plano.trocasImagem) log('   imagem ' + t.de + ' -> ' + t.para);
+			if (plano.capa) log('   imagem destacada ' + plano.capa.de + ' -> ' + (plano.capa.para > 0 ? plano.capa.para : '(nova)') + ' ' + plano.capa.arquivo);
 			for (const x of plano.restos) log('   AINDA COM "link": ' + x.onde + ': ' + x.texto.slice(0, 140));
 		}
-		const arquivos = await conferirArquivos();
+		const arquivos = await conferirArquivos(plugin);
 		log('Arquivos: ' + (arquivos.faltam.length ? 'FALTAM ' + arquivos.faltam.length + ' (' + arquivos.faltam.slice(0, 3).join(', ') + '...)' : 'todos presentes') + (arquivos.errados.length ? '; SHA-256 diferente em ' + arquivos.errados.join(', ') : ''));
 		const h = await lerHtaccess();
 		let htOk = false;
@@ -394,18 +435,19 @@
 		}
 		const posts = await postsComArtesAntigas(paginas);
 		log('Posts do blog que usam artes antigas com "link" (não são alterados por este script): ' + (posts.length ? posts.join('; ') : 'nenhum'));
-		log('Conferência atual das 9 páginas:');
-		await conferirPaginas();
+		log('Conferência atual das páginas:');
+		await conferirPaginas({ ignorarLink: !plugin });
 		const bloqueios = [];
 		if (!v.versao) bloqueios.push('plugin não encontrado');
+		if (!plugin && v.versao !== D.plugin.versao_nova) log('Aviso: sem o plugin ' + D.plugin.versao_nova + ', os textos fixos do plugin ' + v.versao + ' ainda têm "link"; esta rodada não conta "link" na conferência.');
 		if (restosTotal) bloqueios.push(restosTotal + ' textos ainda com "link" depois das trocas');
 		if (arquivos.errados.length) bloqueios.push('arquivos com SHA-256 diferente');
 		log('=== FIM DA SIMULAÇÃO: ' + campos + ' campos em ' + paginas.length + ' páginas; ' + (bloqueios.length ? 'BLOQUEIOS: ' + bloqueios.join('; ') : 'nenhum bloqueio') + (arquivos.faltam.length ? ' (escolha os arquivos antes de aplicar)' : ''));
 		return { paginas, planos, existentes, htOk, bloqueios, arquivos, saida };
 	}
 
-	async function aplicar({ www = true } = {}) {
-		const s = await simular();
+	async function aplicar({ www = true, so = null, plugin = true } = {}) {
+		const s = await simular({ so, plugin });
 		if (s.bloqueios.length || s.arquivos.faltam.length) falha('simulação com bloqueios ou arquivos faltando; nada foi gravado');
 		log('=== APLICAÇÃO ' + new Date().toISOString());
 		const h = await lerHtaccess();
@@ -413,7 +455,7 @@
 			quando: new Date().toISOString(),
 			plugin: await versaoPlugin(),
 			htaccess: h.ok ? h.conteudo : null,
-			paginas: s.paginas.map((p) => ({ tipo: p.tipo, id: p.id, slug: p.slug, meta: p.meta })),
+			paginas: s.paginas.map((p) => ({ tipo: p.tipo, id: p.id, slug: p.slug, meta: p.meta, featured_media: p.featured_media })),
 		};
 		try { localStorage.setItem(CHAVE_BACKUP, JSON.stringify(backup)); } catch (e) { log('aviso: localStorage indisponível'); }
 		const a = document.createElement('a');
@@ -423,27 +465,34 @@
 		window.MF_BACKUP = backup;
 		log('1. backup salvo (arquivo baixado, localStorage "' + CHAVE_BACKUP + '" e window.MF_BACKUP)');
 
-		log('2. plugin ' + D.plugin.versao_nova);
-		await enviarPlugin(D.plugin.zip_novo, D.plugin.versao_nova);
+		if (plugin) {
+			log('2. plugin ' + D.plugin.versao_nova);
+			await enviarPlugin(D.plugin.zip_novo, D.plugin.versao_nova);
+		} else log('2. plugin: pulado (plugin:false)');
 
-		log('3. artes');
+		log('3. artes e capas');
 		const midias = { ...s.existentes };
-		for (const arte of D.artes) midias[arte.arquivo_site] = await subirArte(arte, s.existentes);
+		for (const arte of [...artesDaRodada(), ...capasDaRodada()]) midias[arte.arquivo_site] = await subirArte(arte, s.existentes);
 
-		log('4. campos e mf_imagens');
+		log('4. campos, mf_imagens e imagem destacada');
 		for (const p of s.paginas) {
 			const plano = planejarPagina(p, midias);
-			if (!Object.keys(plano.novaMeta).length) continue;
-			if (plano.restos.length) falha(p.slug + ' ainda teria "link"');
-			await api('/wp/v2/' + p.tipo + '/' + p.id, { method: 'POST', json: { meta: plano.novaMeta } });
-			log('  ' + p.slug + ': ' + Object.keys(plano.novaMeta).join(', '));
+			if (!Object.keys(plano.novaMeta).length && !plano.capa) continue;
+			if (plano.restos.length) falha(p.slug + ' ainda teria "link" ou campo faltando: ' + JSON.stringify(plano.restos).slice(0, 200));
+			const corpo = { meta: plano.novaMeta };
+			if (plano.capa) {
+				if (!(plano.capa.para > 0)) falha('capa de ' + p.slug + ' sem mídia');
+				corpo.featured_media = plano.capa.para;
+			}
+			await api('/wp/v2/' + p.tipo + '/' + p.id, { method: 'POST', json: corpo });
+			log('  ' + p.slug + ': ' + Object.keys(plano.novaMeta).join(', ') + (plano.capa ? ' + imagem destacada ' + plano.capa.para : ''));
 		}
 
 		log('5. cache');
 		await limparCache();
 
-		log('6. conferência das 9 páginas');
-		const erros = await conferirPaginas();
+		log('6. conferência das páginas');
+		const erros = await conferirPaginas({ ignorarLink: !plugin });
 		if (erros) log('  ATENÇÃO: ' + erros + ' página(s) com problema; veja acima. Para voltar: await MF.restaurar()');
 
 		if (www) await aplicarWww(s.htOk);
@@ -473,6 +522,7 @@
 
 	async function restaurar(backup) {
 		painel();
+		SO = null;
 		let b = backup || window.MF_BACKUP;
 		if (!b) { try { b = JSON.parse(localStorage.getItem(CHAVE_BACKUP) || 'null'); } catch (e) { /* sem localStorage */ } }
 		if (!b) falha('sem backup: passe o JSON baixado, ex. await MF.restaurar(JSON.parse(texto))');
@@ -480,20 +530,23 @@
 		for (const p of b.paginas) {
 			const meta = {};
 			for (const [k, v] of Object.entries(p.meta)) if (k.startsWith('mf_')) meta[k] = v;
-			await api('/wp/v2/' + p.tipo + '/' + p.id, { method: 'POST', json: { meta } });
-			log('  campos de ' + p.slug + ' restaurados');
+			const corpo = { meta };
+			if (p.featured_media) corpo.featured_media = p.featured_media;
+			await api('/wp/v2/' + p.tipo + '/' + p.id, { method: 'POST', json: corpo });
+			log('  campos de ' + p.slug + ' restaurados' + (p.featured_media ? ' (imagem destacada ' + p.featured_media + ')' : ''));
 		}
 		if (b.htaccess) {
 			const h = await lerHtaccess();
 			if (h.ok && normalizarHtaccess(h.conteudo) !== normalizarHtaccess(b.htaccess)) { await gravarHtaccess(b.htaccess); log('  .htaccess restaurado'); }
 		}
 		const v = await versaoPlugin();
-		if (b.plugin && b.plugin.versao && v.versao !== b.plugin.versao) {
+		SO = b.paginas.map((p) => p.slug);
+		if (b.plugin && b.plugin.versao && v.versao !== b.plugin.versao && b.plugin.versao !== null) {
 			if (b.plugin.versao === D.plugin.versao_backup) await enviarPlugin(D.plugin.zip_backup, D.plugin.versao_backup);
 			else log('  plugin: o backup era ' + b.plugin.versao + '; reenvie esse zip à mão');
 		}
 		await limparCache();
-		await conferirPaginas();
+		await conferirPaginas({ ignorarLink: true });
 		log('=== RESTAURAÇÃO concluída. As mídias novas ficaram na biblioteca, sem uso.');
 		return saida;
 	}

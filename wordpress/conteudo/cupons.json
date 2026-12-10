@@ -228,30 +228,30 @@
     "slug": "joompro",
     "title": "Cupom de desconto JoomPro",
     "menu_order": 2,
-    "capa": "joompro-1200x630.webp",
+    "capa": "cupom-joompro-codigo-marketfacil10.webp",
     "card": "joompro-600x600.webp",
     "meta": {
       "mf_parceiro": "JoomPro",
-      "mf_codigo": "",
+      "mf_codigo": "MARKETFACIL10",
       "mf_codigo_status": "confirmado",
-      "mf_conferido_em": "2026-12-09",
+      "mf_conferido_em": "2026-12-10",
       "mf_link": "https://joom.pro/pt-br?utm_source=MarketFacil&utm_medium=socialmedia&utm_campaign=ambassador",
       "mf_link_rotulo": "Ir para a JoomPro",
       "mf_site": "https://joom.pro/pt-br",
       "mf_tipo": "sistema",
       "mf_categoria": "Importação da China para empresas",
-      "mf_h1": "Cupom JoomPro: tem código para a primeira compra?",
-      "mf_titulo_seo": "Cupom JoomPro {mes} {ano}: tem código?",
-      "mf_meta_desc": "Cupom JoomPro: hoje a indicação da Marketfacil vale pelo link de parceria, sem código. Veja como pedir a cotação, se a JoomPro é confiável e se vale a pena importar.",
-      "mf_resposta": "No momento, a Marketfacil não tem um código de cupom confirmado para a JoomPro: a indicação vale pelo link de parceria. A JoomPro faz importação da China para empresas, com cotação em reais, impostos e frete inclusos e entrega no seu estoque, segundo o site dela. Conferimos o link e a página em 09/12/2026.",
+      "mf_h1": "Cupom JoomPro: MARKETFACIL10 na primeira compra",
+      "mf_titulo_seo": "Cupom JoomPro {mes} {ano}: MARKETFACIL10",
+      "mf_meta_desc": "Cupom JoomPro: MARKETFACIL10, válido na primeira compra (primeira importação). Veja como usar o código, como pedir a cotação e se a JoomPro vale a pena.",
+      "mf_resposta": "O cupom da JoomPro pela Marketfacil é <strong>MARKETFACIL10</strong>, válido na primeira compra (a primeira importação) na JoomPro. A JoomPro faz importação da China para empresas, com cotação em reais, impostos e frete inclusos e entrega no seu estoque, segundo o site dela. O benefício e as regras do código são definidos pela JoomPro.",
       "mf_resumo": [
         [
           "Código",
-          "Nenhum confirmado no momento"
+          "<code>MARKETFACIL10</code>"
         ],
         [
-          "Como funciona a indicação",
-          "Pelo link de parceria da Marketfacil"
+          "Quando vale",
+          "Na primeira compra (primeira importação) na JoomPro"
         ],
         [
           "O que é",
@@ -266,25 +266,44 @@
           "Cotação em reais, com impostos e frete inclusos, segundo a JoomPro"
         ],
         [
+          "Desconto",
+          "Definido pela JoomPro; confira na cotação antes de fechar"
+        ],
+        [
           "Conferido em",
-          "09/12/2026: link de parceria e página de destino"
+          "10/12/2026: código da Marketfacil e página de destino"
         ]
       ],
       "mf_passos": [
-        "Abra a JoomPro pelo botão \"Ir para a JoomPro\". O link já leva a indicação da Marketfacil.",
+        "Copie o código <code>MARKETFACIL10</code> no botão \"Copiar\".",
+        "Abra a JoomPro pelo botão \"Ir para a JoomPro\". O botão já leva a indicação da Marketfacil.",
         "Crie a conta da sua empresa.",
         "Busque o produto no catálogo ou fale com um especialista da JoomPro para pedir a cotação.",
+        "Na primeira compra, use o código <code>MARKETFACIL10</code> ao fechar o pedido. Se não achar onde colar o código, informe-o ao especialista da JoomPro antes de pagar.",
         "Confira a cotação em reais, com impostos e frete, antes de fechar. Para comparar com outras opções, use a <a href=\"/calculadoras/calculadora-de-importacao-simplificada/\">calculadora de importação da Marketfacil</a>."
       ],
       "mf_para_quem": [
+        "Quem vai fazer a primeira importação pela JoomPro e quer usar o cupom MARKETFACIL10.",
         "Quem vende em marketplace e quer importar da China sem montar a operação sozinho.",
         "Quem quer a cotação já com impostos e frete, em reais, para calcular a margem antes de comprar.",
         "Quem quer receber a mercadoria no próprio estoque."
       ],
       "mf_faq": [
         {
-          "p": "Tem cupom de desconto da JoomPro?",
-          "r": "Hoje a Marketfacil não tem um código confirmado para a JoomPro. A indicação vale pelo link de parceria. Quando houver um código confirmado, ele aparece no topo desta página."
+          "p": "Qual é o cupom da JoomPro?",
+          "r": "O cupom da Marketfacil para a JoomPro é MARKETFACIL10. Ele vale na primeira compra (primeira importação) na JoomPro."
+        },
+        {
+          "p": "Tem cupom JoomPro para a primeira compra?",
+          "r": "Sim: MARKETFACIL10. Use o código na sua primeira importação pela JoomPro. O benefício e as regras são definidos pela JoomPro; confira o valor na cotação antes de fechar."
+        },
+        {
+          "p": "Quanto de desconto o MARKETFACIL10 dá?",
+          "r": "O desconto é definido pela JoomPro e não aparece publicado no site dela. Confira o valor na cotação antes de fechar o pedido."
+        },
+        {
+          "p": "O MARKETFACIL10 vale nas compras seguintes?",
+          "r": "A Marketfacil divulga o MARKETFACIL10 para a primeira compra. Para as compras seguintes, confira as condições com a JoomPro."
         },
         {
           "p": "O que a JoomPro faz?",
@@ -299,12 +318,8 @@
           "r": "Peça a cotação na JoomPro e compare o custo final com o preço de venda no marketplace. A <a href=\"/calculadoras/calculadora-de-importacao-simplificada/\">calculadora de importação</a> e as calculadoras de preço do <a href=\"/calculadoras/calculadora-de-precos-mercado-livre/\">Mercado Livre</a> e da <a href=\"/calculadoras/calculadora-de-precos-shopee/\">Shopee</a> da Marketfacil ajudam nessa conta."
         },
         {
-          "p": "Tem cupom JoomPro para a primeira compra?",
-          "r": "Hoje não há código pela Marketfacil: a indicação vale pelo link de parceria. Outros sites divulgam códigos próprios; se usar algum, confira as regras com a JoomPro antes de fechar o pedido."
-        },
-        {
           "p": "A JoomPro é confiável?",
-          "r": "A Marketfacil indica a JoomPro e conferiu o link de parceria e a página de destino em 09/12/2026. Antes de um pedido grande, peça a cotação e confira o prazo, o frete e os impostos incluídos."
+          "r": "A Marketfacil indica a JoomPro e conferiu a indicação e a página de destino em 10/12/2026. Antes de um pedido grande, peça a cotação e confira o prazo, o frete e os impostos incluídos."
         },
         {
           "p": "Vale a pena importar pela JoomPro?",
@@ -314,7 +329,11 @@
       "mf_historico": [
         {
           "data": "2026-12-09",
-          "texto": "Página publicada. Indicação pelo link de parceria, sem código confirmado."
+          "texto": "Página publicada como indicação da Marketfacil, sem código."
+        },
+        {
+          "data": "2026-12-10",
+          "texto": "Entrou o cupom MARKETFACIL10, válido na primeira compra na JoomPro."
         }
       ],
       "mf_sameas": [],
@@ -440,6 +459,11 @@
           "w": 1200,
           "h": 675
         }
+      ],
+      "mf_beneficio": "Válido na primeira compra (primeira importação) na JoomPro",
+      "mf_nao_serve": [
+        "Você já comprou pela JoomPro: o MARKETFACIL10 é para a primeira compra.",
+        "Você compra como pessoa física: o site da JoomPro apresenta o serviço como importação para empresas."
       ]
     },
     "post_type": "cupom"

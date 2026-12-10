@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Aplicação "sem link" + regra do www (LUC-588). Leia LEIA-ME.md nesta pasta.
+// Aplicação "sem link" + regra do www (LUC-588), com a JoomPro com cupom MARKETFACIL10. Leia LEIA-ME.md nesta pasta.
 //   node wordpress/aplicar-sem-link/aplicar-sem-link.mjs montar          gera dist/ (script do navegador + 30 arquivos)
 //   node wordpress/aplicar-sem-link/aplicar-sem-link.mjs simular-local   simulação offline sobre wordpress/conteudo/cupons.json
 //   node wordpress/aplicar-sem-link/aplicar-sem-link.mjs conferir        confere no ar: saltos do www, 9 páginas, wp-admin
@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 const AQUI = dirname(fileURLToPath(import.meta.url));
 const RAIZ = join(AQUI, '..', '..');
 const ARTES = join(RAIZ, 'wordpress', 'conteudo', 'artes-sem-link');
+const ARTES_JOOMPRO = join(RAIZ, 'wordpress', 'conteudo', 'artes-joompro-codigo');
 const DIST = join(AQUI, 'dist');
 const ler = (p) => readFileSync(p, 'utf8');
 const lerJson = (p) => JSON.parse(ler(p));
@@ -18,7 +19,14 @@ const sha = (buf) => createHash('sha256').update(buf).digest('hex');
 
 const ESPERADO = lerJson(join(AQUI, 'esperado.json'));
 const TROCAS = lerJson(join(AQUI, 'trocas.json'));
-const MANIFESTO = lerJson(join(ARTES, 'manifesto.json'));
+// JoomPro com cupom (10/12/2026): as 12 artes dela saem de artes-joompro-codigo, e os campos e a capa de substituir.json.
+const SUBST = lerJson(join(AQUI, 'substituir.json'));
+const MANIFESTO = [
+	...lerJson(join(ARTES, 'manifesto.json')).filter((a) => a.pagina !== 'joompro').map((a) => ({ ...a, pasta: join(ARTES, 'saida') })),
+	...lerJson(join(ARTES_JOOMPRO, 'manifesto.json')).map((a) => ({ ...a, pasta: join(ARTES_JOOMPRO, 'saida') })),
+];
+const SUBSTITUIR = Object.fromEntries(Object.entries(SUBST).filter(([k]) => !k.startsWith('_')));
+const CODIGOS = Object.fromEntries(ESPERADO.paginas.filter((p) => p.codigo).map((p) => [p.slug, p.codigo]));
 
 function dados() {
 	return {
@@ -29,7 +37,9 @@ function dados() {
 		plugin: ESPERADO.plugin,
 		trocas: TROCAS.trocas,
 		pular_campos: TROCAS.pular_campos,
-		artes: MANIFESTO,
+		artes: MANIFESTO.map(({ pasta, ...a }) => a),
+		substituir: Object.fromEntries(Object.entries(SUBSTITUIR).map(([s, x]) => [s, { meta: x.meta, capa: x.capa && { arquivo: x.capa.arquivo, alt: x.capa.alt, legenda: x.capa.legenda, titulo: x.capa.titulo } }])),
+		codigos: CODIGOS,
 		htaccess_backup: ler(join(RAIZ, 'wordpress', 'backup', 'htaccess-2026-12-09-antes.txt')),
 		regra_www: ler(join(AQUI, 'regra-www.txt')),
 		hashes: {},
@@ -37,7 +47,8 @@ function dados() {
 }
 
 function arquivosFonte() {
-	const lista = MANIFESTO.map((a) => ({ nome: a.arquivo_site, de: join(ARTES, 'saida', a.arquivo) }));
+	const lista = MANIFESTO.map((a) => ({ nome: a.arquivo_site, de: join(a.pasta, a.arquivo) }));
+	for (const x of Object.values(SUBSTITUIR)) if (x.capa) lista.push({ nome: x.capa.arquivo, de: join(RAIZ, x.capa.de) });
 	lista.push({ nome: ESPERADO.plugin.zip_novo, de: join(AQUI, 'zips', ESPERADO.plugin.zip_novo) });
 	lista.push({ nome: ESPERADO.plugin.zip_backup, de: join(AQUI, 'zips', ESPERADO.plugin.zip_backup) });
 	return lista;
@@ -85,8 +96,19 @@ function simularLocal() {
 			if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x, onde + '.' + k)]));
 			return v;
 		};
+		const sub = SUBSTITUIR[c.slug];
+		if (sub) {
+			for (const [k, v] of Object.entries(sub.meta)) {
+				const antes = JSON.stringify(c.meta[k] === undefined ? '' : c.meta[k]);
+				const depois = JSON.stringify(v);
+				if (antes !== depois) { mud++; linhas.push('   ' + k + ' (substituído): ' + antes.slice(0, 90) + ' -> ' + depois.slice(0, 130)); }
+				if (/link/i.test(depois.replace(/href=\\"[^"\\]*\\"/g, ''))) { restos++; linhas.push('   AINDA COM "link": ' + k); }
+			}
+			if (sub.capa) linhas.push('   imagem destacada -> (nova) ' + sub.capa.arquivo + ' | alt: ' + sub.capa.alt);
+		}
 		for (const [k, v] of Object.entries(c.meta)) {
 			if (TROCAS.pular_campos.includes(k)) continue;
+			if (sub && k in sub.meta) continue;
 			if (k === 'mf_imagens') {
 				v.forEach((e, i) => {
 					const arte = MANIFESTO.find((a) => a.pagina === c.slug && baseArquivo(a.arquivo_antes) === baseArquivo(e.arquivo));
@@ -160,9 +182,11 @@ async function conferir() {
 		const og = (h.match(/<meta property="og:image" content="([^"]*)"/) || [])[1];
 		const imagens = (h.match(/<figure class="mf-(fx|gfig)"/g) || []).length;
 		const links = varrerLink(h);
-		const ok = r.status === 200 && og === p.og_image && imagens === p.imagens && links.length === 0;
+		const cod = (h.match(/<code id="mf-codigo">([^<]*)<\/code>/) || [])[1];
+		const codOk = !p.codigo || cod === p.codigo;
+		const ok = r.status === 200 && og === p.og_image && imagens === p.imagens && links.length === 0 && codOk;
 		if (!ok) falhas++;
-		console.log((ok ? 'ok   ' : 'FALHA') + ' ' + r.status + ' ' + p.slug + ' | alt: ' + (alt ? alt[1] : '(sem capa)') + ' | og:image ' + (og === p.og_image ? 'intacto' : 'DIFERENTE: ' + og) + ' | imagens ' + imagens + '/' + p.imagens + ' | "link": ' + links.length);
+		console.log((ok ? 'ok   ' : 'FALHA') + ' ' + r.status + ' ' + p.slug + ' | alt: ' + (alt ? alt[1] : '(sem capa)') + ' | og:image ' + (og === p.og_image ? 'esperado' : 'DIFERENTE: ' + og) + (p.codigo ? ' | código ' + (codOk ? p.codigo : 'FALTANDO (' + cod + ')') : '') + ' | imagens ' + imagens + '/' + p.imagens + ' | "link": ' + links.length);
 		links.slice(0, 5).forEach((l) => console.log('        ' + l));
 	}
 	console.log(falhas ? '=== ' + falhas + ' FALHA(S). Se for o www: no console do wp-admin, await MF.restaurar() volta o .htaccess (ou restaure pelo hPanel com wordpress/backup/htaccess-2026-12-09-antes.txt).' : '=== TUDO OK');

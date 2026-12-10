@@ -7,11 +7,11 @@
     "zip_backup": "marketfacil-cupons-1.4.1.zip"
   },
   "paginas": [
-    { "slug": "joompulse", "url": "https://marketfacil.com.br/cupons/joompulse/", "imagens": 12, "og_image": "https://marketfacil.com.br/wp-content/uploads/2026/12/cupom-joompulse-codigo-marketfacil40.webp" },
-    { "slug": "joompro", "url": "https://marketfacil.com.br/cupons/joompro/", "imagens": 12, "og_image": "https://marketfacil.com.br/wp-content/uploads/2026/12/cupom-joompro-indicacao-marketfacil.webp" },
-    { "slug": "letzee", "url": "https://marketfacil.com.br/cupons/letzee/", "imagens": 12, "og_image": "https://marketfacil.com.br/wp-content/uploads/2026/12/cupom-letzee-codigo-marketfacil.webp" },
-    { "slug": "jodda-ia", "url": "https://marketfacil.com.br/cupons/jodda-ia/", "imagens": 12, "og_image": "https://marketfacil.com.br/wp-content/uploads/2026/12/cupom-jodda-ia-codigo-marketfacil30.webp" },
-    { "slug": "olist-tiny", "url": "https://marketfacil.com.br/cupons/olist-tiny/", "imagens": 12, "og_image": "https://marketfacil.com.br/wp-content/uploads/2026/12/cupom-olist-tiny-codigo-marketfacil.webp" },
+    { "slug": "joompulse", "url": "https://marketfacil.com.br/cupons/joompulse/", "imagens": 12, "og_image": "https://marketfacil.com.br/wp-content/uploads/2026/12/cupom-joompulse-codigo-marketfacil40.webp", "codigo": "MARKETFACIL40" },
+    { "slug": "joompro", "url": "https://marketfacil.com.br/cupons/joompro/", "imagens": 12, "og_image": "https://marketfacil.com.br/wp-content/uploads/2026/12/cupom-joompro-codigo-marketfacil10.webp", "codigo": "MARKETFACIL10" },
+    { "slug": "letzee", "url": "https://marketfacil.com.br/cupons/letzee/", "imagens": 12, "og_image": "https://marketfacil.com.br/wp-content/uploads/2026/12/cupom-letzee-codigo-marketfacil.webp", "codigo": "MARKETFACIL" },
+    { "slug": "jodda-ia", "url": "https://marketfacil.com.br/cupons/jodda-ia/", "imagens": 12, "og_image": "https://marketfacil.com.br/wp-content/uploads/2026/12/cupom-jodda-ia-codigo-marketfacil30.webp", "codigo": "MARKETFACIL30" },
+    { "slug": "olist-tiny", "url": "https://marketfacil.com.br/cupons/olist-tiny/", "imagens": 12, "og_image": "https://marketfacil.com.br/wp-content/uploads/2026/12/cupom-olist-tiny-codigo-marketfacil.webp", "codigo": "Marketfacil" },
     { "slug": "contabilidade-para-mercado-livre", "url": "https://marketfacil.com.br/parceiros/contabilidade-para-mercado-livre/", "imagens": 8, "og_image": "https://marketfacil.com.br/wp-content/uploads/2026/12/cupom-soraia-zogbi-contabilidade-para-mercado-livre.webp" },
     { "slug": "certificado-digital-para-mercado-livre", "url": "https://marketfacil.com.br/parceiros/certificado-digital-para-mercado-livre/", "imagens": 8, "og_image": "https://marketfacil.com.br/wp-content/uploads/2026/12/cupom-saiber-id-certificado-digital-mercado-livre.webp" },
     { "slug": "registro-de-fotos-mercado-livre", "url": "https://marketfacil.com.br/parceiros/registro-de-fotos-mercado-livre/", "imagens": 8, "og_image": "https://marketfacil.com.br/wp-content/uploads/2026/12/cupom-avctoris-registro-de-fotos-mercado-livre.webp" },
