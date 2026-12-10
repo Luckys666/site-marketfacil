@@ -1,0 +1,20 @@
+=== CONFERÊNCIA NO AR 2026-12-10T04:19:14.109Z ===
+-- regra do www (máximo 1 salto 301, destino final 200)
+FALHA http://www.marketfacil.com.br/ : 301 Location: https://www.marketfacil.com.br/ -> 301 Location: https://marketfacil.com.br/ -> 200
+ok    https://www.marketfacil.com.br/ : 301 Location: https://marketfacil.com.br/ -> 200
+ok    http://marketfacil.com.br/ : 301 Location: https://marketfacil.com.br/ -> 200
+ok    https://marketfacil.com.br/ : 200
+FALHA http://www.marketfacil.com.br/cupons/olist-tiny/ : 301 Location: https://www.marketfacil.com.br/cupons/olist-tiny/ -> 301 Location: https://marketfacil.com.br/cupons/olist-tiny/ -> 200
+ok    https://marketfacil.com.br/cupons/olist-tiny/ : 200
+ok    wp-admin (sem sessão vai ao login) : 302 Location: https://marketfacil.com.br/wp-login.php?redirect_to=https%3A%2F%2Fmarketfacil.com.br%2Fwp-admin%2F&reauth=1 -> 200
+-- 9 páginas
+FALHA 200 joompulse | alt: Cupom JoomPulse MARKETFACIL40 - Marketfacil | og:image esperado | código MARKETFACIL40 | imagens 12/12 | "link": 4
+FALHA 200 joompro | alt: Cupom JoomPro MARKETFACIL10 - Marketfacil | og:image esperado | código MARKETFACIL10 | imagens 12/12 | "link": 4
+FALHA 200 letzee | alt: Cupom Letzee MARKETFACIL - Marketfacil | og:image esperado | código MARKETFACIL | imagens 12/12 | "link": 4
+FALHA 200 jodda-ia | alt: Cupom Jodda.ia MARKETFACIL30 - Marketfacil | og:image esperado | código MARKETFACIL30 | imagens 12/12 | "link": 4
+FALHA 200 olist-tiny | alt: Cupom Olist Tiny Marketfacil - Marketfacil | og:image esperado | código Marketfacil | imagens 12/12 | "link": 4
+FALHA 200 contabilidade-para-mercado-livre | alt: Contabilidade para Mercado Livre: Soraia Zogbi Contabilidade - Marketfacil | og:image esperado | imagens 8/8 | "link": 4
+FALHA 200 certificado-digital-para-mercado-livre | alt: Certificado digital para Mercado Livre: Saiber ID - Marketfacil | og:image esperado | imagens 8/8 | "link": 16
+FALHA 200 registro-de-fotos-mercado-livre | alt: Registro de fotos para Mercado Livre: Avctoris - Marketfacil | og:image esperado | imagens 8/8 | "link": 15
+FALHA 200 advogado-mercado-livre | alt: Advogado para Mercado Livre: Dr. Carlos César - Marketfacil | og:image esperado | imagens 8/8 | "link": 4
+=== 11 FALHA(S). Se for o www: no console do wp-admin, await MF.restaurar() volta o .htaccess (ou restaure pelo hPanel com wordpress/backup/htaccess-2026-12-09-antes.txt).

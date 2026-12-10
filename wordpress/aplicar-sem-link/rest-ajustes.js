@@ -101,10 +101,7 @@
       ['/2020/03/fita-adesiva-transparente-48mm-300x300.jpg', '/2020/03/fita-adesiva-transparente-48mm.jpg'],
       ['/2020/03/envelope-AWB-300x300.jpg', '/2020/03/envelope-AWB.jpg'],
     ]],
-    ['pages', 'links', [
-      ['/calculadoras/calculadora-de-precos-mercado-livre"', '/calculadoras/calculadora-de-precos-mercado-livre/"'],
-      ['/calculadoras/calculadora-de-precos-shopee"', '/calculadoras/calculadora-de-precos-shopee/"'],
-    ]],
+    // /links (página 2466) fica de fora: o Lucas pediu para não mexer em nenhum endereço dela (10/12/2026).
   ];
   for (const [rota, slug, pares] of CONTEUDO) {
     const p = await idPorSlug(rota, slug);
