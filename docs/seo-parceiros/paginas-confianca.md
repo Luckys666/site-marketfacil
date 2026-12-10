@@ -236,3 +236,43 @@ Legenda da prioridade: **Alta** = muitas buscas de confiança sugeridas e a resp
 7. Schema só `Article`/`WebPage`, `FAQPage`, `BreadcrumbList` e `Organization`. **Nunca** `Review`, `AggregateRating`, `Product` nem estrelas. A nota do Reclame Aqui fica só no texto.
 8. Link de parceria idêntico ao da /links, `rel="sponsored nofollow noopener"`, sem `noreferrer`.
 9. Revisão a cada 3 meses (o Reclame Aqui muda) e quando o preço mudar.
+
+---
+
+## 6. Atualização de 10/12/2026: páginas para todos os parceiros
+
+**Decisão nova (coordenador, item 15):** cada parceiro ganha a sua página "é confiável? é boa?" em `/analises/`, e não só a JoomPulse e a JoomPro. O risco de conteúdo fino da seção 4 foi tratado com dado próprio em cada página: CNPJ conferido na Receita, Reclame Aqui lido no dia, preço com data, prós e contras, "para quem não vale" e a fala do Lucas.
+
+O plugin 1.5.0 foi refeito sobre o 1.4.6 (workspace `seo-cupons-construcao`), mantendo a remoção da palavra "link", o MARKETFACIL10 da JoomPro, a conferência semanal, o mapa e o seed.
+
+### Páginas
+
+| Página | Liga ao cupom/serviço | Reclame Aqui (01/06 a 30/11/2026, lido em 10/12) | CNPJ (Receita, 10/12) |
+|---|---|---|---|
+| `/analises/joompulse-e-confiavel/` | `/cupons/joompulse/` | Ótima, verificada, 8,13 | 55.212.611/0001-95 |
+| `/analises/joompro-e-confiavel/` | `/cupons/joompro/` | Ótima, verificada, 8,0 (32 recl., 85% resolvidas) | 55.212.611/0002-76, desde 10/2024 |
+| `/analises/jodda-ia-e-confiavel/` | `/cupons/jodda-ia/` | Sem reputação, não verificada, 1 reclamação respondida | 46.504.470/0001-93, desde 05/2022 |
+| `/analises/letzee-e-confiavel/` | `/cupons/letzee/` | Sem página no Reclame Aqui | 57.607.992/0001-37, desde 10/2024 |
+| `/analises/olist-e-confiavel/` (ERP e Envios) | `/cupons/olist-tiny/` e caixa de `/cupons/olist-envios/` | Boa, verificada, 7,8 (642 recl., 69,6% voltariam) | 15.088.992/0001-28, desde 02/2012 |
+| `/analises/bling-e-confiavel/` | `/cupons/bling/` | Ótima nos 6 meses, verificada, 8,2 (516 recl.) | LWSA, filial Bling, 02.351.877/0011-24 |
+| `/analises/saiber-id-e-confiavel/` | `/parceiros/certificado-digital-para-mercado-livre/` | Ótima, verificada, 9,6 (100% resolvidas, 18 h) | 64.003.507/0001-81, desde 12/2025 |
+| `/analises/avctoris-e-confiavel/` | `/parceiros/registro-de-fotos-mercado-livre/` | Sem reputação, não verificada, 0 reclamações | 50.833.129/0001-59, desde 05/2023 |
+| `/analises/soraia-zogbi-contabilidade-e-confiavel/` | `/parceiros/contabilidade-para-mercado-livre/` | Não se aplica (escritório) | 14.940.443/0001-77, desde 01/2012 |
+| `/analises/advogado-dr-carlos-cesar-e-confiavel/` | `/parceiros/advogado-mercado-livre/` | Não se aplica (advocacia) | Não conferido (falta a OAB) |
+
+### Fala do Lucas
+
+Em todas as páginas, a fala dele, literal: "Todos eles são bons parceiros. Eu não indico coisas ruins. Fui pessoalmente conhecer cada um." (campo `mf_depoimentos.visita`). Nada da visita foi inventado. Os detalhes ficam como marcadores, que não aparecem na página (comentário HTML):
+
+- **Todas as 10:** `mf_depoimentos.visita_detalhe`. [Lucas: como foi a visita, quem conheceu]
+- **JoomPulse:** `evento` (o evento da Joom da foto do @joompulse), `uso` (há quanto tempo usa, para quê, uma decisão que a ferramenta ajudou a tomar) e `para_quem` (o que incomoda, para quem não indicaria).
+- **Soraia:** comentário no corpo. [Lucas: número do registro da Soraia no CRC-SP, se ela autorizar]
+- **Dr. Carlos César:** comentário no corpo. [Lucas: número da OAB do Dr. Carlos César e cidade do escritório, para conferência no CNA]
+
+### Como publicar (quando entrar no zip único)
+
+1. Plugin 1.5.0 no ar (tipo `analise`, `/analises/`, campo `mf_parceiro_de`, token `[mf-cupom slug]`).
+2. Para cada item de `wordpress/conteudo/analises.json`: `POST /wp-json/wp/v2/analises` com `slug`, `title`, `status: publish`, `menu_order`, `featured_media: capa_id`, `content` (o HTML de `conteudo`) e `meta` (campos JSON como texto), mais `mf_cupom_id` = ID do post de `cupom_slug` (2522 joompulse, 2523 joompro, 2525 jodda-ia, 2524 letzee, 2526 olist-tiny, 2973 bling, 2528 certificado, 2529 registro de fotos, 2527 contabilidade, 2530 advogado). `links_extras` é só para o teste.
+3. FAQ "A JoomPulse é confiável?" do cupom 2522 apontando para a análise (já está em `cupons.json`).
+4. Limpar o cache do LiteSpeed, conferir `analise-sitemap.xml` no `sitemap_index.xml` e mandar IndexNow das 10 URLs, de `/analises/` e das páginas de cupom e de serviço.
+5. Antes de publicar, preencher ou aceitar vazios os marcadores acima.

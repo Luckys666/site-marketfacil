@@ -1,115 +1,861 @@
 [
- {
-  "slug": "joompulse-e-confiavel",
-  "title": "A JoomPulse é confiável?",
-  "post_type": "analise",
-  "menu_order": 1,
-  "capa_id": 2754,
-  "cupom_slug": "joompulse",
-  "conteudo": "analises/joompulse-e-confiavel.html",
-  "meta": {
-   "mf_parceiro": "JoomPulse",
-   "mf_conferido_em": "2026-12-09",
-   "mf_link": "https://joompulse.com/?utm_source=ref&utm_medium=marketfacil",
-   "mf_link_rotulo": "Ir para a JoomPulse",
-   "mf_site": "https://joompulse.com/",
-   "mf_sameas": [
-    "https://www.reclameaqui.com.br/empresa/joompulse/",
-    "https://www.instagram.com/joompulse/"
-   ],
-   "mf_titulo_seo": "JoomPulse é confiável? Reclame Aqui, preço e se vale a pena",
-   "mf_h1": "A JoomPulse é confiável? Reclame Aqui, preço e para quem vale a pena",
-   "mf_meta_desc": "A JoomPulse é confiável? Empresa do Grupo Joom com CNPJ, Reclame Aqui Ótima (8,1 de jun. a nov. de 2026), planos de R$ 332 a R$ 664 por mês e para quem não vale.",
-   "mf_resposta": "Sim. A JoomPulse é uma empresa real, do mesmo grupo da Joom e da JoomPro, com CNPJ no Brasil e reputação <strong>Ótima</strong> no Reclame Aqui (nota 8,13, de 01/06 a 30/11/2026, lida em 09/12/2026). Os cuidados são com o preço, que pesa para quem está começando, e com a renovação automática: as reclamações recentes falam de cancelamento, reembolso e bônus de live. Teste grátis antes, que não pede cartão.",
-   "mf_resumo": [
-    [
-     "Empresa",
-     "JoomPro Brazil Ltda, do Joom Group. CNPJ da JoomPulse: 55.212.611/0001-95"
-    ],
-    [
-     "Reclame Aqui",
-     "Ótima, verificada, nota 8,13 (01/06 a 30/11/2026)"
-    ],
-    [
-     "Preço",
-     "Diamond a R$ 664/mês no mensal ou R$ 332/mês no anual"
-    ],
-    [
-     "Teste grátis",
-     "Sim, sem cartão de crédito"
-    ],
-    [
-     "Cupom",
-     "<code>MARKETFACIL40</code>, da parceria com a Marketfacil"
-    ],
-    [
-     "Para quem",
-     "Quem já vende no Mercado Livre ou na Shopee e vai escolher produto"
-    ]
-   ],
-   "mf_faq": [
-    {
-     "p": "A JoomPulse é confiável?",
-     "r": "Sim. É uma empresa do Joom Group com CNPJ no Brasil (55.212.611/0001-95), verificada no Reclame Aqui e com reputação Ótima (nota 8,13 entre 01/06 e 30/11/2026). Os pontos de atenção são a renovação automática e as promessas de bônus em lives."
-    },
-    {
-     "p": "A JoomPulse é golpe?",
-     "r": "Não. Tem CNPJ ativo, endereço no Brasil, faz parte de um grupo internacional e responde a 100% das reclamações no Reclame Aqui. Para não ter surpresa, use o teste grátis, que não pede cartão, e confira a data de renovação se assinar."
-    },
-    {
-     "p": "A JoomPulse vale a pena?",
-     "r": "Vale para quem já vende no Mercado Livre ou na Shopee e vai usar os dados toda semana para escolher produto e olhar concorrente. Para quem ainda não vende, o preço pesa: comece pelo teste grátis."
-    },
-    {
-     "p": "A JoomPulse é paga? Quanto custa?",
-     "r": "É paga, com teste grátis. Em 09/12/2026, o Diamond custava R$ 664 por mês no mensal ou R$ 332 por mês no anual (R$ 3.984 por ano). O Ultra custava R$ 2.164 no mensal ou R$ 1.082 por mês no anual, e o Enterprise começava em R$ 4.108 por mês."
-    },
-    {
-     "p": "Como cancelar a JoomPulse?",
-     "r": "Segundo a JoomPulse, dá para cancelar a qualquer momento, e o acesso continua até o fim do período pago. Cancele antes da data de renovação, porque os planos renovam sozinhos."
-    },
-    {
-     "p": "JoomPulse e JoomPro são a mesma empresa?",
-     "r": "São do mesmo grupo e do mesmo CNPJ raiz (55.212.611). A JoomPulse é a ferramenta de dados de mercado. A <a href=\"https://marketfacil.com.br/cupons/joompro/\">JoomPro</a> é a plataforma de importação da China para empresas."
-    },
-    {
-     "p": "Tem cupom de desconto da JoomPulse?",
-     "r": "Tem. O cupom da Marketfacil é MARKETFACIL40, e o passo a passo está na <a href=\"https://marketfacil.com.br/cupons/joompulse/\">página do cupom JoomPulse</a>. Quem define o desconto é a JoomPulse."
+  {
+    "slug": "joompulse-e-confiavel",
+    "title": "A JoomPulse é confiável?",
+    "post_type": "analise",
+    "menu_order": 1,
+    "capa_id": 2754,
+    "cupom_slug": "joompulse",
+    "conteudo": "analises/joompulse-e-confiavel.html",
+    "meta": {
+      "mf_parceiro": "JoomPulse",
+      "mf_conferido_em": "2026-12-09",
+      "mf_link": "https://joompulse.com/?utm_source=ref&utm_medium=marketfacil",
+      "mf_link_rotulo": "Ir para a JoomPulse",
+      "mf_site": "https://joompulse.com/",
+      "mf_sameas": [
+        "https://www.reclameaqui.com.br/empresa/joompulse/",
+        "https://www.instagram.com/joompulse/"
+      ],
+      "mf_titulo_seo": "JoomPulse é confiável? Reclame Aqui, preço e se vale a pena",
+      "mf_h1": "A JoomPulse é confiável? Reclame Aqui, preço e para quem vale a pena",
+      "mf_meta_desc": "A JoomPulse é confiável? Empresa do Grupo Joom com CNPJ, Reclame Aqui Ótima (8,1 de jun. a nov. de 2026), planos de R$ 332 a R$ 664 por mês e para quem não vale.",
+      "mf_resposta": "Sim. A JoomPulse é uma empresa real, do mesmo grupo da Joom e da JoomPro, com CNPJ no Brasil e reputação <strong>Ótima</strong> no Reclame Aqui (nota 8,13, de 01/06 a 30/11/2026, lida em 09/12/2026). Os cuidados são com o preço, que pesa para quem está começando, e com a renovação automática: as reclamações recentes falam de cancelamento, reembolso e bônus de live. Teste grátis antes, que não pede cartão.",
+      "mf_resumo": [
+        [
+          "Empresa",
+          "JoomPro Brazil Ltda, do Joom Group. CNPJ da JoomPulse: 55.212.611/0001-95"
+        ],
+        [
+          "Reclame Aqui",
+          "Ótima, verificada, nota 8,13 (01/06 a 30/11/2026)"
+        ],
+        [
+          "Preço",
+          "Diamond a R$ 664/mês no mensal ou R$ 332/mês no anual"
+        ],
+        [
+          "Teste grátis",
+          "Sim, sem cartão de crédito"
+        ],
+        [
+          "Cupom",
+          "<code>MARKETFACIL40</code>, da parceria com a Marketfacil"
+        ],
+        [
+          "Para quem",
+          "Quem já vende no Mercado Livre ou na Shopee e vai escolher produto"
+        ]
+      ],
+      "mf_faq": [
+        {
+          "p": "A JoomPulse é confiável?",
+          "r": "Sim. É uma empresa do Joom Group com CNPJ no Brasil (55.212.611/0001-95), verificada no Reclame Aqui e com reputação Ótima (nota 8,13 entre 01/06 e 30/11/2026). Os pontos de atenção são a renovação automática e as promessas de bônus em lives."
+        },
+        {
+          "p": "A JoomPulse é golpe?",
+          "r": "Não. Tem CNPJ ativo, endereço no Brasil, faz parte de um grupo internacional e responde a 100% das reclamações no Reclame Aqui. Para não ter surpresa, use o teste grátis, que não pede cartão, e confira a data de renovação se assinar."
+        },
+        {
+          "p": "A JoomPulse vale a pena?",
+          "r": "Vale para quem já vende no Mercado Livre ou na Shopee e vai usar os dados toda semana para escolher produto e olhar concorrente. Para quem ainda não vende, o preço pesa: comece pelo teste grátis."
+        },
+        {
+          "p": "A JoomPulse é paga? Quanto custa?",
+          "r": "É paga, com teste grátis. Em 09/12/2026, o Diamond custava R$ 664 por mês no mensal ou R$ 332 por mês no anual (R$ 3.984 por ano). O Ultra custava R$ 2.164 no mensal ou R$ 1.082 por mês no anual, e o Enterprise começava em R$ 4.108 por mês."
+        },
+        {
+          "p": "Como cancelar a JoomPulse?",
+          "r": "Segundo a JoomPulse, dá para cancelar a qualquer momento, e o acesso continua até o fim do período pago. Cancele antes da data de renovação, porque os planos renovam sozinhos."
+        },
+        {
+          "p": "JoomPulse e JoomPro são a mesma empresa?",
+          "r": "São do mesmo grupo e do mesmo CNPJ raiz (55.212.611). A JoomPulse é a ferramenta de dados de mercado. A <a href=\"https://marketfacil.com.br/cupons/joompro/\">JoomPro</a> é a plataforma de importação da China para empresas."
+        },
+        {
+          "p": "Tem cupom de desconto da JoomPulse?",
+          "r": "Tem. O cupom da Marketfacil é MARKETFACIL40, e o passo a passo está na <a href=\"https://marketfacil.com.br/cupons/joompulse/\">página do cupom JoomPulse</a>. Quem define o desconto é a JoomPulse."
+        }
+      ],
+      "mf_historico": [
+        {
+          "data": "2026-12-09",
+          "texto": "Análise publicada com o Reclame Aqui e os preços lidos em 09/12/2026."
+        }
+      ],
+      "mf_depoimentos": {
+        "visita": "Todos eles são bons parceiros. Eu não indico coisas ruins. Fui pessoalmente conhecer cada um.",
+        "visita_detalhe": "",
+        "uso": "",
+        "evento": "",
+        "para_quem": ""
+      },
+      "mf_imagens": [
+        {
+          "id": 2887,
+          "secao": "texto",
+          "alt": "JoomPulse vale a pena? Cupom MARKETFACIL40",
+          "legenda": "Vai escolher produto agora? A ferramenta é para quem já vende ou vai escolher produto. Se ainda não é o momento, comece pelo teste.",
+          "arquivo": "joompulse-vale-a-pena-marketfacil40-v3.webp",
+          "mensal": false,
+          "w": 1200,
+          "h": 1200
+        },
+        {
+          "id": 2885,
+          "secao": "texto",
+          "alt": "JoomPulse teste grátis sem cartão, cupom MARKETFACIL40",
+          "legenda": "Teste antes de assinar: a página da JoomPulse oferecia teste grátis sem cartão de crédito.",
+          "arquivo": "joompulse-teste-gratis-marketfacil40-v3.webp",
+          "mensal": false,
+          "w": 1200,
+          "h": 1200
+        }
+      ],
+      "mf_parceiro_de": "da"
     }
-   ],
-   "mf_historico": [
-    {
-     "data": "2026-12-09",
-     "texto": "Análise publicada com o Reclame Aqui e os preços lidos em 09/12/2026."
-    }
-   ],
-   "mf_depoimentos": {
-    "uso": "",
-    "evento": "",
-    "para_quem": ""
-   },
-   "mf_imagens": [
-    {
-     "id": 2887,
-     "secao": "texto",
-     "alt": "JoomPulse vale a pena? Cupom MARKETFACIL40",
-     "legenda": "Vai escolher produto agora? A ferramenta é para quem já vende ou vai escolher produto. Se ainda não é o momento, comece pelo teste.",
-     "arquivo": "joompulse-vale-a-pena-marketfacil40-v3.webp",
-     "mensal": false,
-     "w": 1200,
-     "h": 1200
+  },
+  {
+    "slug": "joompro-e-confiavel",
+    "title": "A JoomPro é confiável?",
+    "menu_order": 2,
+    "capa_id": 2916,
+    "cupom_slug": "joompro",
+    "meta": {
+      "mf_parceiro": "JoomPro",
+      "mf_parceiro_de": "da",
+      "mf_conferido_em": "2026-12-10",
+      "mf_link": "https://joom.pro/pt-br?utm_source=MarketFacil&utm_medium=socialmedia&utm_campaign=ambassador",
+      "mf_link_rotulo": "Ir para a JoomPro",
+      "mf_site": "https://joom.pro/pt-br",
+      "mf_sameas": [
+        "https://www.reclameaqui.com.br/empresa/joompro-brazil-ltda/",
+        "https://www.instagram.com/joomprobrasil/"
+      ],
+      "mf_titulo_seo": "JoomPro é confiável? Reclame Aqui, CNPJ e se vale importar",
+      "mf_h1": "A JoomPro é confiável? Reclame Aqui, empresa e se vale importar por ela",
+      "mf_meta_desc": "A JoomPro é confiável? Empresa do Joom Group com CNPJ ativo, Reclame Aqui Ótima (8,0 de jun. a nov. de 2026), como funciona a cotação e para quem não vale.",
+      "mf_resposta": "Sim. A JoomPro é a empresa de importação do Joom Group no Brasil, com CNPJ ativo (55.212.611/0002-76) e reputação <strong>Ótima</strong> no Reclame Aqui (nota 8,0 de 01/06 a 30/11/2026, lida em 10/12/2026). O ponto de atenção é o prazo: importação leva tempo, e as reclamações falam de atraso, devolução e estorno. Peça a cotação, confira prazo e custo final e comece com um pedido pequeno.",
+      "mf_resumo": [
+        [
+          "Empresa",
+          "Joompro Brazil Ltda, do Joom Group. CNPJ 55.212.611/0002-76, ativo"
+        ],
+        [
+          "Reclame Aqui",
+          "Ótima, verificada, nota 8,0 (01/06 a 30/11/2026)"
+        ],
+        [
+          "O que faz",
+          "Importação da China para empresas, com cotação em reais, impostos e frete inclusos"
+        ],
+        [
+          "Cupom",
+          "<code>MARKETFACIL10</code>: 10% na primeira compra"
+        ],
+        [
+          "Para quem",
+          "Quem tem CNPJ e quer importar sem montar a operação sozinho"
+        ]
+      ],
+      "mf_faq": [
+        {
+          "p": "A JoomPro é confiável?",
+          "r": "Sim. É a empresa de importação do Joom Group no Brasil, com CNPJ ativo (55.212.611/0002-76), verificada no Reclame Aqui e com reputação Ótima (nota 8,0 entre 01/06 e 30/11/2026). O cuidado é com o prazo da importação: confira na cotação."
+        },
+        {
+          "p": "A JoomPro é golpe?",
+          "r": "Não. Tem CNPJ ativo desde 2024, faz parte de um grupo internacional, responde a 100% das reclamações no Reclame Aqui e resolveu 85% delas no último semestre. Comece com um pedido pequeno para conhecer o processo."
+        },
+        {
+          "p": "Comprar na JoomPro é seguro?",
+          "r": "É uma empresa identificável e com reputação Ótima no Reclame Aqui. Para comprar com segurança, peça a cotação por escrito, confira o custo final com impostos e frete e o prazo de entrega antes de pagar."
+        },
+        {
+          "p": "Vale a pena importar pela JoomPro?",
+          "r": "Vale quando a margem fecha: ponha o custo da cotação na calculadora de preços do marketplace e veja se sobra lucro. Para quem nunca importou, a vantagem é não precisar montar a operação sozinho."
+        },
+        {
+          "p": "JoomPro e JoomPulse são a mesma empresa?",
+          "r": "São do mesmo grupo e do mesmo CNPJ raiz (55.212.611). A JoomPro cuida da importação, e a <a href=\"https://marketfacil.com.br/analises/joompulse-e-confiavel/\">JoomPulse</a> é a ferramenta de dados de mercado."
+        },
+        {
+          "p": "Tem cupom de desconto da JoomPro?",
+          "r": "Tem. O cupom da Marketfacil é MARKETFACIL10, com 10% na primeira compra. O passo a passo está na <a href=\"https://marketfacil.com.br/cupons/joompro/\">página do cupom JoomPro</a>."
+        }
+      ],
+      "mf_historico": [
+        {
+          "data": "2026-12-10",
+          "texto": "Análise publicada com o Reclame Aqui e o CNPJ conferidos em 10/12/2026."
+        }
+      ],
+      "mf_depoimentos": {
+        "visita": "Todos eles são bons parceiros. Eu não indico coisas ruins. Fui pessoalmente conhecer cada um.",
+        "visita_detalhe": ""
+      },
+      "mf_imagens": []
     },
-    {
-     "id": 2885,
-     "secao": "texto",
-     "alt": "JoomPulse teste grátis sem cartão, cupom MARKETFACIL40",
-     "legenda": "Teste antes de assinar: a página da JoomPulse oferecia teste grátis sem cartão de crédito.",
-     "arquivo": "joompulse-teste-gratis-marketfacil40-v3.webp",
-     "mensal": false,
-     "w": 1200,
-     "h": 1200
-    }
-   ]
+    "post_type": "analise",
+    "conteudo": "analises/joompro-e-confiavel.html"
+  },
+  {
+    "slug": "jodda-ia-e-confiavel",
+    "title": "A Jodda.ia é confiável?",
+    "menu_order": 3,
+    "capa_id": 2757,
+    "cupom_slug": "jodda-ia",
+    "meta": {
+      "mf_parceiro": "Jodda.ia",
+      "mf_parceiro_de": "da",
+      "mf_conferido_em": "2026-12-10",
+      "mf_link": "https://joddaia.com.br/?ref=marketfacil30",
+      "mf_link_rotulo": "Ir para a Jodda.ia",
+      "mf_site": "https://joddaia.com.br/",
+      "mf_sameas": [
+        "https://www.reclameaqui.com.br/empresa/jodda-tecnologia-e-solucoes-ltda/"
+      ],
+      "mf_titulo_seo": "Jodda.ia é confiável? Empresa, Reclame Aqui e preço",
+      "mf_h1": "A Jodda.ia é confiável? Empresa, Reclame Aqui, preço e para quem vale",
+      "mf_meta_desc": "A Jodda.ia é confiável? CNPJ ativo desde 2022, quase sem reclamações no Reclame Aqui, plano Starter a R$ 97,90 sem teste grátis e para quem não vale.",
+      "mf_resposta": "Sim. A Jodda.ia é de uma empresa com CNPJ ativo desde 2022 (Jodda Tecnologia e Soluções Ltda) e tinha só 1 reclamação no Reclame Aqui no último semestre, respondida em 22 horas. Como ainda tem pouco histórico público, o Reclame Aqui não dá nota a ela. O ponto de atenção é o preço: não há teste grátis, então use o cupom MARKETFACIL30 para pagar 30% menos nos 3 primeiros meses enquanto testa.",
+      "mf_resumo": [
+        [
+          "Empresa",
+          "Jodda Tecnologia e Soluções Ltda, CNPJ 46.504.470/0001-93, ativo desde 2022"
+        ],
+        [
+          "Reclame Aqui",
+          "Sem reputação definida: 1 reclamação, respondida (01/06 a 30/11/2026)"
+        ],
+        [
+          "Preço",
+          "Starter a R$ 97,90 por mês, até 500 pedidos (10/12/2026). Sem teste grátis"
+        ],
+        [
+          "Cupom",
+          "<code>MARKETFACIL30</code>: 30% por 3 meses"
+        ],
+        [
+          "Para quem",
+          "Quem vende em vários canais e quer o lucro de cada pedido"
+        ]
+      ],
+      "mf_faq": [
+        {
+          "p": "A Jodda.ia é confiável?",
+          "r": "Sim. A empresa tem CNPJ ativo desde 2022 e só 1 reclamação no Reclame Aqui entre 01/06 e 30/11/2026, respondida. O Reclame Aqui ainda não dá nota porque o histórico é pequeno."
+        },
+        {
+          "p": "A Jodda.ia tem Reclame Aqui?",
+          "r": "Tem página como Jodda Tecnologia e Soluções Ltda, ainda sem reputação definida e não verificada. No último semestre recebeu 1 reclamação, respondida em 22 horas."
+        },
+        {
+          "p": "A Jodda.ia altera os dados do meu ERP?",
+          "r": "Segundo a Jodda.ia, ela lê os dados do Bling, do Tiny e da UpSeller sem alterar nada neles."
+        },
+        {
+          "p": "A Jodda.ia tem teste grátis?",
+          "r": "Não. Em 10/12/2026, a página de planos dizia que não há teste gratuito. Com o MARKETFACIL30, os 3 primeiros meses saem 30% mais baratos."
+        },
+        {
+          "p": "Quanto custa a Jodda.ia?",
+          "r": "O preço vai pelo volume de pedidos. Em 10/12/2026, o Starter, para até 500 pedidos por mês, custava R$ 97,90 por mês, ou R$ 68,53 nos 3 primeiros meses com o cupom."
+        },
+        {
+          "p": "Tem cupom da Jodda.ia?",
+          "r": "Tem: MARKETFACIL30, com 30% por 3 meses. Veja a <a href=\"https://marketfacil.com.br/cupons/jodda-ia/\">página do cupom Jodda.ia</a>."
+        }
+      ],
+      "mf_historico": [
+        {
+          "data": "2026-12-10",
+          "texto": "Análise publicada com o Reclame Aqui, o CNPJ e o preço conferidos em 10/12/2026."
+        }
+      ],
+      "mf_depoimentos": {
+        "visita": "Todos eles são bons parceiros. Eu não indico coisas ruins. Fui pessoalmente conhecer cada um.",
+        "visita_detalhe": ""
+      },
+      "mf_imagens": []
+    },
+    "post_type": "analise",
+    "conteudo": "analises/jodda-ia-e-confiavel.html"
+  },
+  {
+    "slug": "letzee-e-confiavel",
+    "title": "A Letzee é confiável?",
+    "menu_order": 4,
+    "capa_id": 2756,
+    "cupom_slug": "letzee",
+    "meta": {
+      "mf_parceiro": "Letzee",
+      "mf_parceiro_de": "da",
+      "mf_conferido_em": "2026-12-10",
+      "mf_link": "https://letzee.ai/?partner=MARKETFACIL",
+      "mf_link_rotulo": "Ir para a Letzee",
+      "mf_site": "https://letzee.ai/",
+      "mf_sameas": [],
+      "mf_titulo_seo": "Letzee é confiável? É seguro conectar o Mercado Livre?",
+      "mf_h1": "A Letzee é confiável? E é seguro conectar o Mercado Livre nela?",
+      "mf_meta_desc": "A Letzee é confiável? CNPJ ativo, aplicativo certificado pelo Mercado Livre, 15 dias grátis sem cartão, plano a partir de R$ 59 e para quem não vale.",
+      "mf_resposta": "Sim. A Letzee é de uma empresa com CNPJ ativo (Letzee Tecnologia Ltda, aberta em 2024) e se apresenta como aplicativo certificado pelo Mercado Livre. Não achamos página dela no Reclame Aqui em 10/12/2026, então ainda não há histórico público de reclamações. Para testar sem risco, use os 15 dias grátis, que não pedem cartão.",
+      "mf_resumo": [
+        [
+          "Empresa",
+          "Letzee Tecnologia Ltda, CNPJ 57.607.992/0001-37, ativo desde 2024"
+        ],
+        [
+          "Mercado Livre",
+          "Aplicativo certificado pelo Mercado Livre, segundo o site da Letzee"
+        ],
+        [
+          "Reclame Aqui",
+          "Sem página encontrada em 10/12/2026"
+        ],
+        [
+          "Teste grátis",
+          "15 dias, sem cartão de crédito"
+        ],
+        [
+          "Preço",
+          "Plano Clareza a R$ 59 por mês para quem fatura até R$ 50 mil (09/12/2026). Sem fidelidade"
+        ],
+        [
+          "Cupom",
+          "<code>MARKETFACIL</code>"
+        ]
+      ],
+      "mf_faq": [
+        {
+          "p": "A Letzee é confiável?",
+          "r": "Sim. A Letzee Tecnologia Ltda tem CNPJ ativo (57.607.992/0001-37), se apresenta como aplicativo certificado pelo Mercado Livre e oferece 15 dias grátis sem cartão. Ainda não tem histórico no Reclame Aqui."
+        },
+        {
+          "p": "É seguro conectar o Mercado Livre na Letzee?",
+          "r": "Aplicativos integrados ao Mercado Livre pedem a sua autorização numa tela do próprio Mercado Livre: você não entrega a sua senha para a Letzee. Se deixar de usar, retire a autorização nas configurações da sua conta do Mercado Livre."
+        },
+        {
+          "p": "A Letzee tem Reclame Aqui?",
+          "r": "Não achamos página da Letzee no Reclame Aqui em 10/12/2026. Isso não é nota ruim: quer dizer que ainda não há histórico público por lá."
+        },
+        {
+          "p": "A Letzee tem fidelidade?",
+          "r": "Segundo a Letzee, não tem fidelidade nem multa por cancelamento."
+        },
+        {
+          "p": "Quanto custa a Letzee?",
+          "r": "O preço vai pelo faturamento. Em 09/12/2026, o Plano Clareza custava R$ 59 por mês para quem fatura até R$ 50 mil, com 15 dias grátis antes."
+        },
+        {
+          "p": "Tem cupom da Letzee?",
+          "r": "Tem: MARKETFACIL. O desconto é definido pela Letzee. Veja a <a href=\"https://marketfacil.com.br/cupons/letzee/\">página do cupom Letzee</a>."
+        }
+      ],
+      "mf_historico": [
+        {
+          "data": "2026-12-10",
+          "texto": "Análise publicada com o CNPJ e o Reclame Aqui conferidos em 10/12/2026."
+        }
+      ],
+      "mf_depoimentos": {
+        "visita": "Todos eles são bons parceiros. Eu não indico coisas ruins. Fui pessoalmente conhecer cada um.",
+        "visita_detalhe": ""
+      },
+      "mf_imagens": []
+    },
+    "post_type": "analise",
+    "conteudo": "analises/letzee-e-confiavel.html"
+  },
+  {
+    "slug": "olist-e-confiavel",
+    "title": "A Olist é confiável?",
+    "menu_order": 5,
+    "capa_id": 2758,
+    "cupom_slug": "olist-tiny",
+    "links_extras": [
+      "https://olist.com/envios/?parceiro=MARKETFACIL"
+    ],
+    "meta": {
+      "mf_parceiro": "Olist",
+      "mf_parceiro_de": "da",
+      "mf_conferido_em": "2026-12-10",
+      "mf_link": "https://olist.com/lp/sistema-de-gestao/?parceiro=Marketfacil",
+      "mf_link_rotulo": "Ir para a Olist",
+      "mf_site": "https://olist.com/",
+      "mf_sameas": [
+        "https://www.reclameaqui.com.br/empresa/olist-oficial/"
+      ],
+      "mf_titulo_seo": "Olist é confiável? Reclame Aqui do Olist Tiny e do Envios",
+      "mf_h1": "A Olist é confiável? Reclame Aqui do ERP (Olist Tiny) e do Olist Envios",
+      "mf_meta_desc": "A Olist é confiável? Empresa do antigo Tiny ERP com CNPJ desde 2012, Reclame Aqui Boa (7,8 de jun. a nov. de 2026), o que dizem as reclamações e para quem não vale.",
+      "mf_resposta": "Sim. A Olist é uma empresa grande e antiga: o Olist Tiny é o antigo Tiny ERP, com CNPJ ativo desde 2012. No Reclame Aqui, a Olist é verificada e tem reputação <strong>Boa</strong> (nota 7,8 de 01/06 a 30/11/2026, lida em 10/12/2026). O ponto fraco é o atendimento: a resposta leva 8 dias em média e 69,6% voltariam a fazer negócio. Use os 30 dias grátis do ERP para ver se o sistema serve para você antes de pagar.",
+      "mf_resumo": [
+        [
+          "Empresa",
+          "Olist Tiny Tecnologia Ltda, CNPJ 15.088.992/0001-28, ativo desde 2012"
+        ],
+        [
+          "Reclame Aqui",
+          "Boa, verificada, nota 7,8 (01/06 a 30/11/2026)"
+        ],
+        [
+          "ERP (Olist Tiny)",
+          "30 dias grátis mais 6 meses com 50% OFF nos planos mensais, com o cupom (09/12/2026)"
+        ],
+        [
+          "Olist Envios",
+          "Frete com várias transportadoras. Exige CNPJ e nota fiscal"
+        ],
+        [
+          "Cupons",
+          "<code>Marketfacil</code> no ERP e <code>MARKETFACIL</code> no Envios"
+        ]
+      ],
+      "mf_faq": [
+        {
+          "p": "A Olist é confiável?",
+          "r": "Sim. A Olist Tiny Tecnologia Ltda tem CNPJ ativo desde 2012, é verificada no Reclame Aqui e tem reputação Boa (nota 7,8 entre 01/06 e 30/11/2026). O ponto fraco é o tempo de resposta do atendimento, de 8 dias em média."
+        },
+        {
+          "p": "Olist e Tiny são a mesma coisa?",
+          "r": "Sim. O Tiny ERP entrou para a Olist e passou a se chamar Olist Tiny. O CNPJ do Reclame Aqui da Olist é o da Olist Tiny Tecnologia Ltda."
+        },
+        {
+          "p": "O Olist Envios é confiável?",
+          "r": "É um serviço da mesma empresa, com o mesmo Reclame Aqui. Ele exige CNPJ e emissão de nota fiscal, segundo a Olist."
+        },
+        {
+          "p": "Do que as pessoas reclamam da Olist?",
+          "r": "As queixas mais comuns falam de suporte demorado, instabilidade do sistema e da configuração inicial do ERP. No último semestre, a Olist respondeu a 98,4% das reclamações e resolveu 81,3%."
+        },
+        {
+          "p": "O Olist Tiny é bom?",
+          "r": "A Marketfacil tem um guia com os prós e os contras do ERP: <a href=\"https://marketfacil.com.br/sistema/tiny-erp-e-bom-vale-a-pena/\">Tiny ERP é bom? Vale a pena?</a>"
+        },
+        {
+          "p": "Tem cupom da Olist?",
+          "r": "Tem dois: Marketfacil no ERP (<a href=\"https://marketfacil.com.br/cupons/olist-tiny/\">cupom Olist Tiny</a>) e MARKETFACIL no frete (<a href=\"https://marketfacil.com.br/cupons/olist-envios/\">cupom Olist Envios</a>)."
+        }
+      ],
+      "mf_historico": [
+        {
+          "data": "2026-12-10",
+          "texto": "Análise publicada com o Reclame Aqui e o CNPJ conferidos em 10/12/2026."
+        }
+      ],
+      "mf_depoimentos": {
+        "visita": "Todos eles são bons parceiros. Eu não indico coisas ruins. Fui pessoalmente conhecer cada um.",
+        "visita_detalhe": ""
+      },
+      "mf_imagens": []
+    },
+    "post_type": "analise",
+    "conteudo": "analises/olist-e-confiavel.html"
+  },
+  {
+    "slug": "bling-e-confiavel",
+    "title": "O Bling é confiável?",
+    "menu_order": 6,
+    "capa_id": 2959,
+    "cupom_slug": "bling",
+    "meta": {
+      "mf_parceiro": "Bling",
+      "mf_parceiro_de": "do",
+      "mf_conferido_em": "2026-12-10",
+      "mf_link": "https://www.bling.com.br/planos-e-precos/MARKETFACIL/",
+      "mf_link_rotulo": "Ir para o Bling",
+      "mf_site": "https://www.bling.com.br/",
+      "mf_sameas": [
+        "https://www.reclameaqui.com.br/empresa/bling/"
+      ],
+      "mf_titulo_seo": "Bling é confiável? Reclame Aqui, empresa e para quem vale",
+      "mf_h1": "O Bling é confiável? Reclame Aqui, quem é a empresa e para quem vale",
+      "mf_meta_desc": "O Bling é confiável? ERP da LWSA, empresa de capital aberto, com Reclame Aqui Ótima (8,2 de jun. a nov. de 2026), teste grátis e para quem não vale.",
+      "mf_resposta": "Sim. O Bling pertence à LWSA, empresa de capital aberto na bolsa brasileira, e tem reputação <strong>Ótima</strong> no Reclame Aqui em todos os meses do último semestre (nota 8,2 de 01/06 a 30/11/2026, lida em 10/12/2026). O ponto de atenção é o tempo de resposta do suporte, de 9 dias em média no Reclame Aqui. Teste grátis antes, que não pede cartão.",
+      "mf_resumo": [
+        [
+          "Empresa",
+          "LWSA S/A, filial Bling. CNPJ 02.351.877/0011-24, ativo"
+        ],
+        [
+          "Reclame Aqui",
+          "Ótima, verificada, nota 8,2 (01/06 a 30/11/2026)"
+        ],
+        [
+          "Teste grátis",
+          "Sem cartão, nos planos Cobalto, Titânio e Diamante"
+        ],
+        [
+          "Cupom",
+          "<code>MARKETFACIL</code>"
+        ],
+        [
+          "Para quem",
+          "Quem vende em marketplace e precisa juntar pedidos, estoque e notas"
+        ]
+      ],
+      "mf_faq": [
+        {
+          "p": "O Bling é confiável?",
+          "r": "Sim. O Bling é da LWSA, empresa de capital aberto, e tem reputação Ótima no Reclame Aqui em todos os meses entre junho e novembro de 2026 (nota 8,2). O ponto fraco é o tempo de resposta do suporte."
+        },
+        {
+          "p": "De quem é o Bling?",
+          "r": "Da LWSA, a antiga Locaweb. O rodapé do site do Bling mostra \"LWSA – Filial Bling\" e o CNPJ 02.351.877/0011-24."
+        },
+        {
+          "p": "Do que as pessoas reclamam do Bling?",
+          "r": "No último semestre, o Bling recebeu 516 reclamações no Reclame Aqui, respondeu 97,9% e resolveu 85,2%. O tempo médio de resposta foi de 9 dias e 7 horas."
+        },
+        {
+          "p": "O Bling funciona sem internet?",
+          "r": "Não. O Bling é online e não tem modo offline, segundo a página de planos."
+        },
+        {
+          "p": "Bling ou Olist Tiny?",
+          "r": "Os dois são confiáveis. O Bling tem reputação Ótima no Reclame Aqui e a Olist, Boa. Para comparar os sistemas, leia <a href=\"https://marketfacil.com.br/martketplaces/qual-o-melhor-tiny-ou-bling/\">Qual o melhor: Tiny ou Bling?</a> e a <a href=\"https://marketfacil.com.br/analises/olist-e-confiavel/\">análise da Olist</a>."
+        },
+        {
+          "p": "Tem cupom do Bling?",
+          "r": "Tem: MARKETFACIL. Veja a <a href=\"https://marketfacil.com.br/cupons/bling/\">página do cupom Bling</a>."
+        }
+      ],
+      "mf_historico": [
+        {
+          "data": "2026-12-10",
+          "texto": "Análise publicada com o Reclame Aqui e o CNPJ conferidos em 10/12/2026."
+        }
+      ],
+      "mf_depoimentos": {
+        "visita": "Todos eles são bons parceiros. Eu não indico coisas ruins. Fui pessoalmente conhecer cada um.",
+        "visita_detalhe": ""
+      },
+      "mf_imagens": []
+    },
+    "post_type": "analise",
+    "conteudo": "analises/bling-e-confiavel.html"
+  },
+  {
+    "slug": "saiber-id-e-confiavel",
+    "title": "A Saiber iD é confiável?",
+    "menu_order": 7,
+    "capa_id": 2760,
+    "cupom_slug": "certificado-digital-para-mercado-livre",
+    "meta": {
+      "mf_parceiro": "Saiber iD",
+      "mf_parceiro_de": "da",
+      "mf_conferido_em": "2026-12-10",
+      "mf_link": "https://g7f.com.br/marketfacil",
+      "mf_link_rotulo": "Ir para a Saiber ID",
+      "mf_site": "https://saiberid.com.br/",
+      "mf_sameas": [
+        "https://www.reclameaqui.com.br/empresa/saiber-id/"
+      ],
+      "mf_titulo_seo": "Saiber iD é confiável ou golpe? Reclame Aqui e preço",
+      "mf_h1": "A Saiber iD é confiável ou é golpe? Reclame Aqui, empresa e preço do certificado",
+      "mf_meta_desc": "A Saiber iD é confiável? Não é golpe: CNPJ ativo, Reclame Aqui Ótima (9,6 de jun. a nov. de 2026, 100% resolvidas), e-CNPJ A1 a R$ 75 no PIX e os cuidados.",
+      "mf_resposta": "Sim, e não é golpe. A Saiber iD tem CNPJ ativo (Saiber ID Tecnologia Ltda) e reputação <strong>Ótima</strong> no Reclame Aqui, com nota 9,6 e 100% das reclamações resolvidas de 01/06 a 30/11/2026 (lido em 10/12/2026). O ponto de atenção é que a empresa é nova, com CNPJ aberto em dezembro de 2025. Pela Marketfacil, o e-CNPJ A1 de 12 meses saía por R$ 75 no PIX.",
+      "mf_resumo": [
+        [
+          "Empresa",
+          "Saiber ID Tecnologia Ltda, CNPJ 64.003.507/0001-81, ativo desde 12/2025"
+        ],
+        [
+          "Reclame Aqui",
+          "Ótima, verificada, nota 9,6, 100% resolvidas (01/06 a 30/11/2026)"
+        ],
+        [
+          "Preço pela Marketfacil",
+          "e-CNPJ A1 e e-CPF A1 de 12 meses por R$ 75 no PIX (09/12/2026)"
+        ],
+        [
+          "Emissão",
+          "100% online, segundo a Saiber iD"
+        ],
+        [
+          "Cupom",
+          "Não precisa: o preço vem pela indicação da Marketfacil"
+        ]
+      ],
+      "mf_faq": [
+        {
+          "p": "A Saiber iD é confiável?",
+          "r": "Sim. Tem CNPJ ativo, é verificada no Reclame Aqui e tem reputação Ótima, com nota 9,6 e 100% das reclamações resolvidas entre 01/06 e 30/11/2026."
+        },
+        {
+          "p": "A Saiber iD é golpe?",
+          "r": "Não. A Saiber ID Tecnologia Ltda tem CNPJ ativo (64.003.507/0001-81) e responde e resolve as reclamações no Reclame Aqui, em média em 18 horas. Golpe de certificado digital costuma vir por mensagem pedindo pagamento fora do site: compre só pelo site da empresa."
+        },
+        {
+          "p": "Do que as pessoas reclamam da Saiber iD?",
+          "r": "As queixas falam de espera na videoconferência de validação e de demora na emissão. No último semestre, todas foram resolvidas."
+        },
+        {
+          "p": "Quanto custa o certificado pela Marketfacil?",
+          "r": "Em 09/12/2026, o e-CNPJ A1 e o e-CPF A1 de 12 meses saíam por R$ 75 no PIX pela indicação da Marketfacil. O preço é da Saiber iD e pode mudar."
+        },
+        {
+          "p": "Como confiro se o certificado é válido?",
+          "r": "Depois de instalado, abra os detalhes do certificado no computador: ele mostra a Autoridade Certificadora da ICP-Brasil que o emitiu e a validade. A lista das autoridades credenciadas está no site do ITI."
+        },
+        {
+          "p": "Onde compro o certificado com o preço da Marketfacil?",
+          "r": "Na <a href=\"https://marketfacil.com.br/parceiros/certificado-digital-para-mercado-livre/\">página do certificado digital da Saiber iD</a>."
+        }
+      ],
+      "mf_historico": [
+        {
+          "data": "2026-12-10",
+          "texto": "Análise publicada com o Reclame Aqui e o CNPJ conferidos em 10/12/2026."
+        }
+      ],
+      "mf_depoimentos": {
+        "visita": "Todos eles são bons parceiros. Eu não indico coisas ruins. Fui pessoalmente conhecer cada um.",
+        "visita_detalhe": ""
+      },
+      "mf_imagens": []
+    },
+    "post_type": "analise",
+    "conteudo": "analises/saiber-id-e-confiavel.html"
+  },
+  {
+    "slug": "avctoris-e-confiavel",
+    "title": "A Avctoris é confiável?",
+    "menu_order": 8,
+    "capa_id": 2761,
+    "cupom_slug": "registro-de-fotos-mercado-livre",
+    "meta": {
+      "mf_parceiro": "Avctoris",
+      "mf_parceiro_de": "da",
+      "mf_conferido_em": "2026-12-10",
+      "mf_link": "https://registro.avctoris.com/indication/snMwyGu1",
+      "mf_link_rotulo": "Ir para a Avctoris",
+      "mf_site": "https://avctoris.com/",
+      "mf_sameas": [
+        "https://www.reclameaqui.com.br/empresa/avctoris/"
+      ],
+      "mf_titulo_seo": "Avctoris é confiável? O registro é válido? Reclame Aqui",
+      "mf_h1": "A Avctoris é confiável? O registro é válido nos marketplaces?",
+      "mf_meta_desc": "A Avctoris é confiável? Empresa com CNPJ ativo na Av. Paulista, sem reclamações no Reclame Aqui, registro a R$ 24,97 e a diferença para a Biblioteca Nacional.",
+      "mf_resposta": "Sim. A Avctoris é uma empresa com CNPJ ativo (Avctoris Copyright Desenvolvimento de Sistemas Ltda) e não recebeu reclamações no Reclame Aqui entre 01/06 e 30/11/2026. O registro serve como prova de autoria com data, e o Lucas diz que a maioria dos marketplaces, como Mercado Livre, Shopee e Amazon, aceita essa prova. O ponto de atenção: não é o registro oficial da Biblioteca Nacional, e nenhum registro impede que alguém copie.",
+      "mf_resumo": [
+        [
+          "Empresa",
+          "Avctoris Copyright Desenvolvimento de Sistemas Ltda, CNPJ 50.833.129/0001-59, ativo"
+        ],
+        [
+          "Reclame Aqui",
+          "Sem reputação definida: 0 reclamações (01/06 a 30/11/2026)"
+        ],
+        [
+          "O que faz",
+          "Registro de direito autoral online: fotos, vídeos, textos, música, logotipos"
+        ],
+        [
+          "Preço",
+          "R$ 24,97 por registro, pagamento único (09/12/2026)"
+        ],
+        [
+          "Cupom",
+          "Não há: é uma indicação"
+        ]
+      ],
+      "mf_faq": [
+        {
+          "p": "A Avctoris é confiável?",
+          "r": "Sim. Tem CNPJ ativo, endereço na Av. Paulista, em São Paulo, e nenhuma reclamação no Reclame Aqui entre 01/06 e 30/11/2026."
+        },
+        {
+          "p": "O registro da Avctoris é válido?",
+          "r": "Vale como prova de autoria com data. Segundo o Lucas, a maioria dos marketplaces, como Mercado Livre, Shopee e Amazon, aceita essa prova. Não é o registro oficial da Biblioteca Nacional."
+        },
+        {
+          "p": "Avctoris ou Biblioteca Nacional?",
+          "r": "A Biblioteca Nacional faz o registro público oficial, mais lento e burocrático. A Avctoris faz um registro privado, online e em minutos, que serve como prova de anterioridade. Pela Lei de Direitos Autorais, a proteção existe desde a criação da obra, com ou sem registro."
+        },
+        {
+          "p": "O registro impede que copiem minhas fotos?",
+          "r": "Não. Ele dá uma prova com data de que você é o autor, que ajuda a pedir a retirada de anúncios copiados e a se defender numa disputa."
+        },
+        {
+          "p": "Quanto custa a Avctoris?",
+          "r": "Em 09/12/2026, R$ 24,97 por registro, com pagamento único, e pacotes de 3 e de 20 registros com preço menor por unidade."
+        },
+        {
+          "p": "Como registro minhas fotos de anúncio?",
+          "r": "O passo a passo está na <a href=\"https://marketfacil.com.br/parceiros/registro-de-fotos-mercado-livre/\">página da Avctoris na Marketfacil</a>."
+        }
+      ],
+      "mf_historico": [
+        {
+          "data": "2026-12-10",
+          "texto": "Análise publicada com o Reclame Aqui e o CNPJ conferidos em 10/12/2026."
+        }
+      ],
+      "mf_depoimentos": {
+        "visita": "Todos eles são bons parceiros. Eu não indico coisas ruins. Fui pessoalmente conhecer cada um.",
+        "visita_detalhe": ""
+      },
+      "mf_imagens": []
+    },
+    "post_type": "analise",
+    "conteudo": "analises/avctoris-e-confiavel.html"
+  },
+  {
+    "slug": "soraia-zogbi-contabilidade-e-confiavel",
+    "title": "A Soraia Zogbi Contabilidade é confiável?",
+    "menu_order": 9,
+    "capa_id": 2759,
+    "cupom_slug": "contabilidade-para-mercado-livre",
+    "meta": {
+      "mf_parceiro": "Soraia Zogbi Contabilidade",
+      "mf_parceiro_de": "da",
+      "mf_conferido_em": "2026-12-10",
+      "mf_link": "https://wa.me/5511999069116?text=Ol%C3%A1%2C%20vim%20por%20indica%C3%A7%C3%A3o%20de%20um%20dos%20v%C3%ADdeos%20do%20Marketfacil",
+      "mf_link_rotulo": "Falar com a Soraia no WhatsApp",
+      "mf_site": "",
+      "mf_sameas": [
+        "https://www.instagram.com/bycontabil/"
+      ],
+      "mf_titulo_seo": "Soraia Zogbi Contabilidade é boa? Empresa e como contratar",
+      "mf_h1": "A Soraia Zogbi Contabilidade é boa? Quem é e para quem vende em marketplace",
+      "mf_meta_desc": "A Soraia Zogbi Contabilidade é confiável? Escritório com CNPJ ativo desde 2012, especializado em e-commerce, que cuida da contabilidade da Marketfacil.",
+      "mf_resposta": "Sim. A Soraia Zogbi Contabilidade é um escritório de contabilidade com CNPJ ativo desde 2012, especializado em e-commerce, e é a contabilidade da própria Marketfacil. O contato é pelo WhatsApp e o preço é combinado por proposta. O ponto de atenção é comum a qualquer contador: peça a proposta por escrito, com o que está incluso.",
+      "mf_resumo": [
+        [
+          "Empresa",
+          "Soraia S. Zogbi Martins Contabilidade, CNPJ 14.940.443/0001-77, ativo desde 2012"
+        ],
+        [
+          "Especialidade",
+          "Contabilidade para e-commerce e marketplace"
+        ],
+        [
+          "Por que indicamos",
+          "É a contabilidade que a própria Marketfacil usa"
+        ],
+        [
+          "Contato",
+          "WhatsApp (11) 99906-9116"
+        ],
+        [
+          "Preço",
+          "Por proposta, conforme o tamanho da empresa"
+        ]
+      ],
+      "mf_faq": [
+        {
+          "p": "A Soraia Zogbi Contabilidade é confiável?",
+          "r": "Sim. É um escritório com CNPJ ativo desde 2012 (14.940.443/0001-77), em Taboão da Serra (SP), especializado em e-commerce, e cuida da contabilidade da própria Marketfacil."
+        },
+        {
+          "p": "Ela atende quem vende no Mercado Livre e na Shopee?",
+          "r": "Sim. A especialidade do escritório é e-commerce e marketplace: abertura de CNPJ, regime de imposto e nota fiscal das vendas."
+        },
+        {
+          "p": "Quanto custa a contabilidade?",
+          "r": "O valor é combinado direto com o escritório, conforme o tamanho da empresa. Peça a proposta pelo WhatsApp."
+        },
+        {
+          "p": "Como confiro se um contador é registrado?",
+          "r": "Todo contador precisa de registro no Conselho Regional de Contabilidade. A consulta é pública no site do CRC do estado."
+        },
+        {
+          "p": "Como falo com a Soraia?",
+          "r": "Pela <a href=\"https://marketfacil.com.br/parceiros/contabilidade-para-mercado-livre/\">página de contabilidade da Marketfacil</a>, que abre o WhatsApp com a mensagem de indicação pronta."
+        }
+      ],
+      "mf_historico": [
+        {
+          "data": "2026-12-10",
+          "texto": "Análise publicada com o CNPJ conferido em 10/12/2026."
+        }
+      ],
+      "mf_depoimentos": {
+        "visita": "Todos eles são bons parceiros. Eu não indico coisas ruins. Fui pessoalmente conhecer cada um.",
+        "visita_detalhe": ""
+      },
+      "mf_imagens": []
+    },
+    "post_type": "analise",
+    "conteudo": "analises/soraia-zogbi-contabilidade-e-confiavel.html"
+  },
+  {
+    "slug": "advogado-dr-carlos-cesar-e-confiavel",
+    "title": "O Dr. Carlos César é confiável?",
+    "menu_order": 10,
+    "capa_id": 2762,
+    "cupom_slug": "advogado-mercado-livre",
+    "meta": {
+      "mf_parceiro": "Dr. Carlos César",
+      "mf_parceiro_de": "do",
+      "mf_conferido_em": "2026-12-10",
+      "mf_link": "https://whatsform.com/sscivl",
+      "mf_link_rotulo": "Falar com o Dr. Carlos César",
+      "mf_site": "",
+      "mf_sameas": [],
+      "mf_titulo_seo": "Dr. Carlos César, advogado do seller: é confiável?",
+      "mf_h1": "Dr. Carlos César, advogado de e-commerce: é confiável? Como conferir e contratar",
+      "mf_meta_desc": "O Dr. Carlos César, da CCS Advocacia Digital, é advogado especializado em e-commerce e marketplace. Como conferir um advogado na OAB e para quem vale contratar.",
+      "mf_resposta": "Sim. O Dr. Carlos César, da CCS Advocacia Digital, é o advogado que a Marketfacil indica para quem vende em marketplace: é especializado em e-commerce, em casos como conta suspensa, notificação por marca ou foto e problema com cliente. O contato é por um formulário que vai para o WhatsApp do escritório. Como com qualquer advogado, confira a inscrição na OAB e combine os honorários por escrito.",
+      "mf_resumo": [
+        [
+          "Escritório",
+          "CCS Advocacia Digital"
+        ],
+        [
+          "Especialidade",
+          "Direito para e-commerce e marketplace"
+        ],
+        [
+          "Casos comuns",
+          "Conta suspensa, notificação por marca ou foto, Procon, contratos"
+        ],
+        [
+          "Contato",
+          "Formulário que envia a mensagem pelo WhatsApp"
+        ],
+        [
+          "Honorários",
+          "Combinados direto com o escritório"
+        ]
+      ],
+      "mf_faq": [
+        {
+          "p": "O Dr. Carlos César é confiável?",
+          "r": "Sim. É o advogado que a Marketfacil indica para quem vende em marketplace, especializado em e-commerce. Antes de contratar, confira a inscrição dele no Cadastro Nacional dos Advogados da OAB, como faria com qualquer advogado."
+        },
+        {
+          "p": "Como confiro se um advogado é registrado na OAB?",
+          "r": "No Cadastro Nacional dos Advogados (cna.oab.org.br), pelo nome ou pelo número de inscrição. A consulta é pública e gratuita."
+        },
+        {
+          "p": "Advogado pode garantir o desbloqueio da conta?",
+          "r": "Não. O Código de Ética da OAB não permite prometer resultado. Desconfie de quem garante desbloqueio de conta ou vitória em processo."
+        },
+        {
+          "p": "Quanto custa a consulta?",
+          "r": "O valor é combinado direto com a CCS Advocacia Digital. Pergunte no primeiro contato e peça os honorários por escrito."
+        },
+        {
+          "p": "Como falo com o Dr. Carlos César?",
+          "r": "Pela <a href=\"https://marketfacil.com.br/parceiros/advogado-mercado-livre/\">página do advogado na Marketfacil</a>, que abre o formulário do escritório."
+        }
+      ],
+      "mf_historico": [
+        {
+          "data": "2026-12-10",
+          "texto": "Análise publicada em 10/12/2026."
+        }
+      ],
+      "mf_depoimentos": {
+        "visita": "Todos eles são bons parceiros. Eu não indico coisas ruins. Fui pessoalmente conhecer cada um.",
+        "visita_detalhe": ""
+      },
+      "mf_imagens": []
+    },
+    "post_type": "analise",
+    "conteudo": "analises/advogado-dr-carlos-cesar-e-confiavel.html"
   }
- }
 ]

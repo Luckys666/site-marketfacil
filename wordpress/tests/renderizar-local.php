@@ -58,7 +58,7 @@ function home_url( $p = '' ) { global $BASE; return $BASE . $p; }
 function get_permalink( $p ) { $base = array( 'parceiro' => '/parceiros/', 'analise' => '/analises/' ); return home_url( ( $base[ $p->post_type ] ?? '/cupons/' ) . $p->post_name . '/' ); }
 function get_post( $id ) { foreach ( $GLOBALS['mf_posts'] as $p ) { if ( $p->ID === (int) $id ) { return $p; } } return null; }
 function wp_kses_post( $v ) { return strip_tags( (string) $v, '<h2><h3><p><ul><ol><li><a><strong><em><code><br><div><table><thead><tbody><tr><th><td><blockquote><figure><figcaption><img><span>' ); }
-function get_post_type( $p ) { return $p->post_type; }
+function get_post_type( $p ) { $p = is_object( $p ) ? $p : get_post( $p ); return $p ? $p->post_type : false; }
 function set_post_type( $id, $t ) {}
 function get_post_type_archive_link( $t ) { return home_url( 'parceiro' === $t ? '/parceiros/' : '/cupons/' ); }
 function is_feed() { return false; }
@@ -72,7 +72,7 @@ function wp_get_attachment_image_srcset( $id, $s ) { $a = $GLOBALS['mf_anexos'][
 function get_site_icon_url( $s ) { return ''; }
 function get_posts( $a ) {
 	$tipos = (array) ( $a['post_type'] ?? 'cupom' );
-	$r = array_values( array_filter( $GLOBALS['mf_posts'], function ( $p ) use ( $a, $tipos ) { return in_array( $p->post_type, $tipos, true ) && ! in_array( $p->ID, $a['post__not_in'] ?? array(), true ) && ( empty( $a['meta_value'] ) || ( $GLOBALS['mf_meta'][ $p->ID ][ $a['meta_key'] ] ?? '' ) === $a['meta_value'] ); } ) );
+	$r = array_values( array_filter( $GLOBALS['mf_posts'], function ( $p ) use ( $a, $tipos ) { return in_array( $p->post_type, $tipos, true ) && ( empty( $a['name'] ) || $p->post_name === $a['name'] ) && ! in_array( $p->ID, $a['post__not_in'] ?? array(), true ) && ( empty( $a['meta_value'] ) || ( $GLOBALS['mf_meta'][ $p->ID ][ $a['meta_key'] ] ?? '' ) === $a['meta_value'] ); } ) );
 	usort( $r, function ( $x, $y ) { return $x->menu_order <=> $y->menu_order; } );
 	return array_slice( $r, 0, $a['posts_per_page'] );
 }
@@ -181,7 +181,16 @@ is_dir( "$saida/parceiros" ) || mkdir( "$saida/parceiros", 0777, true );
 file_put_contents( "$saida/parceiros/index.html", mf_cupons_html_hub_parceiros() );
 echo "ok hub\n";
 
-// Análises (/analises/).
+// Análises (/analises/). Cupons do 1.4.5 (Bling, Olist Envios) entram como posts para as análises que os citam.
+foreach ( json_decode( file_get_contents( $RAIZ . '/conteudo/cupons-novos/paginas.json' ), true )['paginas'] as $c ) {
+	$p = new WP_Post();
+	$p->ID = ++$id; $p->post_type = 'cupom'; $p->post_name = $c['slug']; $p->post_title = $c['title']; $p->menu_order = $c['menu_order'];
+	$GLOBALS['mf_posts'][] = $p;
+	foreach ( $c['meta'] as $k => $v ) {
+		$v = is_array( $v ) ? json_encode( $v, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) : $v;
+		$GLOBALS['mf_meta'][ $p->ID ][ $k ] = call_user_func( $GLOBALS['mf_san'][ $k ], $v );
+	}
+}
 $analises = json_decode( file_get_contents( $RAIZ . '/conteudo/analises.json' ), true );
 foreach ( $analises as $c ) {
 	$p = new WP_Post();
@@ -200,7 +209,8 @@ foreach ( $analises as $c ) {
 		$GLOBALS['mf_anexos'][ $img['id'] ] = array( 'https://marketfacil.com.br/wp-content/uploads/2026/12/' . $img['arquivo'], $img['w'], $img['h'] );
 	}
 	foreach ( $GLOBALS['mf_posts'] as $q ) {
-		if ( $q->post_name === $c['cupom_slug'] && 'cupom' === $q->post_type ) {
+		if ( $q->post_name === $c['cupom_slug'] && in_array( $q->post_type, array( 'cupom', 'parceiro' ), true ) ) {
+			$GLOBALS['cupom_da_analise'] = $q;
 			$GLOBALS['mf_meta'][ $p->ID ]['mf_cupom_id']   = (string) $q->ID;
 			$GLOBALS['mf_meta'][ $p->ID ]['_thumbnail_id'] = $GLOBALS['mf_meta'][ $q->ID ]['_thumbnail_id'] ?? 0;
 			$cupom_html = mf_cupons_html_cupom( $q );
@@ -208,22 +218,35 @@ foreach ( $analises as $c ) {
 				fwrite( STDERR, "FALHA: a página do cupom {$q->post_name} não linka a análise\n" );
 				exit( 1 );
 			}
-			file_put_contents( "$saida/cupons/{$q->post_name}/index.html", $cupom_html );
+			$pasta = ( 'parceiro' === $q->post_type ? 'parceiros' : 'cupons' ) . '/' . $q->post_name;
+			is_dir( "$saida/$pasta" ) || mkdir( "$saida/$pasta", 0777, true );
+			file_put_contents( "$saida/$pasta/index.html", $cupom_html );
 		}
 	}
 	$html   = mf_cupons_html_analise( $p );
 	$link   = $c['meta']['mf_link'];
+	$de     = $c['meta']['mf_parceiro_de'] ?? 'da';
+	// Texto visível (sem tags, comentários, JSON-LD e script) para as regras de redação.
+	$vis    = html_entity_decode( strip_tags( preg_replace( '/<!--.*?-->|<script.*?<\/script>|<style.*?<\/style>|<head>.*?<\/head>/s', ' ', $html ) ), ENT_QUOTES, 'UTF-8' );
+	$extra  = array();
+	foreach ( $c['links_extras'] ?? array() as $outro ) {
+		$extra[ 'destino extra ' . $outro ] = false !== strpos( $html, 'href="' . esc_attr( $outro ) . '" rel="sponsored nofollow noopener"' );
+	}
 	$checks = array(
 		'link de parceria (2 ou mais, com rel)' => substr_count( $html, 'href="' . esc_attr( $link ) . '" rel="sponsored nofollow noopener"' ) >= 2,
 		'sem noreferrer'                        => false === stripos( $html, 'noreferrer' ),
-		'aviso de comissão visível'             => false !== strpos( $html, 'é parceira da ' . $c['meta']['mf_parceiro'] . ' e pode receber comissão' ),
-		'link para o cupom'                     => false !== strpos( $html, 'href="' . home_url( '/cupons/' . $c['cupom_slug'] . '/' ) . '"' ),
+		'aviso de comissão visível'             => false !== strpos( $html, 'é parceira ' . $de . ' ' . esc_html( $c['meta']['mf_parceiro'] ) . ' e pode receber comissão' ),
+		'link para o cupom'                     => false !== strpos( $html, 'href="' . get_permalink( $GLOBALS['cupom_da_analise'] ) . '"' ),
+		'sem a palavra "link" no texto visível'  => ! preg_match( '/links?/iu', $vis ),
+		'sem marcador [Lucas visível'           => false === strpos( $vis, '[Lucas' ),
+		'title e H1 sem ano'                    => ! preg_match( '/20\d\d/', $c['meta']['mf_titulo_seo'] . $c['meta']['mf_h1'] ),
+		'fala do Lucas (visita) publicada'      => false !== strpos( $html, 'data-depoimento="visita"' ),
 		'sem Review/Rating/Product'             => ! preg_match( '/"@type":"(Review|AggregateRating|Product|Rating)"/', $html ),
 		'Article e FAQPage'                     => false !== strpos( $html, '"@type":"Article"' ) && false !== strpos( $html, '"@type":"FAQPage"' ),
 		'sem marca [mf- sobrando'               => false === strpos( $html, '[mf-' ),
 		'depoimentos marcados'                  => count( $c['meta']['mf_depoimentos'] ) === substr_count( $html, '<!-- mf-depoimento:' ) + substr_count( $html, 'class="mf-dep"' ),
 	);
-	foreach ( $checks as $nome => $ok ) {
+	foreach ( $checks + $extra as $nome => $ok ) {
 		if ( ! $ok ) {
 			fwrite( STDERR, "FALHA: análise {$c['slug']}: $nome\n" );
 			exit( 1 );

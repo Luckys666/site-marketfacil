@@ -68,6 +68,7 @@ define( 'MF_CUPONS_VERSION', '1.5.0' );
  * mf_guia_titulo    Texto do link para o guia.
  * mf_cupom_id       (análise) ID do post de cupom do mesmo parceiro. Liga a análise ao cupom nos dois sentidos.
  * mf_depoimentos    (análise) JSON: {"uso":"...","evento":"...","para_quem":"..."}. Fala do Lucas, nunca inventada.
+ * mf_parceiro_de    (análise) Contração antes do nome: "da" (padrão, "da JoomPulse"), "do" ("do Bling") ou "de".
  *                   Vazio = o lugar marcado no texto ([mf-depoimento chave]) sai só como comentário HTML.
  * mf_imagens        JSON: [{"id":123,"secao":"passos","alt":"...","legenda":"...","arquivo":"...","mensal":false}, ...].
  *                   secao: lead, resumo, passos, para_quem, faq (no texto) ou galeria (fim da página).
@@ -106,6 +107,7 @@ function mf_cupons_campos() {
 		'mf_imagens'       => 'json',
 		'mf_cupom_id'      => 'inteiro',
 		'mf_depoimentos'   => 'json',
+		'mf_parceiro_de'   => 'texto',
 	);
 }
 
@@ -648,7 +650,9 @@ function mf_cupons_cta_imagens( $link, $rel, $codigo, $parceiro, $rotulo ) {
 		return array();
 	}
 	if ( $codigo ) {
-		$texto = 'Usar o cupom ' . $codigo . ' na ' . $parceiro;
+		// "no" quando o rótulo trata o parceiro no masculino ("Ir para o Bling", "Criar conta no Olist Envios").
+		$prep  = preg_match( '/\b(o|no|do|ao)\s+' . preg_quote( $parceiro, '/' ) . '/u', (string) $rotulo ) ? ' no ' : ' na ';
+		$texto = 'Usar o cupom ' . $codigo . $prep . $parceiro;
 	} elseif ( 0 === strpos( $rotulo, 'Ir para' ) ) {
 		$texto = $rotulo . ' com a indicação da Marketfacil';
 	} else {
@@ -1478,7 +1482,7 @@ function mf_cupons_html_cupom( $post ) {
 		$o .= '<p class="mf-guia">' . mf_cupons_svg( 'livro' ) . '<span>Leia o guia completo: <a href="' . esc_url( $guia_url ) . '">' . esc_html( $guia_tit ? $guia_tit : $guia_url ) . '</a></span></p>';
 	}
 	foreach ( mf_cupons_analises_do_cupom( $id ) as $analise ) {
-		$o .= '<p class="mf-guia">' . mf_cupons_svg( 'escudo' ) . '<span>Antes de assinar: <a href="' . esc_url( get_permalink( $analise ) ) . '">' . esc_html( mf_cupons_h1( $analise->ID ) ) . '</a></span></p>';
+		$o .= '<p class="mf-guia">' . mf_cupons_svg( 'escudo' ) . '<span>' . ( 'parceiro' === get_post_type( $id ) ? 'Antes de contratar' : 'Antes de assinar' ) . ': <a href="' . esc_url( get_permalink( $analise ) ) . '">' . esc_html( mf_cupons_h1( $analise->ID ) ) . '</a></span></p>';
 	}
 	$o .= mf_cupons_html_secao_imagens( $imagens, 'lead', $cta_img, $n_img );
 
@@ -2438,10 +2442,12 @@ function mf_cupons_html_lista_analises( $analises ) {
  * [mf-imagem ID]         figura do campo mf_imagens, com o link de parceria.
  * [mf-cta]               botão com o link de parceria.
  * [mf-cupom]             caixa com o código e o link para a página do cupom.
+ * [mf-cupom slug]        a mesma caixa para outro cupom publicado, pelo slug (ex.: [mf-cupom olist-envios]),
+ *                        com o destino e o rótulo do botão daquele cupom.
  */
 function mf_cupons_marcas_analise( $html, $ctx ) {
 	return preg_replace_callback(
-		'/\[mf-(depoimento|imagem|cta|cupom)(?:\s+([a-z0-9_]+))?\]/',
+		'/\[mf-(depoimento|imagem|cta|cupom)(?:\s+([a-z0-9_-]+))?\]/',
 		function ( $m ) use ( $ctx ) {
 			$arg = isset( $m[2] ) ? $m[2] : '';
 			switch ( $m[1] ) {
@@ -2461,19 +2467,33 @@ function mf_cupons_marcas_analise( $html, $ctx ) {
 				case 'cta':
 					return mf_cupons_html_cta( $ctx['cta'] );
 				case 'cupom':
-					if ( ! $ctx['cupom'] ) {
+					$c   = $ctx['cupom'];
+					$cta = $ctx['cta'];
+					$nom = $ctx['parceiro'];
+					if ( '' !== $arg ) {
+						$c = get_posts( array( 'post_type' => mf_cupons_tipos(), 'name' => $arg, 'post_status' => 'publish', 'posts_per_page' => 1, 'no_found_rows' => true ) );
+						$c = $c ? $c[0] : null;
+						if ( ! ( $c instanceof WP_Post ) ) {
+							return '';
+						}
+						$nom = mf_cupons_campo( $c->ID, 'mf_parceiro' );
+						$nom = $nom ? $nom : get_the_title( $c );
+						$dst = mf_cupons_campo( $c->ID, 'mf_link' );
+						$rot = mf_cupons_campo( $c->ID, 'mf_link_rotulo' );
+						$cta = mf_cupons_link_ok( $dst ) ? mf_cupons_cta_imagens( $dst, 'sponsored nofollow noopener', mf_cupons_campo( $c->ID, 'mf_codigo' ), $nom, $rot ? $rot : 'Ir para ' . $nom ) : null;
+					}
+					if ( ! $c ) {
 						return '';
 					}
-					$c   = $ctx['cupom'];
 					$cod = mf_cupons_campo( $c->ID, 'mf_codigo' );
-					$o   = '<aside class="mf-mini" aria-label="Cupom ' . esc_attr( $ctx['parceiro'] ) . '">';
-					$o  .= '<p class="mf-rot">' . esc_html( $cod ? 'Cupom ' . $ctx['parceiro'] . ' da Marketfacil' : 'Indicação da Marketfacil' ) . '</p>';
+					$o   = '<aside class="mf-mini" aria-label="' . esc_attr( ( $cod ? 'Cupom ' : 'Indicação ' ) . $nom ) . '">';
+					$o  .= '<p class="mf-rot">' . esc_html( $cod ? 'Cupom ' . $nom . ' da Marketfacil' : 'Indicação da Marketfacil' ) . '</p>';
 					if ( $cod ) {
 						$o .= '<div class="mf-cod"><code>' . esc_html( $cod ) . '</code><button type="button" class="mf-copiar" data-copiar="' . esc_attr( $cod ) . '">' . mf_cupons_svg( 'copiar' ) . '<span>Copiar</span></button></div>';
 					}
-					$o .= '<p style="margin-top:12px">Como aplicar, o teste grátis e a data da última conferência: <a href="' . esc_url( get_permalink( $c ) ) . '">' . esc_html( mf_cupons_h1( $c->ID ) ) . '</a>.</p>';
-					if ( $ctx['cta'] ) {
-						$o .= '<a class="mf-ir" href="' . esc_attr( $ctx['cta']['link'] ) . '" rel="' . esc_attr( $ctx['cta']['rel'] ) . '" target="_blank">' . esc_html( $ctx['cta']['texto'] ) . mf_cupons_svg( 'seta' ) . '</a>';
+					$o .= '<p style="margin-top:12px">' . ( $cod ? 'Como usar o cupom e a data da última conferência' : 'Como funciona o atendimento e a data da última conferência' ) . ': <a href="' . esc_url( get_permalink( $c ) ) . '">' . esc_html( mf_cupons_h1( $c->ID ) ) . '</a>.</p>';
+					if ( $cta ) {
+						$o .= '<a class="mf-ir" href="' . esc_attr( $cta['link'] ) . '" rel="' . esc_attr( $cta['rel'] ) . '" target="_blank">' . esc_html( $cta['texto'] ) . mf_cupons_svg( 'seta' ) . '</a>';
 					}
 					return $o . '</aside>';
 			}
@@ -2511,7 +2531,13 @@ function mf_cupons_html_analise( $post ) {
 	$cupom      = get_post( absint( mf_cupons_campo( $id, 'mf_cupom_id' ) ) );
 	$cupom      = ( $cupom instanceof WP_Post && 'publish' === $cupom->post_status && in_array( $cupom->post_type, mf_cupons_tipos(), true ) ) ? $cupom : null;
 	$codigo     = $cupom ? mf_cupons_campo( $cupom->ID, 'mf_codigo' ) : '';
-	$cta        = mf_cupons_cta_imagens( $link, $rel, $codigo, $parceiro, 'Ir para a ' . $parceiro );
+	$de         = mf_cupons_campo( $id, 'mf_parceiro_de' );
+	$de         = in_array( $de, array( 'da', 'do', 'de' ), true ) ? $de : 'da';
+	$servico    = $cupom && 'parceiro' === $cupom->post_type;
+	$rotulo     = mf_cupons_campo( $id, 'mf_link_rotulo' );
+	$rotulo     = $rotulo ? $rotulo : ( ( $cupom ? mf_cupons_campo( $cupom->ID, 'mf_link_rotulo' ) : '' ) ?: 'Ir para ' . ( 'do' === $de ? 'o' : ( 'da' === $de ? 'a' : '' ) ) . ' ' . $parceiro );
+	$rotulo     = trim( preg_replace( '/\s+/', ' ', $rotulo ) );
+	$cta        = mf_cupons_cta_imagens( $link, $rel, $codigo, $parceiro, $rotulo );
 	$hub_url    = home_url( '/analises/' );
 	$capa_alt   = $capa ? (string) get_post_meta( get_post_thumbnail_id( $id ), '_wp_attachment_image_alt', true ) : '';
 
@@ -2646,7 +2672,7 @@ function mf_cupons_html_analise( $post ) {
 	}
 	$o .= '</p>';
 	// Aviso de parceria visível logo no começo.
-	$o .= '<p class="mf-disc"><strong>A Marketfacil é parceira da ' . esc_html( $parceiro ) . ' e pode receber comissão</strong> se você assinar pela nossa indicação ou usar o nosso cupom. O preço para você não muda. Os pontos fracos estão nesta página do mesmo jeito que os fortes.</p>';
+	$o .= '<p class="mf-disc"><strong>A Marketfacil é parceira ' . $de . ' ' . esc_html( $parceiro ) . ' e pode receber comissão</strong> se você ' . ( $servico ? 'contratar' : 'assinar' ) . ' pela nossa indicação' . ( $codigo ? ' ou usar o nosso cupom' : '' ) . '. O preço para você não muda. Os pontos fracos estão nesta página do mesmo jeito que os fortes.</p>';
 	if ( $resposta ) {
 		$o .= '<div class="mf-tldr"><strong>Resposta curta</strong>' . mf_cupons_texto( $resposta ) . '</div>';
 	}
@@ -2681,7 +2707,7 @@ function mf_cupons_html_analise( $post ) {
 	}
 
 	$o .= '<h2>Quem escreve e histórico</h2><section class="mf-card mf-autor" aria-label="Autoria"><span class="mf-av" aria-hidden="true">LS</span><div>';
-	$o .= '<p>Por <strong>Lucas Sertori</strong>, da <a href="' . esc_url( home_url( '/quem-somos/' ) ) . '">Marketfacil</a>. A Marketfacil ensina a vender no Mercado Livre e na Shopee. É parceira da ' . esc_html( $parceiro ) . ' e usa a ferramenta.</p>';
+	$o .= '<p>Por <strong>Lucas Sertori</strong>, da <a href="' . esc_url( home_url( '/quem-somos/' ) ) . '">Marketfacil</a>. A Marketfacil ensina a vender no Mercado Livre e na Shopee. É parceira ' . $de . ' ' . esc_html( $parceiro ) . '.</p>';
 	$o .= '<p class="mf-meta"><span>' . mf_cupons_svg( 'relogio' ) . 'Publicado em ' . mf_cupons_time( get_post_time( 'Y-m-d', false, $post ) ) . '</span><span>Atualizado em ' . mf_cupons_time( get_post_modified_time( 'Y-m-d', false, $post ) ) . '</span></p>';
 	if ( $historico ) {
 		$o .= '<ul>';
@@ -2713,8 +2739,8 @@ function mf_cupons_html_hub_analises() {
 	$posts     = mf_cupons_lista( 'analise' );
 	list( $ultimo, $modificado ) = mf_cupons_datas( $posts );
 	$titulo    = mf_cupons_com_sufixo( 'Análises: ferramentas para vendedores' );
-	$h1        = 'Análises de ferramentas para quem vende em marketplace';
-	$descricao = 'É confiável? Vale a pena? Análises das ferramentas que a Marketfacil indica, com Reclame Aqui, preço, prós e contras e para quem não vale, sempre com fonte e data.';
+	$h1        = 'Análises de ferramentas e serviços para quem vende em marketplace';
+	$descricao = 'É confiável? Vale a pena? Análises das ferramentas e serviços que a Marketfacil indica, com Reclame Aqui, preço, prós e contras e para quem não vale, sempre com fonte e data.';
 
 	$o  = mf_cupons_head(
 		array(
@@ -2731,7 +2757,7 @@ function mf_cupons_html_hub_analises() {
 	$o .= '<main class="mf-w">';
 	$o .= '<nav class="mf-bc" aria-label="Trilha"><a href="' . esc_url( $casa ) . '">Início</a> › Análises</nav>';
 	$o .= '<h1>' . esc_html( $h1 ) . '</h1>';
-	$o .= '<p class="mf-lead" style="margin-top:0">Antes de assinar uma ferramenta, a dúvida é se ela é confiável e se vale o preço. Aqui a Marketfacil responde com o que dá para conferir: Reclame Aqui, preço, prós e contras, e para quem a ferramenta não serve. Somos parceiros dessas empresas e dizemos isso em cada página.</p>';
+	$o .= '<p class="mf-lead" style="margin-top:0">Antes de assinar uma ferramenta ou contratar um serviço, a dúvida é se ele é confiável e se vale o preço. Aqui a Marketfacil responde com o que dá para conferir: Reclame Aqui, registro da empresa, preço, prós e contras, e para quem não serve. Somos parceiros dessas empresas e dizemos isso em cada página.</p>';
 	if ( $posts ) {
 		$o .= '<h2>Análises publicadas</h2>' . mf_cupons_html_lista_analises( $posts );
 	}
