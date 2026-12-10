@@ -58,7 +58,7 @@ PAGINAS = [
             'mf_categoria': 'ERP para quem vende online',
             'mf_beneficio': '',
             'mf_h1': f'Cupom Bling: código {COD} para assinar o ERP',
-            'mf_titulo_seo': 'Cupom Bling {mes} {ano}: código ' + COD,
+            'mf_titulo_seo': 'Cupom Bling: código ' + COD,
             'mf_meta_desc': f'Cupom Bling {COD}: a página de planos aberta pela Marketfacil já guarda o código. Veja como usar, para quem serve e o teste grátis do Bling.',
             'mf_resposta': (f'O cupom do Bling pela Marketfacil é <strong>{COD}</strong>. Em 10/12/2026, a página de planos do Bling '
                             'aberta pelo botão da Marketfacil já guardava esse código para o cadastro. A página pública não mostra '
@@ -110,7 +110,6 @@ PAGINAS = [
         'so_145': {
             'mf_conferido_fonte': 'checagem',
             'mf_vantagem': {'titulo': 'Por que assinar com o cupom da Marketfacil', 'itens': [
-                PERMANENTE,
                 'O código vai junto pelo botão: a página de planos do Bling já abre com ele.',
                 'Você confere o valor final na tela de pagamento do Bling antes de assinar.',
             ]},
@@ -136,7 +135,7 @@ PAGINAS = [
             'mf_categoria': 'Frete e etiquetas para quem vende online',
             'mf_beneficio': '',
             'mf_h1': f'Cupom Olist Envios: código {COD} para o frete',
-            'mf_titulo_seo': 'Cupom Olist Envios {mes} {ano}: ' + COD,
+            'mf_titulo_seo': 'Cupom Olist Envios: código ' + COD,
             'mf_meta_desc': f'Cupom Olist Envios {COD}: cadastro pela Marketfacil ou ativação dentro do Olist Tiny. Veja como usar, para quem serve e o que a Olist pede.',
             'mf_resposta': (f'O cupom do Olist Envios (o Envios da Olist) pela Marketfacil é <strong>{COD}</strong>. Quem ainda não tem conta '
                             'usa o botão de cadastro; quem já usa o Olist Tiny ativa o Envios dentro do ERP. Em 10/12/2026, a página do Envios '
@@ -191,7 +190,6 @@ PAGINAS = [
             'mf_link2': ENVIOS_TINY,
             'mf_link2_rotulo': 'Já uso o Olist Tiny: ativar o Envios',
             'mf_vantagem': {'titulo': 'Por que usar o cupom da Marketfacil', 'itens': [
-                PERMANENTE,
                 'Dois caminhos com o mesmo código: cadastro novo ou ativação dentro do Olist Tiny.',
                 'O valor final aparece na simulação de frete: confira antes de gerar a etiqueta.',
             ]},
