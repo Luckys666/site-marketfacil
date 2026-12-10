@@ -41,11 +41,13 @@
 		if (!r.ok && !tolerar) falha(method + ' ' + caminho + ' -> ' + r.status + ' ' + t.slice(0, 300));
 		return { j, r, t };
 	}
+	// Sem servidor local (o Brave barra site público chamando localhost): window.MFN_DADOS e window.MFN_ARQUIVOS.
 	const local = async (n) => { const r = await fetch(BASE + n, { cache: 'no-store' }); if (!r.ok) falha('servidor local sem ' + n + ' (rodou servir.mjs?)'); return r; };
 	const semCache = (u) => u + (u.includes('?') ? '&' : '?') + 'mfnc=' + Date.now();
 	const DADOS = {};
 	async function dados() {
 		if (DADOS.paginas) return DADOS;
+		if (window.MFN_DADOS) return Object.assign(DADOS, window.MFN_DADOS);
 		DADOS.paginas = (await (await local('paginas.json')).json());
 		DADOS.artes = await (await local('manifesto.json')).json();
 		DADOS.links = await (await local('links-blocos.json')).json();
@@ -66,14 +68,17 @@
 	// ---------- mídia ----------
 	async function midiaPorNome(nome) {
 		const { j } = await api('/wp/v2/media?per_page=20&context=edit&search=' + encodeURIComponent(nome.replace(/\.webp$/, '')));
-		return j.find((m) => (m.source_url || '').split('/').pop() === nome) || null;
+		return j.find((m) => aceito(nome, (m.source_url || '').split('/').pop())) || null;
 	}
+	// O card 600x600 colide com o recorte 600x600 que o WordPress gera da capa e ganha "-1"
+	// (é assim também na JoomPro: joompro-v2-600x600-1.webp). Só esse sufixo é aceito.
+	const aceito = (nome, final) => final === nome || (/-600x600\.webp$/.test(nome) && final === nome.replace(/\.webp$/, '-1.webp'));
 	async function subir(nome, alt, legenda, titulo) {
 		const ja = await midiaPorNome(nome);
 		if (ja) { log('  já existe ' + nome + ' (mídia ' + ja.id + ')'); return ja; }
-		const blob = await (await local('arte/' + nome)).blob();
+		const blob = (window.MFN_ARQUIVOS && window.MFN_ARQUIVOS[nome]) || await (await local('arte/' + nome)).blob();
 		const { j } = await api('/wp/v2/media', { method: 'POST', corpo: blob, cabecalhos: { 'Content-Type': 'image/webp', 'Content-Disposition': 'attachment; filename="' + nome + '"' } });
-		if ((j.source_url || '').split('/').pop() !== nome) falha('o WordPress renomeou ' + nome + ' para ' + j.source_url);
+		if (!aceito(nome, (j.source_url || '').split('/').pop())) falha('o WordPress renomeou ' + nome + ' para ' + j.source_url);
 		const { j: j2 } = await api('/wp/v2/media/' + j.id, { method: 'POST', json: { alt_text: alt, caption: legenda, title: titulo } });
 		log('  subiu ' + nome + ' -> mídia ' + j.id);
 		return j2;
@@ -139,11 +144,9 @@
 			const ja = await cupomPorSlug(p.slug);
 			log(p.slug + ': ' + (ja ? 'já existe (post ' + ja.id + ', ' + ja.status + ')' : 'não existe; será criada'));
 			for (const nome of [p.capa.arquivo, p.card.arquivo, ...DADOS.artes.filter((a) => a.pagina === p.slug).map((a) => a.arquivo_site)]) {
-				const r = await fetch(BASE + 'arte/' + nome, { method: 'GET', cache: 'no-store' });
-				if (!r.ok) bloqueios.push('arquivo local ausente: ' + nome);
+				const ok = window.MFN_ARQUIVOS ? !!window.MFN_ARQUIVOS[nome] : (await fetch(BASE + 'arte/' + nome, { cache: 'no-store' })).ok;
+				if (!ok) bloqueios.push('arquivo ausente: ' + nome);
 			}
-			const d = await fetch(p.meta.mf_link, { method: 'HEAD', mode: 'no-cors' }).then(() => 'ok').catch((e) => 'falhou ' + e.message);
-			log('  destino ' + p.meta.mf_link + ': ' + d);
 		}
 		const { j: links } = await api('/wp/v2/pages/2466?context=edit&_fields=content,modified');
 		const raw = links.content.raw;
