@@ -1,0 +1,121 @@
+{
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://marketfacil.com.br/#organization",
+  "name": "Marketfacil",
+  "url": "https://marketfacil.com.br",
+  "sameAs": [
+   "https://www.facebook.com/market.facill"
+  ],
+  "logo": {
+   "@type": "ImageObject",
+   "@id": "https://marketfacil.com.br/#logo",
+   "url": "https://marketfacil.com.br/wp-content/uploads/2020/03/WhatsApp-Image-2020-03-13-at-00.19.05-e1584079050735.jpeg",
+   "contentUrl": "https://marketfacil.com.br/wp-content/uploads/2020/03/WhatsApp-Image-2020-03-13-at-00.19.05-e1584079050735.jpeg",
+   "caption": "Marketfacil",
+   "inLanguage": "pt-BR"
+  }
+ },
+ "WebSite": {
+  "@type": "WebSite",
+  "@id": "https://marketfacil.com.br/#website",
+  "url": "https://marketfacil.com.br",
+  "name": "Marketfacil",
+  "publisher": {
+   "@id": "https://marketfacil.com.br/#organization"
+  },
+  "inLanguage": "pt-BR",
+  "potentialAction": {
+   "@type": "SearchAction",
+   "target": "https://marketfacil.com.br/?s={search_term_string}",
+   "query-input": "required name=search_term_string"
+  }
+ },
+ "WebPage": {
+  "@type": "WebPage",
+  "@id": "https://marketfacil.com.br/#webpage",
+  "url": "https://marketfacil.com.br/",
+  "name": "Marketfacil: app, cursos e cupons para Mercado Livre e Shopee",
+  "datePublished": "2024-01-22T18:10:54-03:00",
+  "dateModified": "2026-12-10T05:02:27-03:00",
+  "about": {
+   "@id": "https://marketfacil.com.br/#organization"
+  },
+  "isPartOf": {
+   "@id": "https://marketfacil.com.br/#website"
+  },
+  "inLanguage": "pt-BR"
+ },
+ "ProfilePage": {
+  "@type": "Person",
+  "@id": "https://marketfacil.com.br/autor/lucas-sertori/",
+  "name": "Lucas Sertori",
+  "url": "https://marketfacil.com.br/autor/lucas-sertori/",
+  "image": {
+   "@type": "ImageObject",
+   "@id": "https://secure.gravatar.com/avatar/0e20572dc3804435036792c57ad2689d0a7bc9e484c10520c72359a9afe1d55d?s=96&amp;d=mm&amp;r=g",
+   "url": "https://secure.gravatar.com/avatar/0e20572dc3804435036792c57ad2689d0a7bc9e484c10520c72359a9afe1d55d?s=96&amp;d=mm&amp;r=g",
+   "caption": "Lucas Sertori",
+   "inLanguage": "pt-BR"
+  },
+  "sameAs": [
+   "https://marketfacil.com.br",
+   "https://www.facebook.com/sertori.lucas",
+   "https://twitter.com/lucas_sertori",
+   "https://www.youtube.com/channel/UCCVtTFvvcrV7o4aKYAHCRvA",
+   "https://www.tiktok.com/@lucas.sertori",
+   "https://twitter.com/lucas_sertori",
+   "https://www.instagram.com/lucas.sertori/",
+   "https://www.linkedin.com/in/lucassertori/",
+   "https://www.youtube.com/channel/UCCVtTFvvcrV7o4aKYAHCRvA"
+  ],
+  "worksFor": {
+   "@id": "https://marketfacil.com.br/#organization"
+  }
+ },
+ "richSnippet": {
+  "headline": "Marketfacil: app, cursos e cupons para Mercado Livre e Shopee",
+  "description": "App, cursos, cupons de parceiros e conteúdo para vender no Mercado Livre e na Shopee: calculadoras de preço, Mercado Livre Ads e lista de fornecedores.",
+  "datePublished": "2024-01-22T18:10:54-03:00",
+  "dateModified": "2026-12-10T05:02:27-03:00",
+  "author": {
+   "@id": "https://marketfacil.com.br/autor/lucas-sertori/",
+   "name": "Lucas Sertori"
+  },
+  "@type": "Article",
+  "name": "Marketfacil: app, cursos e cupons para Mercado Livre e Shopee",
+  "@id": "https://marketfacil.com.br/#schema-4463",
+  "isPartOf": {
+   "@id": "https://marketfacil.com.br/#webpage"
+  },
+  "publisher": {
+   "@id": "https://marketfacil.com.br/#organization"
+  },
+  "inLanguage": "pt-BR",
+  "mainEntityOfPage": {
+   "@id": "https://marketfacil.com.br/#webpage"
+  }
+ },
+ "schema-4464": {
+  "@type": "VideoObject",
+  "name": "Calculadora de Preços Para Shopee Online - Melhor que Planilha",
+  "description": "Aprenda a usar a calculadora online para shopee do site:https://marketfacil.com.br/martketplaces/shopee/calculadora-de-precos-shopee/Comunidade no WhatsApp: ...",
+  "uploadDate": "2023-10-11T22:14:32-07:00",
+  "embedUrl": "https://youtu.be/LYpGoYj9KqI",
+  "duration": "PT8M4S",
+  "width": "1280",
+  "height": "720",
+  "isFamilyFriendly": "1",
+  "@id": "https://marketfacil.com.br/#schema-4464",
+  "isPartOf": {
+   "@id": "https://marketfacil.com.br/#webpage"
+  },
+  "publisher": {
+   "@id": "https://marketfacil.com.br/#organization"
+  },
+  "inLanguage": "pt-BR",
+  "mainEntityOfPage": {
+   "@id": "https://marketfacil.com.br/#webpage"
+  }
+ }
+}
