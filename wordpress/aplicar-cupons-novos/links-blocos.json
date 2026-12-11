@@ -1,0 +1,18 @@
+{
+  "comentario": "Blocos novos da /links (página 2466), autorizados pelo Lucas (item 12, entrada e269, 10/12 00:42: card do Bling) e pelo Maestro (card do Olist Envios). Entram logo depois do card da Jodda.ia, no grupo Sistemas. Nada do que já existe muda, a não ser o contador do grupo (5 para 7 parceiros).",
+  "ancora": "<a class=\"mfl-det\" href=\"/cupons/jodda-ia/\">Ver cupom e detalhes</a></div>",
+  "contador_antes": "<span>Sistemas</span><small>5 parceiros</small>",
+  "contador_depois": "<span>Sistemas</span><small>7 parceiros</small>",
+  "blocos": [
+    {
+      "slug": "bling",
+      "destino": "https://www.bling.com.br/planos-e-precos/MARKETFACIL/",
+      "html": "<div class=\"mfl-pcard mfl-rv\"><a class=\"mfl-pcard-link\" data-link-id=\"link-22\" href=\"https://www.bling.com.br/planos-e-precos/MARKETFACIL/\" rel=\"sponsored nofollow noopener\"><svg class=\"mfl-row-ico\" aria-hidden=\"true\"><use href=\"#mfl-i-grid\"/></svg><span class=\"mfl-row-t\"><strong>Bling</strong><small>ERP para vender em marketplace, loja virtual e loja física</small><span class=\"mfl-card-action\">Conhecer o Bling</span></span><svg class=\"mfl-ico mfl-row-go\" aria-hidden=\"true\"><use href=\"#mfl-i-arrow\"/></svg></a><div class=\"mfl-ticket\"><span class=\"mfl-ticket-k\">cupom</span><b>MARKETFACIL</b><button class=\"mfl-copy\" type=\"button\" data-code=\"MARKETFACIL\" aria-label=\"Copiar cupom MARKETFACIL\"><svg class=\"mfl-ico\" aria-hidden=\"true\"><use href=\"#mfl-i-copy\"/></svg><span>Copiar cupom</span></button></div><a class=\"mfl-det\" href=\"/cupons/bling/\">Ver cupom e detalhes</a></div>"
+    },
+    {
+      "slug": "olist-envios",
+      "destino": "https://olist.com/envios/?parceiro=MARKETFACIL",
+      "html": "<div class=\"mfl-pcard mfl-rv\"><a class=\"mfl-pcard-link\" data-link-id=\"link-23\" href=\"https://olist.com/envios/?parceiro=MARKETFACIL\" rel=\"sponsored nofollow noopener\"><svg class=\"mfl-row-ico\" aria-hidden=\"true\"><use href=\"#mfl-i-up\"/></svg><span class=\"mfl-row-t\"><strong>Olist Envios</strong><small>Frete com várias transportadoras e etiquetas, para quem tem CNPJ</small><span class=\"mfl-card-action\">Conhecer o Olist Envios</span></span><svg class=\"mfl-ico mfl-row-go\" aria-hidden=\"true\"><use href=\"#mfl-i-arrow\"/></svg></a><div class=\"mfl-ticket\"><span class=\"mfl-ticket-k\">cupom</span><b>MARKETFACIL</b><button class=\"mfl-copy\" type=\"button\" data-code=\"MARKETFACIL\" aria-label=\"Copiar cupom MARKETFACIL\"><svg class=\"mfl-ico\" aria-hidden=\"true\"><use href=\"#mfl-i-copy\"/></svg><span>Copiar cupom</span></button></div><a class=\"mfl-det\" href=\"/cupons/olist-envios/\">Ver cupom e detalhes</a></div>"
+    }
+  ]
+}

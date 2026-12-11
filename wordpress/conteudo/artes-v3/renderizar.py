@@ -1,12 +1,12 @@
-"""Capas v3 (cupom grande) das 9 páginas. Aprovadas pelo Lucas em 09/12/2026 ("manda como está").
+"""Capas v3 (cupom grande) das 11 páginas (Bling e Olist Envios desde 10/12/2026). Aprovadas pelo Lucas em 09/12/2026 ("manda como está").
 
-python wordpress/conteudo/artes-v3/renderizar.py
+python wordpress/conteudo/artes-v3/renderizar.py [slug ...]   (sem slug: as 9)
 
 Regra: só o código confirmado; nenhum percentual na arte.
 O código ocupa ~85% da largura e passa de 100 px de altura de letra em 1200x630,
 para ficar legível na miniatura de ~200 px do Google Imagens.
 """
-import base64, html, io, re
+import base64, html, io, re, sys
 from pathlib import Path
 from PIL import Image
 from playwright.sync_api import sync_playwright
@@ -26,8 +26,15 @@ PARCEIROS = [
      'codigo': 'MARKETFACIL', 'fundo': '#3434C8', 'fundo2': '#22228F'},
     {'slug': 'jodda-ia', 'arquivo': 'cupom-jodda-ia-codigo-marketfacil30', 'nome': 'Jodda.ia', 'logo': 'jodda-ia.svg',
      'codigo': 'MARKETFACIL30', 'fundo': '#100F3D', 'fundo2': '#302DB8'},
-    {'slug': 'joompro', 'arquivo': 'cupom-joompro-indicacao-marketfacil', 'nome': 'JoomPro', 'logo': 'joompro.svg',
-     'codigo': '', 'rotulo': 'Link de<br>parceria', 'fundo': '#0F172A', 'fundo2': '#26345A'},
+    # JoomPro: cupom MARKETFACIL10 na primeira compra (Lucas, 10/12/2026). A capa antiga
+    # (cupom-joompro-indicacao-marketfacil, sem código) fica no git e na biblioteca de mídia.
+    {'slug': 'joompro', 'arquivo': 'cupom-joompro-codigo-marketfacil10', 'nome': 'JoomPro', 'logo': 'joompro.svg',
+     'codigo': 'MARKETFACIL10', 'fundo': '#0F172A', 'fundo2': '#26345A'},
+    # Bling e Olist Envios (10/12/2026): código MARKETFACIL, sem benefício confirmado; a arte só mostra o código.
+    {'slug': 'bling', 'arquivo': 'cupom-bling-codigo-marketfacil', 'nome': 'Bling', 'logo': 'bling.svg',
+     'codigo': 'MARKETFACIL', 'fundo': '#002726', 'fundo2': '#0E5A55'},
+    {'slug': 'olist-envios', 'arquivo': 'cupom-olist-envios-codigo-marketfacil', 'nome': 'Olist Envios', 'logo': 'olist.svg',
+     'codigo': 'MARKETFACIL', 'rotulo': 'Cupom<br>de frete', 'fundo': '#062A8C', 'fundo2': '#1565F0'},
     {'slug': 'contabilidade-para-mercado-livre', 'arquivo': 'cupom-soraia-zogbi-contabilidade-para-mercado-livre',
      'nome': 'Soraia Zogbi', 'logo': 'soraia-zogbi-contabilidade.png', 'codigo': '',
      'rotulo': 'Contabilidade<br>para Mercado Livre', 'fundo': '#14120C', 'fundo2': '#3D3420'},
@@ -89,7 +96,8 @@ def main():
         b = pw.chromium.launch(headless=True, executable_path=CHROME)
         try:
             page = b.new_page(device_scale_factor=1)
-            for p in PARCEIROS:
+            so = set(sys.argv[1:])
+            for p in [x for x in PARCEIROS if not so or x['slug'] in so]:
                 for w, h in [(1200, 630), (600, 600)]:
                     page.set_viewport_size({'width': w, 'height': h})
                     page.set_content(doc(p, w, h))

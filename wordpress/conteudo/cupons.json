@@ -82,7 +82,7 @@
         },
         {
           "p": "A JoomPulse é confiável?",
-          "r": "A Marketfacil indica a JoomPulse e conferiu o link de parceria e a página de destino em 09/12/2026. Para tirar a dúvida sem risco, use o teste grátis, que não pede cartão de crédito, antes de assinar."
+          "r": "Sim. A JoomPulse é do Joom Group, tem CNPJ no Brasil e reputação Ótima no Reclame Aqui (nota 8,13 de 01/06 a 30/11/2026, lida em 09/12/2026). Os prós, os contras e o preço estão na <a href=\"https://marketfacil.com.br/analises/joompulse-e-confiavel/\">análise: a JoomPulse é confiável?</a>"
         },
         {
           "p": "A JoomPulse vale a pena para quem está começando?",
@@ -220,7 +220,14 @@
           "w": 1200,
           "h": 675
         }
-      ]
+      ],
+      "mf_vantagem": {
+        "itens": [
+          "Código exclusivo da Marketfacil: <code>MARKETFACIL40</code>, para usar na assinatura de um plano da JoomPulse.",
+          "Dá para testar antes: em 09/12/2026, a JoomPulse oferecia teste grátis sem cartão de crédito.",
+          "O botão desta página já leva a indicação da Marketfacil. Confira o desconto na tela de pagamento antes de assinar."
+        ]
+      }
     },
     "post_type": "cupom"
   },
@@ -228,30 +235,30 @@
     "slug": "joompro",
     "title": "Cupom de desconto JoomPro",
     "menu_order": 2,
-    "capa": "joompro-1200x630.webp",
+    "capa": "cupom-joompro-codigo-marketfacil10.webp",
     "card": "joompro-600x600.webp",
     "meta": {
       "mf_parceiro": "JoomPro",
-      "mf_codigo": "",
+      "mf_codigo": "MARKETFACIL10",
       "mf_codigo_status": "confirmado",
-      "mf_conferido_em": "2026-12-09",
+      "mf_conferido_em": "2026-12-10",
       "mf_link": "https://joom.pro/pt-br?utm_source=MarketFacil&utm_medium=socialmedia&utm_campaign=ambassador",
       "mf_link_rotulo": "Ir para a JoomPro",
       "mf_site": "https://joom.pro/pt-br",
       "mf_tipo": "sistema",
       "mf_categoria": "Importação da China para empresas",
-      "mf_h1": "Cupom JoomPro: tem código para a primeira compra?",
-      "mf_titulo_seo": "Cupom JoomPro {mes} {ano}: tem código?",
-      "mf_meta_desc": "Cupom JoomPro: hoje a indicação da Marketfacil vale pelo link de parceria, sem código. Veja como pedir a cotação, se a JoomPro é confiável e se vale a pena importar.",
-      "mf_resposta": "No momento, a Marketfacil não tem um código de cupom confirmado para a JoomPro: a indicação vale pelo link de parceria. A JoomPro faz importação da China para empresas, com cotação em reais, impostos e frete inclusos e entrega no seu estoque, segundo o site dela. Conferimos o link e a página em 09/12/2026.",
+      "mf_h1": "Cupom MARKETFACIL10: 10% na primeira compra na JoomPro",
+      "mf_titulo_seo": "Cupom JoomPro {mes} {ano}: 10% na primeira compra",
+      "mf_meta_desc": "Cupom JoomPro MARKETFACIL10: 10% de desconto na primeira compra (primeira importação). Veja como usar o código, pedir a cotação e se a JoomPro vale a pena.",
+      "mf_resposta": "O cupom da JoomPro pela Marketfacil é <strong>MARKETFACIL10</strong>: 10% de desconto na primeira compra (a primeira importação) na JoomPro. A JoomPro faz importação da China para empresas, com cotação em reais, impostos e frete inclusos e entrega no seu estoque, segundo o site dela. As regras do código são definidas pela JoomPro.",
       "mf_resumo": [
         [
           "Código",
-          "Nenhum confirmado no momento"
+          "<code>MARKETFACIL10</code>"
         ],
         [
-          "Como funciona a indicação",
-          "Pelo link de parceria da Marketfacil"
+          "Quando vale",
+          "Na primeira compra (primeira importação) na JoomPro"
         ],
         [
           "O que é",
@@ -266,25 +273,44 @@
           "Cotação em reais, com impostos e frete inclusos, segundo a JoomPro"
         ],
         [
+          "Desconto",
+          "10% na primeira compra (primeira importação), informado pela JoomPro à Marketfacil"
+        ],
+        [
           "Conferido em",
-          "09/12/2026: link de parceria e página de destino"
+          "10/12/2026: código e desconto informados pela JoomPro; página de destino conferida"
         ]
       ],
       "mf_passos": [
-        "Abra a JoomPro pelo botão \"Ir para a JoomPro\". O link já leva a indicação da Marketfacil.",
+        "Copie o código <code>MARKETFACIL10</code> no botão \"Copiar\".",
+        "Abra a JoomPro pelo botão \"Ir para a JoomPro\". O botão já leva a indicação da Marketfacil.",
         "Crie a conta da sua empresa.",
         "Busque o produto no catálogo ou fale com um especialista da JoomPro para pedir a cotação.",
+        "Na primeira compra, use o código <code>MARKETFACIL10</code> ao fechar o pedido. Se não achar onde colar o código, informe-o ao especialista da JoomPro antes de pagar.",
         "Confira a cotação em reais, com impostos e frete, antes de fechar. Para comparar com outras opções, use a <a href=\"/calculadoras/calculadora-de-importacao-simplificada/\">calculadora de importação da Marketfacil</a>."
       ],
       "mf_para_quem": [
+        "Quem vai fazer a primeira importação pela JoomPro e quer usar o cupom MARKETFACIL10.",
         "Quem vende em marketplace e quer importar da China sem montar a operação sozinho.",
         "Quem quer a cotação já com impostos e frete, em reais, para calcular a margem antes de comprar.",
         "Quem quer receber a mercadoria no próprio estoque."
       ],
       "mf_faq": [
         {
-          "p": "Tem cupom de desconto da JoomPro?",
-          "r": "Hoje a Marketfacil não tem um código confirmado para a JoomPro. A indicação vale pelo link de parceria. Quando houver um código confirmado, ele aparece no topo desta página."
+          "p": "Qual é o cupom da JoomPro?",
+          "r": "O cupom da Marketfacil para a JoomPro é MARKETFACIL10: 10% de desconto na primeira compra (primeira importação)."
+        },
+        {
+          "p": "Tem cupom JoomPro para a primeira compra?",
+          "r": "Sim: MARKETFACIL10, com 10% de desconto na sua primeira importação pela JoomPro. As regras são definidas pela JoomPro; confira o desconto na cotação antes de fechar."
+        },
+        {
+          "p": "Quanto de desconto o MARKETFACIL10 dá?",
+          "r": "10% de desconto na primeira compra (a primeira importação) na JoomPro. O valor em reais depende da cotação do pedido: confira o desconto nela antes de fechar."
+        },
+        {
+          "p": "O MARKETFACIL10 vale nas compras seguintes?",
+          "r": "A Marketfacil divulga o MARKETFACIL10 para a primeira compra. Para as compras seguintes, confira as condições com a JoomPro."
         },
         {
           "p": "O que a JoomPro faz?",
@@ -299,12 +325,8 @@
           "r": "Peça a cotação na JoomPro e compare o custo final com o preço de venda no marketplace. A <a href=\"/calculadoras/calculadora-de-importacao-simplificada/\">calculadora de importação</a> e as calculadoras de preço do <a href=\"/calculadoras/calculadora-de-precos-mercado-livre/\">Mercado Livre</a> e da <a href=\"/calculadoras/calculadora-de-precos-shopee/\">Shopee</a> da Marketfacil ajudam nessa conta."
         },
         {
-          "p": "Tem cupom JoomPro para a primeira compra?",
-          "r": "Hoje não há código pela Marketfacil: a indicação vale pelo link de parceria. Outros sites divulgam códigos próprios; se usar algum, confira as regras com a JoomPro antes de fechar o pedido."
-        },
-        {
           "p": "A JoomPro é confiável?",
-          "r": "A Marketfacil indica a JoomPro e conferiu o link de parceria e a página de destino em 09/12/2026. Antes de um pedido grande, peça a cotação e confira o prazo, o frete e os impostos incluídos."
+          "r": "A Marketfacil indica a JoomPro e conferiu a indicação e a página de destino em 10/12/2026. Antes de um pedido grande, peça a cotação e confira o prazo, o frete e os impostos incluídos."
         },
         {
           "p": "Vale a pena importar pela JoomPro?",
@@ -314,133 +336,151 @@
       "mf_historico": [
         {
           "data": "2026-12-09",
-          "texto": "Página publicada. Indicação pelo link de parceria, sem código confirmado."
+          "texto": "Página publicada como indicação da Marketfacil, sem código."
+        },
+        {
+          "data": "2026-12-10",
+          "texto": "Entrou o cupom MARKETFACIL10, com 10% de desconto na primeira compra na JoomPro (informado pela JoomPro à Marketfacil)."
         }
       ],
       "mf_sameas": [],
       "mf_slugs_antigos": [],
       "mf_imagens": [
         {
-          "id": 2891,
+          "id": 2904,
           "secao": "passos",
-          "alt": "como usar cupom joompro: Link de parceria Marketfacil. Como funciona a indicação. JoomPro.",
-          "legenda": "Como funciona a indicação — Link de parceria Marketfacil. Resumo visual das informações publicadas pela Marketfacil.",
-          "arquivo": "como-usar-cupom-joompro-link-de-parceria-marketfacil-v3.webp",
+          "alt": "como usar cupom joompro: MARKETFACIL10. Como usar o cupom. JoomPro.",
+          "legenda": "Como usar o cupom — MARKETFACIL10. Resumo visual das informações publicadas pela Marketfacil.",
+          "arquivo": "como-usar-cupom-joompro-marketfacil10.webp",
           "mensal": false,
           "w": 1200,
           "h": 1500
         },
         {
-          "id": 2892,
+          "id": 2905,
           "secao": "lead",
-          "alt": "o que joompro faz cupom: Link de parceria Marketfacil. O que a JoomPro faz. JoomPro.",
-          "legenda": "O que a JoomPro faz — Link de parceria Marketfacil. Resumo visual das informações publicadas pela Marketfacil.",
-          "arquivo": "o-que-joompro-faz-cupom-link-de-parceria-marketfacil-v3.webp",
+          "alt": "o que joompro faz cupom: MARKETFACIL10. O que a JoomPro faz. JoomPro.",
+          "legenda": "O que a JoomPro faz — MARKETFACIL10. Resumo visual das informações publicadas pela Marketfacil.",
+          "arquivo": "o-que-joompro-faz-cupom-marketfacil10.webp",
           "mensal": false,
           "w": 1200,
           "h": 1500
         },
         {
-          "id": 2893,
+          "id": 2906,
           "secao": "para_quem",
-          "alt": "para quem serve joompro cupom: Link de parceria Marketfacil. Para quem serve. JoomPro.",
-          "legenda": "Para quem serve — Link de parceria Marketfacil. Resumo visual das informações publicadas pela Marketfacil.",
-          "arquivo": "para-quem-serve-joompro-cupom-link-de-parceria-marketfacil-v3.webp",
+          "alt": "para quem serve joompro cupom: MARKETFACIL10. Para quem serve. JoomPro.",
+          "legenda": "Para quem serve — MARKETFACIL10. Resumo visual das informações publicadas pela Marketfacil.",
+          "arquivo": "para-quem-serve-joompro-cupom-marketfacil10.webp",
           "mensal": false,
           "w": 1200,
           "h": 1200
         },
         {
-          "id": 2894,
+          "id": 2907,
           "secao": "faq",
-          "alt": "cupom de desconto joompro: Link de parceria Marketfacil. Perguntas rápidas. JoomPro.",
-          "legenda": "Perguntas rápidas — Link de parceria Marketfacil. Resumo visual das informações publicadas pela Marketfacil.",
-          "arquivo": "cupom-de-desconto-joompro-link-de-parceria-marketfacil-v3.webp",
+          "alt": "cupom de desconto joompro: MARKETFACIL10. Perguntas rápidas. JoomPro.",
+          "legenda": "Perguntas rápidas — MARKETFACIL10. Resumo visual das informações publicadas pela Marketfacil.",
+          "arquivo": "cupom-de-desconto-joompro-marketfacil10.webp",
           "mensal": false,
           "w": 1200,
           "h": 1500
         },
         {
-          "id": 2895,
+          "id": 2908,
           "secao": "resumo",
-          "alt": "cupom joompro: Link de parceria Marketfacil. Resumo da indicação. JoomPro.",
-          "legenda": "Resumo da indicação — Link de parceria Marketfacil. Resumo visual das informações publicadas pela Marketfacil.",
-          "arquivo": "cupom-joompro-link-de-parceria-marketfacil-v3.webp",
+          "alt": "cupom joompro: MARKETFACIL10. Resumo do cupom. JoomPro.",
+          "legenda": "Resumo do cupom — MARKETFACIL10. Resumo visual das informações publicadas pela Marketfacil.",
+          "arquivo": "cupom-joompro-marketfacil10.webp",
           "mensal": false,
           "w": 1200,
           "h": 1500
         },
         {
-          "id": 2896,
+          "id": 2909,
           "secao": "galeria",
-          "alt": "joompro cupom: Link de parceria Marketfacil. Sem código confirmado. JoomPro.",
-          "legenda": "Sem código confirmado — Link de parceria Marketfacil. A Marketfacil indica pelo link de parceria. Não há código confirmado para divulgar nesta página.",
-          "arquivo": "joompro-cupom-link-de-parceria-marketfacil-v3.webp",
+          "alt": "joompro cupom: MARKETFACIL10. Cupom da primeira compra. JoomPro.",
+          "legenda": "Cupom da primeira compra — MARKETFACIL10. MARKETFACIL10 é o cupom da Marketfacil para a primeira importação pela JoomPro.",
+          "arquivo": "joompro-cupom-marketfacil10.webp",
           "mensal": false,
           "w": 1200,
           "h": 675
         },
         {
-          "id": 2897,
+          "id": 2910,
           "secao": "galeria",
-          "alt": "cupom joompro primeira compra: Link de parceria Marketfacil. Primeira compra: use o link. JoomPro.",
-          "legenda": "Primeira compra: use o link — Link de parceria Marketfacil. A página não confirma um cupom para a primeira compra. Confira as condições diretamente com a JoomPro.",
-          "arquivo": "cupom-joompro-primeira-compra-link-de-parceria-marketfacil-v3.webp",
+          "alt": "cupom joompro primeira compra: MARKETFACIL10. Primeira compra: MARKETFACIL10. JoomPro.",
+          "legenda": "Primeira compra: MARKETFACIL10 — MARKETFACIL10. Use o código na primeira importação. O benefício e as regras são definidos pela JoomPro.",
+          "arquivo": "cupom-joompro-primeira-compra-marketfacil10.webp",
           "mensal": false,
           "w": 1200,
           "h": 1200
         },
         {
-          "id": 2898,
+          "id": 2911,
           "secao": "galeria",
-          "alt": "joompro importação: Link de parceria Marketfacil. Da China para empresas. JoomPro.",
-          "legenda": "Da China para empresas — Link de parceria Marketfacil. A JoomPro oferece cotação em reais, com impostos e frete inclusos, segundo o site.",
-          "arquivo": "joompro-importacao-link-de-parceria-marketfacil-v3.webp",
+          "alt": "joompro importação: MARKETFACIL10. Da China para empresas. JoomPro.",
+          "legenda": "Da China para empresas — MARKETFACIL10. A JoomPro oferece cotação em reais, com impostos e frete inclusos, segundo o site.",
+          "arquivo": "joompro-importacao-marketfacil10.webp",
           "mensal": false,
           "w": 1200,
           "h": 675
         },
         {
-          "id": 2899,
+          "id": 2912,
           "secao": "galeria",
-          "alt": "joompro vale a pena: Link de parceria Marketfacil. A margem decide. JoomPro.",
-          "legenda": "A margem decide — Link de parceria Marketfacil. Compare a cotação final com seu preço de venda usando as calculadoras da Marketfacil.",
-          "arquivo": "joompro-vale-a-pena-link-de-parceria-marketfacil-v3.webp",
+          "alt": "joompro vale a pena: MARKETFACIL10. A margem decide. JoomPro.",
+          "legenda": "A margem decide — MARKETFACIL10. Compare a cotação final com seu preço de venda usando as calculadoras da Marketfacil.",
+          "arquivo": "joompro-vale-a-pena-marketfacil10.webp",
           "mensal": false,
           "w": 1200,
           "h": 1200
         },
         {
-          "id": 2900,
+          "id": 2913,
           "secao": "galeria",
-          "alt": "cupom joom pro: Link de parceria Marketfacil. Indicação pelo link. JoomPro.",
-          "legenda": "Indicação pelo link — Link de parceria Marketfacil. Abra a JoomPro pela página da Marketfacil; a indicação segue no link de parceria.",
-          "arquivo": "cupom-joom-pro-link-de-parceria-marketfacil-v3.webp",
+          "alt": "cupom joom pro: MARKETFACIL10. Cupom MARKETFACIL10. JoomPro.",
+          "legenda": "Cupom MARKETFACIL10 — MARKETFACIL10. Acesse a JoomPro pela Marketfacil e use MARKETFACIL10 na primeira compra.",
+          "arquivo": "cupom-joom-pro-marketfacil10.webp",
           "mensal": false,
           "w": 1200,
           "h": 675
         },
         {
-          "id": 2901,
+          "id": 2914,
           "secao": "galeria",
-          "alt": "joompro é confiável: Link de parceria Marketfacil. Antes de um pedido grande. JoomPro.",
-          "legenda": "Antes de um pedido grande — Link de parceria Marketfacil. Peça a cotação e confira prazo, frete e impostos incluídos antes de fechar.",
-          "arquivo": "joompro-e-confiavel-link-de-parceria-marketfacil-v3.webp",
+          "alt": "joompro é confiável: MARKETFACIL10. Antes de um pedido grande. JoomPro.",
+          "legenda": "Antes de um pedido grande — MARKETFACIL10. Peça a cotação e confira prazo, frete e impostos incluídos antes de fechar.",
+          "arquivo": "joompro-e-confiavel-marketfacil10.webp",
           "mensal": false,
           "w": 1200,
           "h": 1200
         },
         {
-          "id": 2902,
+          "id": 2915,
           "secao": "galeria",
-          "alt": "cupom joompro como aplicar: Link de parceria Marketfacil. Use o link da Marketfacil. JoomPro.",
-          "legenda": "Use o link da Marketfacil — Link de parceria Marketfacil. Abra o link de parceria e crie a conta da empresa; sem código confirmado.",
-          "arquivo": "cupom-joompro-como-aplicar-link-de-parceria-marketfacil-v3.webp",
+          "alt": "cupom joompro como aplicar: MARKETFACIL10. Acesse pela Marketfacil. JoomPro.",
+          "legenda": "Acesse pela Marketfacil — MARKETFACIL10. Na primeira compra pela JoomPro; confira a cotação antes de fechar.",
+          "arquivo": "cupom-joompro-como-aplicar-marketfacil10.webp",
           "mensal": true,
           "w": 1200,
           "h": 675
         }
-      ]
+      ],
+      "mf_beneficio": "10% de desconto na primeira compra (primeira importação) na JoomPro",
+      "mf_nao_serve": [
+        "Você já comprou pela JoomPro: o MARKETFACIL10 é para a primeira compra.",
+        "Você compra como pessoa física: o site da JoomPro apresenta o serviço como importação para empresas."
+      ],
+      "mf_conferido_fonte": "parceiro",
+      "mf_vantagem": {
+        "titulo": "Por que usar o cupom da Marketfacil",
+        "itens": [
+          "Código exclusivo da Marketfacil: 10% de desconto na primeira compra (primeira importação) na JoomPro.",
+          "O valor de uma importação depende da cotação, então a economia em reais aparece nela: são 10% do pedido. Confira o desconto na cotação antes de fechar.",
+          "Junto com o código, o botão desta página já leva a indicação da Marketfacil."
+        ]
+      }
     },
     "post_type": "cupom"
   },
@@ -662,7 +702,14 @@
           "w": 1200,
           "h": 675
         }
-      ]
+      ],
+      "mf_vantagem": {
+        "itens": [
+          "Código exclusivo da Marketfacil: <code>MARKETFACIL</code>, para usar na assinatura da Letzee.",
+          "Dá para testar antes: em 09/12/2026, a Letzee oferecia 15 dias grátis, sem cartão de crédito.",
+          "Confira o valor final na tela de pagamento antes de assinar."
+        ]
+      }
     },
     "post_type": "cupom"
   },
@@ -676,18 +723,26 @@
       "mf_parceiro": "Jodda.ia",
       "mf_codigo": "MARKETFACIL30",
       "mf_codigo_status": "confirmado",
-      "mf_conferido_em": "2026-12-09",
+      "mf_conferido_em": "2026-12-10",
       "mf_link": "https://joddaia.com.br/?ref=marketfacil30",
       "mf_link_rotulo": "Ir para a Jodda.ia",
       "mf_site": "https://joddaia.com.br/",
       "mf_tipo": "sistema",
       "mf_categoria": "Lucro por pedido em vários marketplaces",
-      "mf_meta_desc": "Cupom Jodda (Jodda.ia): MARKETFACIL30. Veja como aplicar o código, quanto custam os planos e como a Jodda.ia mostra o lucro de cada pedido no Mercado Livre e na Shopee.",
-      "mf_resposta": "O cupom da Jodda (Jodda.ia) pela Marketfacil é <strong>MARKETFACIL30</strong>. A Jodda.ia calcula o lucro de cada pedido no Mercado Livre, na Shopee, na Amazon, no Magalu, no TikTok Shop e na Shein, descontando comissão, frete, Ads, tributos e custo do produto. O desconto do código é definido pela Jodda.ia.",
+      "mf_meta_desc": "Cupom Jodda.ia MARKETFACIL30: 30% de desconto por 3 meses na assinatura, já preenchido pelo botão da Marketfacil. Veja a conta em reais e como usar.",
+      "mf_resposta": "O cupom da Jodda.ia pela Marketfacil é <strong>MARKETFACIL30</strong>: 30% de desconto por 3 meses na assinatura. Pelo botão da Marketfacil, o cupom já vai preenchido no pagamento; sem ele, digite MARKETFACIL30 no campo de cupom. A Jodda.ia calcula o lucro de cada pedido no Mercado Livre, na Shopee, na Amazon, no Magalu, no TikTok Shop e na Shein, descontando comissão, frete, Ads, tributos e custo do produto.",
       "mf_resumo": [
         [
           "Código",
           "<code>MARKETFACIL30</code>"
+        ],
+        [
+          "Desconto",
+          "30% por 3 meses na assinatura"
+        ],
+        [
+          "Como usar",
+          "Pelo botão da Marketfacil o cupom já vem preenchido no pagamento; sem ele, digite MARKETFACIL30"
         ],
         [
           "O que é",
@@ -703,18 +758,18 @@
         ],
         [
           "Planos",
-          "Pelo volume de pedidos do mês. Em 09/12/2026, o Starter (até 500 pedidos por mês) aparecia por R$ 97,90 por mês"
+          "Pelo volume de pedidos do mês. Em 10/12/2026, o Starter (até 500 pedidos por mês) aparecia por R$ 97,90 por mês. Não há teste gratuito, segundo a Jodda.ia"
         ],
         [
           "Conferido em",
-          "09/12/2026: link de parceria e página de destino"
+          "10/12/2026: condições no painel de afiliado da Jodda e preços na página de planos"
         ]
       ],
       "mf_passos": [
-        "Copie o código <code>MARKETFACIL30</code> no botão \"Copiar\".",
-        "Abra a Jodda.ia pelo botão \"Ir para a Jodda.ia\". O link já leva a indicação da Marketfacil.",
+        "Abra a Jodda.ia pelo botão \"Ir para a Jodda.ia\". O cupom <code>MARKETFACIL30</code> já vai preenchido no pagamento.",
         "Escolha o plano pelo volume de pedidos que você tem por mês.",
-        "Na assinatura, cole o código no campo de cupom e confira o valor antes de pagar.",
+        "No pagamento, confira se o <code>MARKETFACIL30</code> está aplicado. Se não estiver, digite o código no campo de cupom.",
+        "Confira o valor com os 30% de desconto antes de pagar.",
         "Conecte seus marketplaces direto ou pelo seu ERP."
       ],
       "mf_para_quem": [
@@ -726,11 +781,15 @@
       "mf_faq": [
         {
           "p": "Qual é o cupom da Jodda.ia?",
-          "r": "O cupom da Marketfacil para a Jodda.ia é MARKETFACIL30. Conferimos o link de parceria e a página da Jodda.ia em 09/12/2026."
+          "r": "O cupom da Marketfacil para a Jodda.ia é MARKETFACIL30, com 30% de desconto por 3 meses na assinatura. Conferimos as condições no painel de afiliado da Jodda em 10/12/2026."
         },
         {
           "p": "Quanto de desconto o MARKETFACIL30 dá?",
-          "r": "O desconto é definido pela Jodda.ia. Confira o valor final na tela de pagamento antes de assinar."
+          "r": "30% por 3 meses na assinatura. No plano Starter, que aparecia por R$ 97,90 por mês em 10/12/2026, são R$ 68,53 por mês nos 3 primeiros meses: R$ 88,11 a menos no total."
+        },
+        {
+          "p": "Preciso digitar o cupom MARKETFACIL30?",
+          "r": "Pelo botão da Marketfacil, o cupom já vai preenchido no pagamento. Se você entrar na Jodda.ia por outro caminho, digite MARKETFACIL30 no campo de cupom."
         },
         {
           "p": "A Jodda.ia funciona com o meu ERP?",
@@ -746,7 +805,7 @@
         },
         {
           "p": "Quanto custam os planos da Jodda.ia?",
-          "r": "O preço vai pelo volume de pedidos do mês. Em 09/12/2026, o plano Starter, para até 500 pedidos por mês, aparecia por R$ 97,90 por mês."
+          "r": "O preço vai pelo volume de pedidos do mês. Em 10/12/2026, o plano Starter, para até 500 pedidos por mês, aparecia por R$ 97,90 por mês, e a página de planos dizia que não há teste gratuito. Com o MARKETFACIL30, os 3 primeiros meses saem com 30% de desconto."
         },
         {
           "p": "O que mostra o dashboard de vendas da Jodda.ia?",
@@ -756,13 +815,17 @@
       "mf_historico": [
         {
           "data": "2026-12-09",
-          "texto": "Página publicada com o cupom MARKETFACIL30, o mesmo da página de links da Marketfacil."
+          "texto": "Página publicada com o cupom MARKETFACIL30, o mesmo da página de indicações da Marketfacil."
+        },
+        {
+          "data": "2026-12-10",
+          "texto": "Condições do MARKETFACIL30 conferidas no painel de afiliado da Jodda: 30% de desconto por 3 meses na assinatura, já preenchido pelo botão da Marketfacil."
         }
       ],
       "mf_sameas": [],
       "mf_slugs_antigos": [],
-      "mf_titulo_seo": "Cupom Jodda.ia {mes} {ano}: MARKETFACIL30",
-      "mf_h1": "Cupom Jodda.ia: MARKETFACIL30",
+      "mf_titulo_seo": "Cupom Jodda.ia {mes} {ano}: 30% por 3 meses",
+      "mf_h1": "Cupom MARKETFACIL30: 30% por 3 meses na Jodda.ia",
       "mf_imagens": [
         {
           "id": 2787,
@@ -884,7 +947,23 @@
           "w": 1200,
           "h": 675
         }
-      ]
+      ],
+      "mf_conferido_fonte": "checagem",
+      "mf_beneficio": "30% de desconto por 3 meses na assinatura",
+      "mf_vantagem": {
+        "conta": {
+          "plano": "Starter, até 500 pedidos por mês",
+          "preco": 97.9,
+          "pct": 30,
+          "meses": 3,
+          "visto_em": "2026-12-10",
+          "fonte": "página de planos da Jodda.ia"
+        },
+        "itens": [
+          "Código exclusivo da Marketfacil: 30% de desconto por 3 meses na assinatura.",
+          "Pelo botão desta página, o cupom já vai preenchido no pagamento. Sem ele, digite <code>MARKETFACIL30</code>."
+        ]
+      }
     },
     "post_type": "cupom"
   },
@@ -907,7 +986,7 @@
       "mf_beneficio": "Planos mensais: 30 dias grátis mais 6 meses com 50% OFF. Planos anuais: 30 dias grátis mais 38% OFF no primeiro ano",
       "mf_h1": "Cupom Olist Tiny (Tiny ERP): 30 dias grátis + 6 meses com 50% OFF",
       "mf_titulo_seo": "Cupom Olist Tiny {mes} {ano}: 30 dias grátis + 50% OFF",
-      "mf_meta_desc": "Cupom Olist Tiny (antigo Tiny ERP): Marketfacil. Pelo link, 30 dias grátis e 6 meses com 50% OFF nos planos mensais. Veja como aplicar e as condições dos planos anuais.",
+      "mf_meta_desc": "Cupom Olist Tiny (antigo Tiny ERP): Marketfacil. 30 dias grátis e 6 meses com 50% OFF nos planos mensais. Veja como aplicar e as condições dos anuais.",
       "mf_resposta": "O cupom de desconto do Olist Tiny pela Marketfacil é <strong>Marketfacil</strong>, e o link de parceria já preenche o código no cadastro. Em 09/12/2026, a página da Olist aberta por esse link mostrava 30 dias grátis mais 6 meses com 50% OFF nos planos mensais, e 30 dias grátis mais 38% OFF no primeiro ano nos planos anuais. Preços e regras são definidos pela Olist.",
       "mf_resumo": [
         [
@@ -957,7 +1036,7 @@
         },
         {
           "p": "Preciso de certificado digital para emitir nota pelo ERP?",
-          "r": "Para emitir nota fiscal eletrônica da empresa, sim. Veja a <a href=\"/cupons/saiber-id/\">página do certificado digital da Saiber ID</a>."
+          "r": "Para emitir nota fiscal eletrônica da empresa, sim. Veja a <a href=\"/parceiros/certificado-digital-para-mercado-livre/\">página do certificado digital da Saiber ID</a>."
         },
         {
           "p": "Quanto custam os planos do Olist Tiny?",
@@ -1101,7 +1180,14 @@
           "w": 1200,
           "h": 675
         }
-      ]
+      ],
+      "mf_vantagem": {
+        "itens": [
+          "Código exclusivo da Marketfacil: <code>Marketfacil</code>. O botão desta página já preenche o código no cadastro.",
+          "Dá para testar antes: em 10/12/2026, a página da Olist oferecia 30 dias grátis no ERP.",
+          "Confira as condições do plano na tela de contratação antes de assinar."
+        ]
+      }
     },
     "post_type": "cupom"
   },
@@ -1123,7 +1209,7 @@
       "mf_categoria": "Contabilidade",
       "mf_h1": "Contabilidade para quem vende no Mercado Livre e na Shopee: Soraia Zogbi",
       "mf_titulo_seo": "Contabilidade para Mercado Livre e Shopee: Soraia Zogbi",
-      "mf_meta_desc": "Procura contabilidade para vender no Mercado Livre ou na Shopee? A Marketfacil indica a Soraia Zogbi, a contabilidade que a própria Marketfacil usa. Veja para quem serve e como pedir proposta.",
+      "mf_meta_desc": "Contabilidade para vender no Mercado Livre e na Shopee: a Marketfacil indica a Soraia Zogbi, a contabilidade que ela mesma usa. Veja como pedir proposta.",
       "mf_resposta": "Se você procura contador para vender no Mercado Livre, na Shopee ou em outro marketplace, a Marketfacil indica a Soraia Zogbi Contabilidade, que é a contabilidade da própria Marketfacil. O contato é pelo WhatsApp, com uma mensagem pronta dizendo que você veio pela indicação. Não há cupom.",
       "mf_resumo": [
         [
@@ -1290,7 +1376,7 @@
       "mf_categoria": "Certificado digital",
       "mf_h1": "Certificado digital para vender no Mercado Livre: e-CNPJ A1 pela Saiber ID",
       "mf_titulo_seo": "Certificado digital para Mercado Livre: e-CNPJ A1 por R$ 75",
-      "mf_meta_desc": "Certificado digital para vender no Mercado Livre: pelo link da Marketfacil, a Saiber ID mostrava e-CNPJ A1 de 12 meses por R$ 75 no PIX, com emissão online. Veja qual certificado você precisa.",
+      "mf_meta_desc": "Certificado digital para vender no Mercado Livre: pela Marketfacil, a Saiber ID mostrava e-CNPJ A1 de 12 meses por R$ 75 no PIX. Veja qual você precisa.",
       "mf_resposta": "Para emitir nota fiscal eletrônica e acessar serviços do governo com o CNPJ, quem vende em marketplace precisa de certificado digital. A Marketfacil indica a Saiber ID: em 09/12/2026, a página aberta pelo link da Marketfacil mostrava o e-CNPJ A1 de 12 meses por R$ 75,00 no PIX (de R$ 200,00), com emissão 100% online. Não precisa de cupom: o preço vem pelo link.",
       "mf_resumo": [
         [
@@ -1467,7 +1553,7 @@
       "mf_categoria": "Registro de fotos",
       "mf_h1": "Registro de fotos e vídeos de anúncio do Mercado Livre: Avctoris",
       "mf_titulo_seo": "Registro de fotos no Mercado Livre: Avctoris por R$ 24,97",
-      "mf_meta_desc": "Como registrar as fotos e os vídeos dos seus anúncios do Mercado Livre e da Shopee: a Marketfacil indica a Avctoris, registro de direito autoral online a partir de R$ 24,97, pagamento único.",
+      "mf_meta_desc": "Registro de fotos e vídeos de anúncios do Mercado Livre e da Shopee: a Marketfacil indica a Avctoris, a partir de R$ 24,97 em pagamento único.",
       "mf_resposta": "Para ter prova de que as fotos e os vídeos dos seus anúncios são seus, a Marketfacil indica a Avctoris, que faz registro de direito autoral 100% online. Segundo o site, o registro sai em menos de 6 minutos, vale como prova de autoria em mais de 180 países e é pago uma vez, sem mensalidade. Não há cupom: a indicação é pelo link.",
       "mf_resumo": [
         [
@@ -1648,7 +1734,7 @@
       "mf_categoria": "Advogado",
       "mf_h1": "Advogado para vendedor do Mercado Livre e de marketplace: Dr. Carlos César",
       "mf_titulo_seo": "Advogado para vendedor do Mercado Livre: Dr. Carlos César",
-      "mf_meta_desc": "Precisa de advogado para vender no Mercado Livre ou na Shopee? A Marketfacil indica o Dr. Carlos César, da CCS Advocacia Digital, para vendedores de marketplace. Veja como pedir atendimento.",
+      "mf_meta_desc": "Advogado para vender no Mercado Livre ou na Shopee: a Marketfacil indica o Dr. Carlos César, da CCS Advocacia Digital. Veja como pedir atendimento.",
       "mf_resposta": "Se você vende em marketplace e precisa de advogado, a Marketfacil indica o Dr. Carlos César, da CCS Advocacia Digital. O contato é por um formulário que envia sua mensagem pelo WhatsApp. Não há cupom: é uma indicação.",
       "mf_resumo": [
         [
@@ -1699,7 +1785,7 @@
         },
         {
           "p": "Como protejo as fotos dos meus anúncios?",
-          "r": "Um caminho é registrar o direito autoral das fotos e dos vídeos. Veja a <a href=\"/cupons/avctoris/\">página da Avctoris</a>."
+          "r": "Um caminho é registrar o direito autoral das fotos e dos vídeos. Veja a <a href=\"/parceiros/registro-de-fotos-mercado-livre/\">página da Avctoris</a>."
         }
       ],
       "mf_historico": [

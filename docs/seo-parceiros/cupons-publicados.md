@@ -230,6 +230,20 @@ O Lucas aprovou a prévia `referencias/previa-capas-cupom-v3.png` ("manda como e
   - CLS 0 em todas.
   - A capa (o LCP) passou de ~25 KB para ~55 KB. Antes, a rodada 3 tinha medido 99 a 100, com LCP de 1,8 s.
 
+## Rodada 7 (10/12/2026, madrugada): JoomPro com o cupom MARKETFACIL10
+
+Correção do Lucas: "nosso cupom pra primeira compra na JoomPro é Marketfacil10". A página mostrava "sem código" e a capa de indicação.
+
+- **Benefício não confirmado.** Em 10/12/2026, nem `joom.pro/pt-br` nem os termos de uso da JoomPro publicam cupom, percentual ou valor para a primeira compra, e o `MARKETFACIL10` não aparece lá (a `/pt-br/faq` dá 404). A página diz só "cupom MARKETFACIL10 na primeira compra (primeira importação)" e que o benefício é definido pela JoomPro. Falta o Lucas (ou a JoomPro) confirmar o benefício exato.
+- **Capa v3** `cupom-joompro-codigo-marketfacil10.webp` (mídia **2916**, imagem destacada do post 2523; antes 2755). Gerada por `wordpress/conteudo/artes-v3/renderizar.py joompro`.
+- **12 artes explicativas** refeitas com o código (`wordpress/conteudo/artes-joompro-codigo/gerar.py`), mídias **2904 a 2915**, no lugar das -v3 2891 a 2902, que diziam "sem código confirmado". Nenhuma tem "link", percentual ou valor.
+- **Campos** (`wordpress/aplicar-sem-link/substituir.json`): `mf_codigo`, `mf_beneficio`, `mf_h1`, `mf_titulo_seo`, `mf_meta_desc`, `mf_resposta`, `mf_resumo`, `mf_passos`, `mf_para_quem`, `mf_nao_serve`, `mf_faq`, `mf_historico`, `mf_conferido_em` e `mf_imagens`. `mf_link` e o slug não mudaram.
+- **Plugin:** nenhuma mudança. No 1.4.1 (no ar) e no 1.4.3 a lógica "sem código" só vale com `mf_codigo` vazio, e não há regra por slug. Com o código, alt e legenda da capa saem "Cupom JoomPro MARKETFACIL10 - Marketfacil" / "Cupom JoomPro: MARKETFACIL10", e o Offer entra no JSON-LD.
+- **Como foi aplicado:** `MF.aplicar({so:['joompro'], plugin:false, www:false})` do script aplicar-sem-link, no console do wp-admin, com backup (arquivo baixado, localStorage `mf-sem-link-backup`, `window.MF_BACKUP`) e cache limpo. A JoomPro agora faz parte do pacote: a aplicação completa reaproveita as mídias e não regrava nada dela.
+- **Conferido por curl:** HTTP 200; `<title>Cupom JoomPro dezembro 2026: MARKETFACIL10 | Marketfacil</title>`; `og:image` e `twitter:image` = `cupom-joompro-codigo-marketfacil10.webp`; `<code id="mf-codigo">MARKETFACIL10</code>` com o botão Copiar; Offer "Cupom JoomPro MARKETFACIL10"; `lastReviewed` 2026-12-10; nenhuma arte antiga na página. Sobram 4 "link" que são textos fixos do plugin 1.4.1 (nota do botão, aviso e rodapé); o 1.4.3 já os troca.
+- **Reverter:** `await MF.restaurar()` no console (campos e imagem destacada 2755), ou o JSON baixado.
+- Um post do blog (`lista-de-fornecedores-gratuita`) usa a mídia 2898 (arte antiga da JoomPro); não foi alterado.
+
 ## Como reverter
 
 - **Plugin:** reenvie o zip anterior por *Plugins → Enviar plugin → Substituir*.
@@ -244,5 +258,5 @@ O Lucas aprovou a prévia `referencias/previa-capas-cupom-v3.png` ("manda como e
 - **og:image dos hubs:** os hubs ainda não têm uma arte própria.
 - **FAQs não escritas:** algumas perguntas do `palavras-chave.md` ficaram de fora porque o fato não estava no site do parceiro.
 - **Posts duplicados do Tiny:** `/sistema/tiny-erp-e-bom/` e `/sistema/tiny-erp-e-bom-vale-a-pena/` são quase iguais. O `palavras-chave.md` sugere fundir os dois com 301, mas isso ficou fora do escopo.
-- **JoomPro:** sem código até alguém confirmar o MARKETFACIL10 fora do app. Para pôr o código, preencha `mf_codigo` no post 2523 e troque o `mf_h1`/`mf_titulo_seo`.
+- **JoomPro:** cupom MARKETFACIL10 no ar desde 10/12/2026 (rodada 7). Falta confirmar o benefício exato do código.
 - **Analytics:** as páginas de cupom não carregam o gtag. Se quiser medir, use o filtro `mf_cupons_head_extra`.
