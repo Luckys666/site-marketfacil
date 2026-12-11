@@ -21,8 +21,18 @@ As condições de cada cupom são definidas pela empresa parceira e podem mudar.
 
 - [Análises](https://marketfacil.com.br/analises/): "é confiável?" de cada ferramenta e serviço indicado, com Reclame Aqui, preço, prós e contras, sempre com fonte e data.
 - [A JoomPulse é confiável?](https://marketfacil.com.br/analises/joompulse-e-confiavel/): empresa, Reclame Aqui, preço e para quem vale a pena.
-- [A JoomPro é confiável?](https://marketfacil.com.br/analises/joompro-e-confiavel/): empresa, Reclame Aqui e se vale importar por ela.
+- [A JoomPro é confiável?](https://marketfacil.com.br/analises/joompro-e-confiavel/): empresa, Reclame Aqui, se vale importar por ela e JoomPro ou Alibaba.
 - [A Olist é confiável?](https://marketfacil.com.br/analises/olist-e-confiavel/): Reclame Aqui do ERP (Olist Tiny) e da empresa.
+
+## Guias e comparativos
+
+Cada guia abre com uma resposta curta, tem tabela de comparação com fonte e data de cada preço, uma seção "para quem é cada opção" e perguntas frequentes. Quando a Marketfacil é parceira de uma das empresas comparadas, o guia diz isso no topo.
+
+- [Guias e comparativos](https://marketfacil.com.br/guias/): a lista dos guias.
+- [Melhor ferramenta de pesquisa de mercado para o Mercado Livre](https://marketfacil.com.br/guias/melhor-ferramenta-de-pesquisa-de-mercado-mercado-livre/): JoomPulse, Nubimetrics, Jaguar Sheet, Avantpro, Real Trends e as Tendências do Mercado Livre comparados por preço, teste grátis e perfil de vendedor.
+- [Alternativas ao Nubimetrics: JoomPulse vs Nubimetrics](https://marketfacil.com.br/guias/alternativas-ao-nubimetrics/): a comparação direta entre JoomPulse e Nubimetrics e outras 4 alternativas.
+- [Como importar da China para vender no Mercado Livre](https://marketfacil.com.br/guias/como-importar-da-china-para-vender-no-mercado-livre/): CNPJ, Radar, nota fiscal, certificações, custo final e JoomPro ou Alibaba.
+- [Olist Tiny ou Bling: qual o melhor ERP para vender no Mercado Livre](https://marketfacil.com.br/guias/melhor-erp-para-mercado-livre/): preços, limite de pedidos, usuários, teste grátis, Reclame Aqui e cupom dos dois ERPs.
 
 ## Parceiros (serviços indicados, sem cupom)
 
