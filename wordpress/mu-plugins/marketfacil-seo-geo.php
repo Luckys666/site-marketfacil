@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name: Marketfacil SEO e GEO (lote 1)
- * Description: /llms.txt em pt-BR; H1 da home com texto e schema da home como CollectionPage com Organization (sem Article); página do curso IA Fácil em /cursos/ia-facil/ com Course, FAQPage e BreadcrumbList, no mesmo modelo de /cursos/ads-facil/.
- * Version: 1.0.0
+ * Plugin Name: Marketfacil SEO e GEO (lotes 1 e 2)
+ * Description: /llms.txt em pt-BR; H1 da home com texto e schema da home como CollectionPage com Organization (sem Article); página do curso IA Fácil em /cursos/ia-facil/ com Course, FAQPage e BreadcrumbList, no mesmo modelo de /cursos/ads-facil/. Lote 2: guias e comparativos em /guias/ (Article, ItemList, FAQPage, BreadcrumbList) e blocos que ligam cupons e análises a eles.
+ * Version: 1.1.0
  * Author: Marketfacil
  * Requires PHP: 7.4
  * License: Proprietário
@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit;
 if ( defined( 'MFSG_VERSION' ) ) {
 	return;
 }
-define( 'MFSG_VERSION', '1.0.0' );
+define( 'MFSG_VERSION', '1.1.0' );
 
 /* ------------------------------------------------------------------ */
 /* 1. /llms.txt                                                        */
@@ -514,3 +514,9 @@ function mfsg_conferir_preco_ia() {
 		do_action( 'litespeed_purge_url', home_url( '/cursos/ia-facil/' ) );
 	}
 }
+
+/* ------------------------------------------------------------------ */
+/* 4. Lote 2: guias e comparativos em /guias/                          */
+/* ------------------------------------------------------------------ */
+
+require_once __DIR__ . '/marketfacil-seo-geo/guias.php';
