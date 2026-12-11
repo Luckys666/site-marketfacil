@@ -149,9 +149,11 @@ foreach ( mfsg_guias() as $caminho => $fn ) {
 }
 $checar( count( array_unique( $titulos ) ) === 4, 'titles diferentes entre si' );
 
-/* Marcadores "a confirmar" aparecem onde não deu para conferir */
-$checar( false !== strpos( $saidas['melhor-ferramenta-de-pesquisa-de-mercado-mercado-livre.html'], 'mfsg-pend' ), 'pesquisa: marcador visível do que falta conferir' );
-$checar( false !== strpos( $saidas['alternativas-ao-nubimetrics.html'], 'mfsg-pend' ), 'nubimetrics: marcador visível do que falta conferir' );
+/* Nenhum marcador "a confirmar" pode ir ao ar */
+foreach ( $saidas as $n => $h ) {
+	$checar( false === strpos( $h, 'mfsg-pend' ) && false === stripos( $h, 'a confirmar' ), "$n: sem marcador \"a confirmar\"" );
+}
+$checar( false !== strpos( $saidas['alternativas-ao-nubimetrics.html'], 'reclameaqui.com.br/empresa/nubimetrics/' ), 'nubimetrics: Reclame Aqui com fonte' );
 
 /* 2. Hub /guias/ */
 $hub = new WP_Post(); $hub->ID = 9301; $hub->post_name = 'guias';
@@ -198,6 +200,7 @@ foreach ( $casos as $chave => $c ) {
 	$saidas[ 'ponte-' . $c[0] . '.html' ] = $depois;
 }
 $jp = $saidas['ponte-analise-joompro-e-confiavel.html'];
+$checar( false === strpos( $jp, 'mfsg-pend' ) && false === stripos( $jp, 'a confirmar' ), 'análise da JoomPro sem marcador "a confirmar"' );
 $checar( 1 === substr_count( $jp, '<h2>JoomPro ou Alibaba: qual é mais seguro para importar?</h2>' ), 'análise da JoomPro ganha a seção "JoomPro ou Alibaba?" uma vez' );
 $checar( 1 === substr_count( $jp, '<h1' ), 'análise da JoomPro continua com 1 H1' );
 $checar( 'sem marcador' === mfsg_aplicar_ponte( 'sem marcador', 'cupom/joompulse' ), 'sem o trecho marcado, a página sai igual' );

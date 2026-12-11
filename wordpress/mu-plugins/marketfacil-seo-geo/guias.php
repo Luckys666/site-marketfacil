@@ -11,7 +11,7 @@
  *
  * Regras do texto: sem a palavra "link" no que aparece; preço e recurso só com fonte e data;
  * o que não deu para conferir aparece com o marcador "a confirmar" (mfsg_g_pendente) e está
- * listado no PR.
+ * listado no PR. Nenhum marcador vai ao ar: o teste do lote 2 falha se houver um.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -37,7 +37,7 @@ function mfsg_g_int( $rotulo, $caminho ) {
 
 /** Marcador visível do que não deu para conferir. */
 function mfsg_g_pendente( $texto ) {
-	return '<mark class="mfsg-pend">[a confirmar: ' . esc_html( $texto ) . ']</mark>';
+	return '<mark class="mfsg-pend" style="background:#FFF4D9;color:#7A4F00">[a confirmar: ' . esc_html( $texto ) . ']</mark>';
 }
 
 /** Tabela de comparação. $cab: cabeçalhos; $linhas: a 1ª célula de cada linha vira o th da linha. */
@@ -72,8 +72,7 @@ function mfsg_g_cupom( $parceiro, $codigo, $beneficio, $caminho ) {
 
 /** CSS só destes guias (o resto vem da moldura do Marketfacil Cursos). */
 function mfsg_g_css() {
-	return '<style>.mfsg-pend{background:#FFF4D9;color:#7A4F00;padding:1px 6px;border-radius:6px;font-size:.92em}'
-		. '.mf-tab table{min-width:640px}.mf-tab td,.mf-tab th{padding-right:14px}.mf-tab tbody th{color:var(--tx)}'
+	return '<style>.mf-tab table{min-width:640px}.mf-tab td,.mf-tab th{padding-right:14px}.mf-tab tbody th{color:var(--tx)}'
 		. '.mfsg-perf{list-style:none;margin:0;padding:0;display:grid;gap:12px}.mfsg-perf li{margin:0;padding:16px 18px;background:var(--bx);border:1px solid var(--bd);border-radius:20px;box-shadow:var(--sh)}'
 		. '.mfsg-perf strong{display:block;font:800 17px/1.35 var(--ft);color:var(--acd)}.mfsg-perf span{display:block;margin-top:4px}'
 		. '.mfsg-src{font-size:14.5px;line-height:1.55;padding-left:20px}.mfsg-src li{margin:6px 0}</style>';
@@ -100,6 +99,7 @@ function mfsg_g_fontes_base() {
 		'joompulse'   => array( 'Site da JoomPulse (recursos e teste grátis)', 'https://joompulse.com/', $d ),
 		'joompulse_p' => array( 'Análise "A JoomPulse é confiável?" da Marketfacil (planos e Reclame Aqui)', home_url( '/analises/joompulse-e-confiavel/' ), '2026-12-09' ),
 		'nubi'        => array( 'Site da Nubimetrics', 'https://www.nubimetrics.com/br/', $d ),
+		'nubi_ra'     => array( 'Reclame Aqui da Nubimetrics', 'https://www.reclameaqui.com.br/empresa/nubimetrics/', $d ),
 		'jaguar'      => array( 'Preços do Jaguar Sheet', 'https://jaguarsheet.com/pt/precos', $d ),
 		'avantpro'    => array( 'Site e planos da Avantpro', 'https://avantpro.com.br/', $d ),
 		'realtrends'  => array( 'Preços da Real Trends', 'https://www.real-trends.com/br/precos', $d ),
@@ -137,9 +137,9 @@ function mfsg_guia_pesquisa() {
 		array( 'Ferramenta', 'O que faz', 'Onde funciona', 'Preço (fonte e data abaixo)', 'Teste grátis' ),
 		array(
 			array( 'JoomPulse', 'Pesquisa de produto, concorrentes, categorias e tendências, com busca por imagem e calculadora de margem', 'Mercado Livre e Shopee', 'Plano Diamond a R$ 664/mês no mensal ou R$ 332/mês no anual (09/12/2026). 40% de desconto com o cupom <code>MARKETFACIL40</code>', 'Sim, sem cartão' ),
-			array( 'Nubimetrics', 'Módulos de mercado (produtos), concorrência e do seu negócio, e uma versão Enterprise', 'Mercado Livre', 'Não publicado no site. O preço é pedido ao comercial', 'O site oferece "Experimente grátis". ' . mfsg_g_pendente( 'duração do teste' ) ),
+			array( 'Nubimetrics', 'Módulos de mercado (produtos), concorrência e do seu negócio, e uma versão Enterprise', 'Mercado Livre', 'Não publicado no site. O preço é pedido ao comercial', 'O site tem o botão "Experimente grátis"; a duração não aparece na página' ),
 			array( 'Jaguar Sheet', 'Leva as vendas, os anúncios, as promoções e a publicidade da sua conta para o Google Sheets a cada hora', 'Mercado Livre (7 países)', 'R$ 109/mês ou R$ 91/mês no anual (1 conta); R$ 219/mês ou R$ 183/mês no anual (contas ilimitadas)', '14 dias, sem cartão' ),
-			array( 'Avantpro', 'Extensão do navegador e painéis com produtos, demanda, concorrência e preços', 'Mercado Livre, Shopee e Amazon', 'R$ 59,90/mês ou R$ 599/ano (1 marketplace); combo R$ 99,90/mês ou R$ 999/ano', 'Não aparece na página de planos. ' . mfsg_g_pendente( 'se há teste grátis' ) ),
+			array( 'Avantpro', 'Extensão do navegador e painéis com produtos, demanda, concorrência e preços', 'Mercado Livre, Shopee e Amazon', 'R$ 59,90/mês ou R$ 599/ano (1 marketplace); combo R$ 99,90/mês ou R$ 999/ano', 'Não informado na página de planos' ),
 			array( 'Real Trends', 'Gestão da conta (respostas com IA, etiquetas, preços automáticos) com análise de mercado, tendências e palavras mais buscadas', 'Mercado Livre', 'De R$ 115 a R$ 445/mês, pela faixa de vendas; no anual, de R$ 69 a R$ 267/mês. Sem impostos', '30 dias, sem cartão' ),
 			array( 'Tendências e Mais vendidos do Mercado Livre', 'Buscas em destaque na semana e ranking dos mais vendidos por categoria', 'Mercado Livre', 'Grátis', 'Não se aplica' ),
 		)
@@ -223,14 +223,13 @@ function mfsg_guia_nubimetrics() {
 			array( 'Onde funciona', 'Mercado Livre e Shopee', 'Mercado Livre' ),
 			array( 'O que mostra', 'Produtos, concorrentes, categorias e tendências, com busca por imagem e calculadora de margem', 'Mercado (produtos), concorrência e o seu negócio, com uma versão Enterprise' ),
 			array( 'Preço publicado', 'Sim. Diamond a R$ 664/mês no mensal ou R$ 332/mês no anual (09/12/2026)', 'Não. O site não mostra preço; o valor é pedido ao comercial' ),
-			array( 'Teste grátis', 'Sim, sem cartão de crédito', 'O site oferece "Experimente grátis". ' . mfsg_g_pendente( 'duração e se pede cartão' ) ),
-			array( 'Dados na sua IA', 'Conector MCP para ChatGPT, Claude e outras IAs, segundo o site', 'Não aparece na página inicial ' . mfsg_g_pendente( 'se existe' ) ),
+			array( 'Teste grátis', 'Sim, sem cartão de crédito', 'O site tem o botão "Experimente grátis"; a duração não aparece na página' ),
 			array( 'Importação', 'Mostra importação com preço de compra; é do mesmo grupo da JoomPro', 'Não aparece na página inicial' ),
-			array( 'Reclame Aqui', 'Ótima, nota 8,13 (01/06 a 30/11/2026, lida em 09/12/2026)', mfsg_g_pendente( 'reputação no Reclame Aqui' ) ),
+			array( 'Reclame Aqui', 'Ótima, nota 8,13, empresa verificada (01/06 a 30/11/2026, lida em 09/12/2026)', 'Sem reputação definida: teve 3 reclamações no período, abaixo do mínimo de 10 avaliadas para calcular a nota. Empresa não verificada (01/06 a 30/11/2026, lida em 11/12/2026)' ),
 			array( 'Cupom da Marketfacil', '<code>MARKETFACIL40</code>: 40% na assinatura', 'Não temos' ),
 		)
 	);
-	$o .= mfsg_g_fonte( 'Fontes: ' . mfsg_g_ext( 'site da JoomPulse', 'https://joompulse.com/' ) . ', ' . mfsg_g_int( 'análise da JoomPulse', '/analises/joompulse-e-confiavel/' ) . ' e ' . mfsg_g_ext( 'site da Nubimetrics', 'https://www.nubimetrics.com/br/' ) . ', lidos em ' . $data . '.' );
+	$o .= mfsg_g_fonte( 'Fontes: ' . mfsg_g_ext( 'site da JoomPulse', 'https://joompulse.com/' ) . ', ' . mfsg_g_int( 'análise da JoomPulse', '/analises/joompulse-e-confiavel/' ) . ', ' . mfsg_g_ext( 'site da Nubimetrics', 'https://www.nubimetrics.com/br/' ) . ' e ' . mfsg_g_ext( 'Reclame Aqui da Nubimetrics', 'https://www.reclameaqui.com.br/empresa/nubimetrics/' ) . ', lidos em ' . $data . '.' );
 
 	$o .= '<h2>Por que procurar uma alternativa ao Nubimetrics?</h2>';
 	$o .= '<p>A Nubimetrics é uma ferramenta conhecida de inteligência de mercado do Mercado Livre. Os motivos mais comuns para olhar alternativas são práticos, não de qualidade:</p>' . mfcs_li( array(
@@ -295,7 +294,7 @@ function mfsg_guia_nubimetrics() {
 			array( 'p' => 'Existe alternativa grátis ao Nubimetrics?', 'r' => 'As Tendências e os Mais vendidos do Mercado Livre são grátis, mas não mostram quanto cada concorrente vende. JoomPulse, Real Trends e Jaguar Sheet têm teste grátis sem cartão.' ),
 			array( 'p' => 'Tem cupom da JoomPulse?', 'r' => 'Tem: MARKETFACIL40, com 40% de desconto na assinatura. Veja a <a href="' . esc_url( home_url( '/cupons/joompulse/' ) ) . '">página do cupom JoomPulse</a>.' ),
 		),
-		'fontes'   => mfsg_g_fontes( array( 'joompulse', 'joompulse_p', 'nubi', 'realtrends', 'avantpro', 'jaguar', 'tendencias' ) ),
+		'fontes'   => mfsg_g_fontes( array( 'joompulse', 'joompulse_p', 'nubi', 'nubi_ra', 'realtrends', 'avantpro', 'jaguar', 'tendencias' ) ),
 		'relac'    => array(
 			array( 'Cupom JoomPulse MARKETFACIL40', '/cupons/joompulse/' ),
 			array( 'A JoomPulse é confiável?', '/analises/joompulse-e-confiavel/' ),
@@ -323,7 +322,7 @@ function mfsg_g_tabela_alibaba() {
 }
 
 function mfsg_g_fonte_alibaba() {
-	return mfsg_g_fonte( 'Fontes: ' . mfsg_g_ext( 'site da JoomPro', 'https://joom.pro/pt-br' ) . ', ' . mfsg_g_ext( 'Trade Assurance do Alibaba.com', 'https://activities.alibaba.com/alibaba/buyer/cp/trade-assurance.php' ) . ' e ' . mfsg_g_ext( 'habilitação no Siscomex, Receita Federal', 'https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/manuais/habilitacao/pessoas/pessoa-juridica' ) . ', lidos em ' . mfcs_time( MFSG_GUIAS_CONFERIDO ) . '. As regras do Trade Assurance (prazos e o que cobre) estão na página do Alibaba.com. ' . mfsg_g_pendente( 'texto da política do Trade Assurance em português' ) );
+	return mfsg_g_fonte( 'Fontes: ' . mfsg_g_ext( 'site da JoomPro', 'https://joom.pro/pt-br' ) . ', ' . mfsg_g_ext( 'Trade Assurance do Alibaba.com', 'https://activities.alibaba.com/alibaba/buyer/cp/trade-assurance.php' ) . ' e ' . mfsg_g_ext( 'habilitação no Siscomex, Receita Federal', 'https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/manuais/habilitacao/pessoas/pessoa-juridica' ) . ', lidos em ' . mfcs_time( MFSG_GUIAS_CONFERIDO ) . '. Segundo o Alibaba.com, o Trade Assurance cobre pedidos pagos pela plataforma a fornecedores que participam do programa; os prazos e o que ele cobre estão na página oficial, em inglês.' );
 }
 
 /** 3. Como importar da China para vender no Mercado Livre. */
@@ -715,9 +714,6 @@ function mfsg_aplicar_ponte( $html, $chave ) {
 	$bloco = mfsg_ponte_html( $cfg['guias'] );
 	if ( ! empty( $cfg['secao'] ) ) {
 		$bloco = call_user_func( $cfg['secao'] ) . $bloco;
-	}
-	if ( false !== strpos( $bloco, 'mfsg-pend' ) ) {
-		$bloco = '<style>.mfsg-pend{background:#FFF4D9;color:#7A4F00;padding:1px 6px;border-radius:6px;font-size:.92em}.mf-tab table{min-width:560px}</style>' . $bloco;
 	}
 	return substr_replace( $html, $bloco, $pos, 0 );
 }

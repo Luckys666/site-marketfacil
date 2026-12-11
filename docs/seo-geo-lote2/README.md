@@ -2,7 +2,7 @@
 
 Tudo aqui está **só no repositório**. Nada foi aplicado no site: nenhum acesso ao wp-admin, nenhuma escrita na REST API, sem IndexNow e sem deploy. As leituras do site e das páginas oficiais foram GETs públicos.
 
-Este lote parte da branch do lote 1 (`Luckys666/seo-geo-lote1`, PR #3) e usa o mesmo mu-plugin `marketfacil-seo-geo`, agora na versão 1.1.0. **O PR #3 precisa entrar antes deste.**
+Este lote vem depois do lote 1 (PR #3, já na `main`) e usa o mesmo mu-plugin `marketfacil-seo-geo`, agora na versão 1.1.0.
 
 ## O que tem neste lote
 
@@ -24,6 +24,7 @@ Este lote parte da branch do lote 1 (`Luckys666/seo-geo-lote1`, PR #3) e usa o m
 - **Autor real**: "Por Lucas Sertori, cofundador da Marketfacil", com a página `/autor/lucas-sertori/`, e **data de atualização visível**.
 - **Aviso de afiliado** no topo (`mf-disc`) e aviso de parceria no fim. A "melhor opção" sempre vem ligada a um perfil de vendedor, com o motivo.
 - **Cupom** em caixa própria, apontando para a página do cupom no site (`/cupons/joompulse/`, `/cupons/joompro/`, `/cupons/olist-tiny/`, `/cupons/bling/`). Os guias não têm destino de parceria direto: o botão com `rel="sponsored"` continua só na página do cupom.
+- **Nenhum marcador "a confirmar"**: o que não teve fonte oficial saiu do texto.
 - **Lista de fontes** no fim, cada uma com a data da leitura. Fontes externas com `rel="nofollow noopener"`.
 - **Schema**: Organization, WebSite, Person (Lucas, com `sameAs` dos perfis confirmados), Article (autor, datas e `citation` das fontes), ItemList, WebPage, BreadcrumbList (Início › Guias › página) e FAQPage igual à FAQ visível. Sem Review, AggregateRating nem estrelas.
 - Sem a palavra "link" no texto visível, no title, na description e no `llms.txt` (regra de 09/12/2026). Title e H1 sem ano.
@@ -75,17 +76,17 @@ Opcional, no WordPress (melhora o FAQPage da análise, que é gerado pelo plugin
 
 **Desfazer:** voltar os arquivos do lote 1 (ou apagar `guias.php` e a linha `require_once` do fim do `marketfacil-seo-geo.php`), despublicar as 5 páginas e limpar o cache.
 
-## Dados que não deu para conferir (marcador visível "a confirmar")
+## Dados conferidos em 11/12/2026 e afirmações retiradas
 
-Nada foi inventado. Onde a fonte oficial não mostrava o dado, a página mostra `[a confirmar: …]` em amarelo. Para tirar o marcador, troque o texto em `guias.php` (procure `mfsg_g_pendente`).
+Nenhum marcador "a confirmar" vai ao ar: o teste do lote 2 falha se houver um. O que estava pendente foi resolvido assim:
 
-| Página | O que falta | Onde procurar |
+| Ponto | O que a página diz agora | Fonte |
 |---|---|---|
-| Pesquisa de mercado e Alternativas ao Nubimetrics | Duração do teste grátis da Nubimetrics e se pede cartão (o site só mostra "Experimente grátis") | Cadastro em app.nubimetrics.com/register ou comercial |
-| Alternativas ao Nubimetrics | Se a Nubimetrics tem conector para IA (MCP) | Comercial da Nubimetrics |
-| Alternativas ao Nubimetrics | Reputação da Nubimetrics no Reclame Aqui (não li) | reclameaqui.com.br |
-| Pesquisa de mercado | Se a Avantpro tem teste grátis (a página de planos não mostra; o anual pode ser cancelado em até 7 dias) | avantpro.com.br |
-| Importar da China e análise da JoomPro | Texto da política do Trade Assurance em português (prazos e o que cobre) | Alibaba.com |
+| Reclame Aqui da Nubimetrics | "Sem reputação definida": 3 reclamações de 01/06 a 30/11/2026, abaixo do mínimo de 10 avaliadas para o Reclame Aqui calcular a nota; empresa não verificada | reclameaqui.com.br/empresa/nubimetrics, lido em 11/12/2026 |
+| Teste grátis da Nubimetrics | Só o que o site mostra: o botão "Experimente grátis". A duração e se pede cartão **foram retiradas** (não aparecem em nenhuma página oficial; a página de cadastro carrega por JavaScript sem esses dados) | nubimetrics.com/br |
+| Conector de IA (MCP) da Nubimetrics | **Linha retirada** da tabela JoomPulse vs Nubimetrics. Só achei a menção em um agregador de MCP, sem documentação oficial | (sem fonte oficial) |
+| Teste grátis da Avantpro | "Não informado na página de planos". O prazo de 7 dias só aparece em blogs de um concorrente, então não entrou | avantpro.com.br |
+| Trade Assurance do Alibaba.com | Só o que a página oficial diz: cobre pedidos pagos pela plataforma a fornecedores participantes; prazos e cobertura ficam na página oficial, em inglês. A frase sobre a política em português foi retirada | activities.alibaba.com (Trade Assurance) |
 
 Outros pontos para você decidir:
 
@@ -114,7 +115,7 @@ Todas lidas em 11/12/2026, menos onde indicado:
 
 ## Testes
 
-`wordpress/tests/seo-geo-lote2-local.php`, com PHP 8.3 pelo php-wasm e o plugin Marketfacil Cursos real (moldura `mfcs_*`): **173 verificações, todas ok**. Por guia: 1 H1, resposta de 40 a 60 palavras antes do 1º H2, 3 ou mais H2 em pergunta, tabela com `thead`, seção "para quem", data e autor visíveis, avisos de afiliado, sem "link", description até 160 caracteres, sem ano no title e no H1, cupom e páginas de cupom e análise, fontes com nofollow, nenhum destino de parceria direto, JSON-LD válido com Article, WebPage, BreadcrumbList, FAQPage, ItemList, Person (com sameAs) e Organization, sem Review, e FAQPage igual à FAQ visível. Também o hub, o roteamento, os blocos "Compare antes" sobre o HTML real de 11/12/2026 (`wordpress/tests/fixtures/*-2026-12-11.html`) e o `llms.txt`. O teste do lote 1 continua com 34 de 34.
+`wordpress/tests/seo-geo-lote2-local.php`, com PHP 8.3 pelo php-wasm e o plugin Marketfacil Cursos real (moldura `mfcs_*`): **177 verificações, todas ok**. Por guia: 1 H1, resposta de 40 a 60 palavras antes do 1º H2, 3 ou mais H2 em pergunta, tabela com `thead`, seção "para quem", data e autor visíveis, avisos de afiliado, sem "link", description até 160 caracteres, sem ano no title e no H1, cupom e páginas de cupom e análise, fontes com nofollow, nenhum destino de parceria direto, JSON-LD válido com Article, WebPage, BreadcrumbList, FAQPage, ItemList, Person (com sameAs) e Organization, sem Review, e FAQPage igual à FAQ visível. Também o hub, o roteamento, os blocos "Compare antes" sobre o HTML real de 11/12/2026 (`wordpress/tests/fixtures/*-2026-12-11.html`), o `llms.txt` e a ausência de marcador "a confirmar" em todas as saídas. O teste do lote 1 continua com 34 de 34.
 
 ```sh
 npm i @php-wasm/node   # numa pasta temporária, com wordpress/tests/run.mjs
