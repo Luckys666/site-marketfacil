@@ -263,12 +263,12 @@ function mfsg_ia_faq() {
 	);
 }
 
-/** Breno não tem página de especialista no site: entra no schema só com o que a página oficial mostra. */
+/** Breno Cunha não tem página de especialista no site: entra no schema com o nome informado pelo dono (11/12/2026) e o que a página oficial mostra. */
 function mfsg_ia_breno_ld( $url ) {
 	return array(
 		'@type'       => 'Person',
 		'@id'         => $url . '#breno',
-		'name'        => 'Breno',
+		'name'        => 'Breno Cunha',
 		'description' => 'Instrutor do IA Fácil. No curso, monta na tela as fotos de cada nicho: moda, autopeças e eletrônicos, utilidades e decoração, beleza e kits.',
 		'sameAs'      => array( 'https://www.instagram.com/breno.dcunha/' ),
 	);
@@ -333,7 +333,7 @@ function mfsg_ia_html( $post ) {
 	$trilha = array( array( 'Início', home_url( '/' ) ), array( 'Cursos', home_url( '/cursos/' ) ), array( 'IA Fácil', $url ) );
 	$faq    = mfsg_ia_faq();
 	$titulo = 'IA Fácil: curso de foto, vídeo e IA para o Mercado Livre | Marketfacil';
-	$desc   = 'O IA Fácil é o curso de IA da Marketfacil: foto principal, carrossel e vídeo do produto com IA para o Mercado Livre, e automações. 75 aulas em 11 módulos, com Lucas e Breno.';
+	$desc   = 'Curso de IA da Marketfacil para o Mercado Livre: foto principal, carrossel e vídeo do produto com IA, e automações. 75 aulas, com Lucas Sertori e Breno Cunha.';
 
 	$grafo = array_merge(
 		mfcs_org(),
@@ -361,7 +361,7 @@ function mfsg_ia_html( $post ) {
 	);
 
 	$lucas = '<a href="' . esc_url( home_url( '/autor/lucas-sertori/' ) ) . '">Lucas Sertori</a>';
-	$breno = '<a href="https://www.instagram.com/breno.dcunha/">Breno (@breno.dcunha)</a>';
+	$breno = '<a href="https://www.instagram.com/breno.dcunha/">Breno Cunha (@breno.dcunha)</a>';
 
 	$o  = mfcs_head( array( 'titulo' => $titulo, 'descricao' => $desc, 'url' => $url, 'og_tipo' => 'website', 'og_imagem' => mfcs_og_padrao(), 'modificado' => $mod, 'grafo' => $grafo ) );
 	$o .= '<main class="mf-w">' . mfcs_trilha_html( $trilha );

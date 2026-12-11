@@ -72,7 +72,7 @@ Vai com `X-Robots-Tag: noindex` (para não aparecer como página no Google; os l
 
 ## 4. /cursos/ia-facil/
 
-Mesmo modelo de `/cursos/ads-facil/`: moldura, cabeçalho e rodapé do plugin Marketfacil Cursos, Course (com 11 `syllabusSections`, `hasCourseInstance` Online, `offers` de R$ 697), FAQPage com 13 perguntas, BreadcrumbList, WebPage e Organization. Todos os dados vêm da página oficial `lp.marketfacil.com.br/ia-facil`, lida em 11/12/2026: módulos e nomes das aulas, 75 aulas e materiais, 58 na hora e 17 no 8º dia, R$ 697 à vista ou 12x de R$ 72,09 (total R$ 865,08), renovação anual pelo mesmo valor, 7 dias de garantia, preços das ferramentas de IA (de 11/11/2026), para quem é e para quem não é, e o que o Lucas e o Breno fazem no curso. Igual ao Ads Fácil, uma rotina semanal no próprio site confere se o preço ainda está na página oficial e, se sumir 2 vezes seguidas, esconde o preço e as offers e manda e-mail ao admin.
+Mesmo modelo de `/cursos/ads-facil/`: moldura, cabeçalho e rodapé do plugin Marketfacil Cursos, Course (com 11 `syllabusSections`, `hasCourseInstance` Online, `offers` de R$ 697), FAQPage com 13 perguntas, BreadcrumbList, WebPage e Organization. Todos os dados vêm da página oficial `lp.marketfacil.com.br/ia-facil`, lida em 11/12/2026: módulos e nomes das aulas, 75 aulas e materiais, 58 na hora e 17 no 8º dia, R$ 697 à vista ou 12x de R$ 72,09 (total R$ 865,08), renovação anual pelo mesmo valor, 7 dias de garantia, preços das ferramentas de IA (de 11/11/2026), para quem é e para quem não é, e o que o Lucas Sertori e o Breno Cunha fazem no curso. Igual ao Ads Fácil, uma rotina semanal no próprio site confere se o preço ainda está na página oficial e, se sumir 2 vezes seguidas, esconde o preço e as offers e manda e-mail ao admin.
 
 Depende do plugin Marketfacil Cursos ativo (já está no ar, versão 1.1.2). Sem ele, ou sem a página criada, nada muda.
 
@@ -80,13 +80,13 @@ Depende do plugin Marketfacil Cursos ativo (já está no ar, versão 1.1.2). Sem
 
 Nada obrigatório ficou sem dado: preço, módulos e o botão de compra (página oficial; o Ads Fácil também leva à página oficial, não ao checkout) estão na página de venda. Por isso não há marcador visível na página. Ficam em aberto:
 
-- **Sobrenome do Breno.** A página oficial só mostra "Breno (@breno.dcunha)", e é assim que ele aparece na página e no schema. Se quiser, mandar o nome completo e se ele deve ganhar página de especialista em /autor/.
+- **Breno Cunha.** O sobrenome foi informado pelo dono em 11/12/2026 (a página oficial só mostra "@breno.dcunha"). Ele aparece como "Breno Cunha (@breno.dcunha)" na página, como `Person` "Breno Cunha" no schema e no llms.txt. Fica em aberto se ele deve ganhar página de especialista em /autor/.
 - **Imagem própria do IA Fácil** para og:image e Course.image. Hoje usa a imagem padrão do site, como o Ads Fácil.
 - **"Já fez o Ads Fácil?"**: a página oficial diz que no checkout dá para levar o Ads Fácil com 20% de desconto. Não pus isso na página do site porque a condição só aparece no checkout; confirmar se quer.
 
 ## Testes
 
-`wordpress/tests/seo-geo-local.php` roda o mu-plugin fora do WordPress, com o plugin Marketfacil Cursos real e PHP 8.3.37 (a versão da Hostinger) pelo php-wasm. 31 verificações: llms.txt (ordem JoomPulse → JoomPro → Olist Tiny, 7 cupons, aviso de afiliada), H1 (só no loop da página 15, não mexe em título preenchido nem em outra página, a segunda camada troca só um H1 vazio), schema da home com o JSON-LD real do Rank Math de 11/12/2026 (`wordpress/tests/fixtures/`), e a página do IA Fácil (1 H1, JSON-LD válido com Course, FAQPage, BreadcrumbList, 11 módulos, offer de R$ 697, sem a palavra "link" no texto, rota só em cursos/ia-facil). Resultado: tudo ok.
+`wordpress/tests/seo-geo-local.php` roda o mu-plugin fora do WordPress, com o plugin Marketfacil Cursos real e PHP 8.3.37 (a versão da Hostinger) pelo php-wasm. 34 verificações: llms.txt (ordem JoomPulse → JoomPro → Olist Tiny, 7 cupons, aviso de afiliada), H1 (só no loop da página 15, não mexe em título preenchido nem em outra página, a segunda camada troca só um H1 vazio), schema da home com o JSON-LD real do Rank Math de 11/12/2026 (`wordpress/tests/fixtures/`), e a página do IA Fácil (1 H1, JSON-LD válido com Course, FAQPage, BreadcrumbList, 11 módulos, offer de R$ 697, sem a palavra "link" no texto, rota só em cursos/ia-facil). Resultado: tudo ok.
 
 ```sh
 npm i @php-wasm/node   # numa pasta temporária; run.mjs monta wordpress/ em /w e o Marketfacil Cursos em /c

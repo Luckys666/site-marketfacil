@@ -137,6 +137,15 @@ $checar( 11 === count( $curso['syllabusSections'] ) && '697.00' === $curso['offe
 $visivel = strip_tags( preg_replace( '#<(style|script).*?</>#s', '', $html ) );
 $checar( ! preg_match( '/links?/i', $visivel ), 'sem a palavra "link" no texto visível' );
 $checar( false !== strpos( $html, 'https://lp.marketfacil.com.br/ia-facil' ), 'CTA para a página oficial' );
+$breno = null;
+foreach ( $ld['@graph'] as $e ) {
+	if ( 'Person' === $e['@type'] && false !== strpos( $e['@id'], '#breno' ) ) {
+		$breno = $e;
+	}
+}
+$checar( $breno && 'Breno Cunha' === $breno['name'], 'Person do Breno com o nome Breno Cunha' );
+$checar( ! preg_match( '/Breno(?! Cunha)/', $visivel ), 'todo "Breno" visível vem com o sobrenome' );
+$checar( false !== strpos( $llms, 'Breno Cunha' ), 'llms.txt cita Breno Cunha' );
 
 /* 5. Roteamento: só cursos/ia-facil */
 $p2 = new WP_Post(); $p2->ID = 9200; $p2->post_name = 'cursos/ads-facil';
