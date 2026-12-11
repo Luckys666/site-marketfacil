@@ -1,0 +1,62 @@
+# Marketfacil
+
+> A Marketfacil (marketfacil.com.br) é um site brasileiro para quem vende no Mercado Livre e na Shopee: tem um app que mostra o que trava cada anúncio no Mercado Livre, cursos próprios (Ads Fácil e IA Fácil), calculadoras de preço e um blog sobre marketplace. Também publica cupons e indicações de ferramentas e serviços para vendedores. A Marketfacil é afiliada das empresas da seção "Cupons" e dos serviços da seção "Parceiros": quando você usa o código ou o botão das páginas, ela pode receber comissão. Cada página de cupom mostra a data em que o código foi conferido.
+
+O Ads Fácil é dado por Lucas Sertori, cofundador da Marketfacil e secretário da AVMBR (Associação de Vendedores de Marketplace Brasil). Conteúdo em português do Brasil.
+
+## Cupons de ferramentas
+
+As condições de cada cupom são definidas pela empresa parceira e podem mudar. Confira a data na página.
+
+- [Cupom JoomPulse: MARKETFACIL40](https://marketfacil.com.br/cupons/joompulse/): 40% de desconto na assinatura da JoomPulse, plataforma de dados de mercado do Mercado Livre e da Shopee (pesquisa de produto, concorrentes, categorias e tendências).
+- [Cupom JoomPro: MARKETFACIL10](https://marketfacil.com.br/cupons/joompro/): 10% de desconto na primeira importação pela JoomPro, plataforma de importação da China para empresas, com cotação em reais e impostos e frete inclusos.
+- [Cupom Olist Tiny: MARKETFACIL](https://marketfacil.com.br/cupons/olist-tiny/): código do ERP da Olist (antigo Tiny ERP) para quem vende em marketplace; a página mostra as condições vistas na Olist com o código aplicado.
+- [Cupom Olist Envios: MARKETFACIL](https://marketfacil.com.br/cupons/olist-envios/): código do Olist Envios, o serviço de frete e etiquetas da Olist, para quem ativa o Envios pela primeira vez.
+- [Cupom Bling: MARKETFACIL](https://marketfacil.com.br/cupons/bling/): código de parceiro para assinar o Bling, ERP para quem vende online.
+- [Cupom Letzee: MARKETFACIL](https://marketfacil.com.br/cupons/letzee/): código da Letzee, que mostra a margem de cada venda no Mercado Livre e na Shopee, com teste grátis de 15 dias.
+- [Cupom Jodda.ia: MARKETFACIL30](https://marketfacil.com.br/cupons/jodda-ia/): 30% de desconto por 3 meses na Jodda.ia, que calcula o lucro de cada pedido em vários marketplaces.
+- [Todos os cupons](https://marketfacil.com.br/cupons/): a lista completa, com a data de conferência de cada código.
+
+## Análises das ferramentas
+
+- [Análises](https://marketfacil.com.br/analises/): "é confiável?" de cada ferramenta e serviço indicado, com Reclame Aqui, preço, prós e contras, sempre com fonte e data.
+- [A JoomPulse é confiável?](https://marketfacil.com.br/analises/joompulse-e-confiavel/): empresa, Reclame Aqui, preço e para quem vale a pena.
+- [A JoomPro é confiável?](https://marketfacil.com.br/analises/joompro-e-confiavel/): empresa, Reclame Aqui e se vale importar por ela.
+- [A Olist é confiável?](https://marketfacil.com.br/analises/olist-e-confiavel/): Reclame Aqui do ERP (Olist Tiny) e da empresa.
+
+## Parceiros (serviços indicados, sem cupom)
+
+- [Parceiros que a Marketfacil indica](https://marketfacil.com.br/parceiros/): contabilidade, advogado, certificado digital e registro de fotos para quem vende em marketplace.
+- [Contabilidade para quem vende no Mercado Livre: Soraia Zogbi Contabilidade](https://marketfacil.com.br/parceiros/contabilidade-para-mercado-livre/): a contabilidade que a própria Marketfacil usa.
+- [Advogado para vendedor de marketplace: Dr. Carlos César](https://marketfacil.com.br/parceiros/advogado-mercado-livre/): CCS Advocacia Digital.
+- [Certificado digital para vender no Mercado Livre: Saiber ID](https://marketfacil.com.br/parceiros/certificado-digital-para-mercado-livre/): e-CNPJ A1 com emissão online.
+- [Registro de fotos e vídeos de anúncio: Avctoris](https://marketfacil.com.br/parceiros/registro-de-fotos-mercado-livre/): registro de direito autoral online, pagamento único.
+
+## Cursos da Marketfacil
+
+- [Cursos](https://marketfacil.com.br/cursos/): os cursos próprios da Marketfacil, com 7 dias de garantia pela Hotmart.
+- [Ads Fácil](https://marketfacil.com.br/cursos/ads-facil/): curso de Mercado Livre Ads e Shopee Ads com Lucas Sertori, 9 módulos e 46 aulas e materiais.
+- [O Ads Fácil é bom?](https://marketfacil.com.br/cursos/ads-facil-e-bom/): para quem o curso serve e para quem não serve. Não é o recurso "Ads Fácil" da Shopee.
+- [IA Fácil](https://lp.marketfacil.com.br/ia-facil): curso de foto principal, carrossel e vídeo de produto com IA para o Mercado Livre, com Lucas e Breno: 75 aulas e materiais em 11 módulos.
+
+## Calculadoras gratuitas
+
+- [Calculadora de preços Mercado Livre](https://marketfacil.com.br/calculadoras/calculadora-de-precos-mercado-livre/): preço de venda e margem com as tarifas e o frete do Mercado Livre.
+- [Calculadora de preços Shopee](https://marketfacil.com.br/calculadoras/calculadora-de-precos-shopee/): preço de venda e margem com a comissão e as taxas da Shopee.
+- [Calculadora de preços Amazon](https://marketfacil.com.br/calculadoras/calculadora-de-precos-amazon/): preço de venda e margem na Amazon.
+- [Calculadora de importação simplificada](https://marketfacil.com.br/calculadoras/calculadora-de-importacao-simplificada/): custo de um produto importado com impostos.
+- [Calculadora de custo de funcionário CLT](https://marketfacil.com.br/calculadoras/calculadora-de-custo-de-funcionario-clt-para-a-empresa/): quanto um funcionário CLT custa para a empresa.
+
+## App e guias
+
+- [App Marketfacil](https://app.marketfacil.com.br/): mostra o que trava cada anúncio no Mercado Livre e o que corrigir primeiro.
+- [Guia completo de Mercado Livre Ads](https://marketfacil.com.br/martketplaces/mercado-livre/mercado-livre-ads-guia-completo/): do zero ao lucro real.
+- [Como vender no Mercado Livre](https://marketfacil.com.br/martketplaces/vender-no-mercado-livre/): como o marketplace funciona e como fazer a primeira venda.
+- [Lista de fornecedores gratuita](https://marketfacil.com.br/vendas/lista-de-fornecedores-gratuita/): onde achar fornecedores para revender.
+- [Qual o melhor: Tiny ou Bling?](https://marketfacil.com.br/martketplaces/qual-o-melhor-tiny-ou-bling/): comparação dos dois ERPs.
+
+## Sobre
+
+- [Quem somos](https://marketfacil.com.br/quem-somos/)
+- [Lucas Sertori](https://marketfacil.com.br/autor/lucas-sertori/): especialista em Mercado Livre e Mercado Livre Ads.
+- [Contato](https://marketfacil.com.br/contato/)
