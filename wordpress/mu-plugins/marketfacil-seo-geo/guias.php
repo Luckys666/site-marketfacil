@@ -21,6 +21,10 @@ define( 'MFSG_GUIAS_CONFERIDO', '2026-12-11' );
 /** Data de publicação dos guias (a mesma do lote 2). */
 define( 'MFSG_GUIAS_PUBLICADO', '2026-12-11' );
 
+/* Lote 3: mais 8 guias (preço e uso da JoomPulse, mais vendidos, vendas do concorrente, JoomPro,
+   fornecedor da China, preço do Olist Tiny e curso de Mercado Livre Ads). */
+require_once __DIR__ . '/guias-lote3.php';
+
 /* ------------------------------------------------------------------ */
 /* Ajudantes de HTML                                                   */
 /* ------------------------------------------------------------------ */
@@ -84,12 +88,13 @@ function mfsg_g_css() {
 
 /** Páginas: chave = caminho da página no WordPress (get_page_uri). */
 function mfsg_guias() {
-	return array(
+	$lote2 = array(
 		'guias/melhor-ferramenta-de-pesquisa-de-mercado-mercado-livre' => 'mfsg_guia_pesquisa',
 		'guias/alternativas-ao-nubimetrics'                           => 'mfsg_guia_nubimetrics',
 		'guias/como-importar-da-china-para-vender-no-mercado-livre'   => 'mfsg_guia_importar',
 		'guias/melhor-erp-para-mercado-livre'                         => 'mfsg_guia_erp',
 	);
+	return function_exists( 'mfsg_guias_lote3' ) ? array_merge( $lote2, mfsg_guias_lote3() ) : $lote2;
 }
 
 /** Fontes que vários guias citam. Cada uma: rótulo, URL, data da leitura. */
@@ -207,6 +212,9 @@ function mfsg_guia_pesquisa() {
 			array( 'A JoomPulse é confiável?', '/analises/joompulse-e-confiavel/' ),
 			array( 'Alternativas ao Nubimetrics: JoomPulse vs Nubimetrics', '/guias/alternativas-ao-nubimetrics/' ),
 			array( 'Como importar da China para vender no Mercado Livre', '/guias/como-importar-da-china-para-vender-no-mercado-livre/' ),
+			array( 'Quanto custa a JoomPulse', '/guias/joompulse-preco/' ),
+			array( 'Como ver as vendas do concorrente no Mercado Livre', '/guias/como-ver-as-vendas-do-concorrente-no-mercado-livre/' ),
+			array( 'Produtos mais vendidos no Mercado Livre', '/guias/produtos-mais-vendidos-no-mercado-livre/' ),
 		),
 	);
 }
@@ -299,6 +307,8 @@ function mfsg_guia_nubimetrics() {
 			array( 'Cupom JoomPulse MARKETFACIL40', '/cupons/joompulse/' ),
 			array( 'A JoomPulse é confiável?', '/analises/joompulse-e-confiavel/' ),
 			array( 'Melhor ferramenta de pesquisa de mercado para o Mercado Livre', '/guias/melhor-ferramenta-de-pesquisa-de-mercado-mercado-livre/' ),
+			array( 'Quanto custa a JoomPulse', '/guias/joompulse-preco/' ),
+			array( 'Como ver as vendas do concorrente no Mercado Livre', '/guias/como-ver-as-vendas-do-concorrente-no-mercado-livre/' ),
 		),
 	);
 }
@@ -389,6 +399,8 @@ function mfsg_guia_importar() {
 			array( 'A JoomPro é confiável?', '/analises/joompro-e-confiavel/' ),
 			array( 'Ferramentas de pesquisa de mercado para o Mercado Livre', '/guias/melhor-ferramenta-de-pesquisa-de-mercado-mercado-livre/' ),
 			array( 'Calculadora de importação', '/calculadoras/calculadora-de-importacao-simplificada/' ),
+			array( 'O que é a JoomPro e como funciona', '/guias/o-que-e-a-joompro/' ),
+			array( 'Fornecedor da China para vender no Mercado Livre', '/guias/fornecedor-da-china-para-vender-no-mercado-livre/' ),
 		),
 	);
 }
@@ -466,6 +478,7 @@ function mfsg_guia_erp() {
 			array( 'Cupom Bling MARKETFACIL', '/cupons/bling/' ),
 			array( 'A Olist é confiável?', '/analises/olist-e-confiavel/' ),
 			array( 'O Bling é confiável?', '/analises/bling-e-confiavel/' ),
+			array( 'Quanto custa o Olist Tiny', '/guias/olist-tiny-preco/' ),
 		),
 	);
 }
@@ -545,7 +558,8 @@ function mfsg_guia_html( $post, $g ) {
 	$o .= mfsg_g_css() . '<main class="mf-w mf-art">' . mfcs_trilha_html( $trilha );
 	$o .= '<h1>' . esc_html( $g['h1'] ) . '</h1>';
 	$o .= '<p class="mf-meta"><span>' . mfcs_svg( 'relogio' ) . '<span>Por ' . $lucas . ', cofundador da Marketfacil</span></span><span>Atualizado em ' . mfcs_time( MFSG_GUIAS_CONFERIDO ) . '</span></p>';
-	$o .= '<p class="mf-disc">A Marketfacil é parceira ' . esc_html( $g['parceiros'] ) . ' e pode receber comissão quando você assina ou compra pela nossa indicação. Isso não muda os dados da comparação: cada preço e recurso tem fonte e data.</p>';
+	$disc = ! empty( $g['disc'] ) ? $g['disc'] : 'A Marketfacil é parceira ' . $g['parceiros'] . ' e pode receber comissão quando você assina ou compra pela nossa indicação. Isso não muda os dados da comparação: cada preço e recurso tem fonte e data.';
+	$o   .= '<p class="mf-disc">' . esc_html( $disc ) . '</p>';
 	$o .= '<p class="mf-tldr"><strong>Resposta rápida</strong>' . esc_html( $g['resposta'] ) . '</p>';
 	$o .= $g['corpo'];
 	$o .= '<h2>Perguntas frequentes</h2>' . mfcs_faq_html( $g['faq'] );
@@ -564,7 +578,8 @@ function mfsg_guia_html( $post, $g ) {
 	$o .= '</ul>';
 
 	$o .= '<h2>Quem escreve</h2>' . mfcs_caixa_pessoa( 'lucas-sertori', 'Quem escreve' );
-	$o .= '<p class="mf-aviso">Aviso de parceria: a Marketfacil é parceira ' . esc_html( $g['parceiros'] ) . ' e pode receber comissão pelas indicações e cupons desta página. As outras empresas citadas não são parceiras e não pagaram para aparecer. Preços, planos e recursos mudam: os valores acima são os das páginas oficiais nas datas indicadas. Os nomes das empresas e marcas pertencem aos donos.</p>';
+	$aviso = ! empty( $g['aviso'] ) ? $g['aviso'] : 'Aviso de parceria: a Marketfacil é parceira ' . $g['parceiros'] . ' e pode receber comissão pelas indicações e cupons desta página. As outras empresas citadas não são parceiras e não pagaram para aparecer. Preços, planos e recursos mudam: os valores acima são os das páginas oficiais nas datas indicadas. Os nomes das empresas e marcas pertencem aos donos.';
+	$o    .= '<p class="mf-aviso">' . esc_html( $aviso ) . '</p>';
 	$o .= '</main>' . mfcs_rodape() . '</body></html>';
 	return $o;
 }
@@ -574,14 +589,25 @@ function mfsg_guias_hub_html( $post ) {
 	$url    = get_permalink( $post );
 	$trilha = array( array( 'Início', home_url( '/' ) ), array( 'Guias', $url ) );
 	$titulo = 'Guias e comparativos para quem vende no Mercado Livre | Marketfacil';
-	$desc   = 'Comparativos de ferramentas de pesquisa de mercado, alternativas ao Nubimetrics, ERP (Olist Tiny ou Bling) e como importar da China, com fonte e data.';
+	$desc   = 'Preço e uso da JoomPulse e da JoomPro, produtos mais vendidos, vendas de concorrentes, fornecedor da China, ERP e cursos de Ads, com fonte e data.';
 	$itens  = array();
 	$html   = '';
-	foreach ( mfsg_guias() as $caminho => $fn ) {
-		$g       = call_user_func( $fn );
-		$u       = home_url( '/' . $caminho . '/' );
-		$itens[] = array( '@type' => 'ListItem', 'position' => count( $itens ) + 1, 'name' => $g['h1'], 'url' => $u );
-		$html   .= '<li><a href="' . esc_url( $u ) . '"><strong>' . esc_html( $g['h1'] ) . '</strong><span>' . esc_html( $g['desc'] ) . '</span></a></li>';
+	$guias  = mfsg_guias();
+	$grupos = function_exists( 'mfsg_guias_grupos' ) ? mfsg_guias_grupos() : array();
+	$usados = array();
+	foreach ( $grupos as $nome => $slugs ) {
+		$caminhos = array();
+		foreach ( $slugs as $s ) {
+			if ( isset( $guias[ 'guias/' . $s ] ) ) {
+				$caminhos[] = 'guias/' . $s;
+			}
+		}
+		$usados = array_merge( $usados, $caminhos );
+		$html  .= '<h2>' . esc_html( $nome ) . '</h2>' . mfsg_hub_lista( $caminhos, $guias, $itens );
+	}
+	$resto = array_diff( array_keys( $guias ), $usados );
+	if ( $resto ) {
+		$html .= ( $grupos ? '<h2>Outros guias</h2>' : '' ) . mfsg_hub_lista( $resto, $guias, $itens );
 	}
 	$grafo = array_merge(
 		mfcs_org(),
@@ -604,10 +630,22 @@ function mfsg_guias_hub_html( $post ) {
 	$o  = mfcs_head( array( 'titulo' => $titulo, 'descricao' => $desc, 'url' => $url, 'og_tipo' => 'website', 'og_imagem' => mfcs_og_padrao(), 'modificado' => MFSG_GUIAS_CONFERIDO . 'T08:00:00-03:00', 'grafo' => $grafo ) );
 	$o .= '<main class="mf-w">' . mfcs_trilha_html( $trilha ) . '<h1>Guias e comparativos para quem vende no Mercado Livre</h1>';
 	$o .= '<p class="mf-lead">Comparações de ferramentas e serviços com preço, fonte e data, e o que serve para cada tipo de vendedor. Quando a Marketfacil é parceira de uma das empresas, a página diz isso no topo.</p>';
-	$o .= '<ul class="mf-al" style="margin-top:28px">' . $html . '</ul>';
+	$o .= '<div style="margin-top:28px">' . $html . '</div>';
 	$o .= '<p class="mf-links-hub">' . mfsg_g_int( 'Cupons de desconto', '/cupons/' ) . mfsg_g_int( 'Análises: é confiável?', '/analises/' ) . mfsg_g_int( 'Calculadoras', '/calculadoras/calculadora-de-precos-mercado-livre/' ) . '</p>';
 	$o .= '</main>' . mfcs_rodape() . '</body></html>';
 	return $o;
+}
+
+/** Lista de guias do hub; acrescenta cada guia ao ItemList do CollectionPage. */
+function mfsg_hub_lista( $caminhos, $guias, &$itens ) {
+	$o = '<ul class="mf-al">';
+	foreach ( $caminhos as $caminho ) {
+		$g       = call_user_func( $guias[ $caminho ] );
+		$u       = home_url( '/' . $caminho . '/' );
+		$itens[] = array( '@type' => 'ListItem', 'position' => count( $itens ) + 1, 'name' => $g['h1'], 'url' => $u );
+		$o      .= '<li><a href="' . esc_url( $u ) . '"><strong>' . esc_html( $g['h1'] ) . '</strong><span>' . esc_html( $g['desc'] ) . '</span></a></li>';
+	}
+	return $o . '</ul>';
 }
 
 /** Roda antes do roteador do Marketfacil Cursos (98), como a página do IA Fácil. */
@@ -643,14 +681,20 @@ function mfsg_pontes() {
 	$pesquisa = array( array( 'Comparativo das ferramentas de pesquisa de mercado para o Mercado Livre', '/guias/melhor-ferramenta-de-pesquisa-de-mercado-mercado-livre/' ), array( 'JoomPulse vs Nubimetrics e outras alternativas', '/guias/alternativas-ao-nubimetrics/' ) );
 	$importar = array( array( 'Como importar da China para vender no Mercado Livre (JoomPro ou Alibaba)', '/guias/como-importar-da-china-para-vender-no-mercado-livre/' ) );
 	$erp      = array( array( 'Olist Tiny ou Bling: qual o melhor ERP para vender no Mercado Livre', '/guias/melhor-erp-para-mercado-livre/' ) );
+	/* Lote 3: os guias novos entram no mesmo bloco "Compare antes". */
+	$pesquisa[] = array( 'Quanto custa a JoomPulse: planos e preço com o cupom', '/guias/joompulse-preco/' );
+	$pesquisa[] = array( 'O que é a JoomPulse e como usar', '/guias/o-que-e-a-joompulse/' );
+	$importar[] = array( 'O que é a JoomPro e como funciona a importação', '/guias/o-que-e-a-joompro/' );
+	$importar[] = array( 'Onde achar fornecedor da China para vender no Mercado Livre', '/guias/fornecedor-da-china-para-vender-no-mercado-livre/' );
+	$olist      = array_merge( array( array( 'Quanto custa o Olist Tiny: planos e preço com o cupom', '/guias/olist-tiny-preco/' ) ), $erp );
 	return array(
 		'cupom/joompulse'              => array( 'antes' => '<h2>Resumo</h2>', 'guias' => $pesquisa ),
 		'cupom/joompro'                => array( 'antes' => '<h2>Resumo</h2>', 'guias' => $importar ),
-		'cupom/olist-tiny'             => array( 'antes' => '<h2>Resumo</h2>', 'guias' => $erp ),
+		'cupom/olist-tiny'             => array( 'antes' => '<h2>Resumo</h2>', 'guias' => $olist ),
 		'cupom/bling'                  => array( 'antes' => '<h2>Resumo</h2>', 'guias' => $erp ),
 		'analise/joompulse-e-confiavel' => array( 'antes' => '<h2>Prós e contras</h2>', 'guias' => $pesquisa ),
 		'analise/joompro-e-confiavel'  => array( 'antes' => '<h2>Prós e contras</h2>', 'guias' => $importar, 'secao' => 'mfsg_secao_joompro_alibaba' ),
-		'analise/olist-e-confiavel'    => array( 'antes' => '<h2>Prós e contras</h2>', 'guias' => $erp ),
+		'analise/olist-e-confiavel'    => array( 'antes' => '<h2>Prós e contras</h2>', 'guias' => $olist ),
 		'analise/bling-e-confiavel'    => array( 'antes' => '<h2>Prós e contras</h2>', 'guias' => $erp ),
 	);
 }

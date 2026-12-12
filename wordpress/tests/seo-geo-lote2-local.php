@@ -93,9 +93,9 @@ $esperado = array(
 	'guias/como-importar-da-china-para-vender-no-mercado-livre'   => array( '/cupons/joompro/', '/analises/joompro-e-confiavel/', 'MARKETFACIL10' ),
 	'guias/melhor-erp-para-mercado-livre'                         => array( '/cupons/olist-tiny/', '/cupons/bling/', '/analises/olist-e-confiavel/', '/analises/bling-e-confiavel/', 'MARKETFACIL' ),
 );
-$checar( 4 === count( mfsg_guias() ), '4 guias' );
+$checar( 4 === count( array_intersect_key( mfsg_guias(), $esperado ) ), 'os 4 guias do lote 2' );
 $titulos = array();
-foreach ( mfsg_guias() as $caminho => $fn ) {
+foreach ( array_intersect_key( mfsg_guias(), $esperado ) as $caminho => $fn ) {
 	$g = call_user_func( $fn );
 	$n = basename( $caminho );
 	$p = new WP_Post(); $p->ID = 9300; $p->post_name = $caminho; $p->post_title = $g['h1'];
@@ -159,7 +159,7 @@ $checar( false !== strpos( $saidas['alternativas-ao-nubimetrics.html'], 'reclame
 $hub = new WP_Post(); $hub->ID = 9301; $hub->post_name = 'guias';
 $h = mfsg_guias_hub_html( $hub );
 $saidas['guias.html'] = $h;
-$checar( 1 === substr_count( $h, '<h1' ) && 4 === substr_count( $h, '<li><a href="https://marketfacil.com.br/guias/' ), 'hub com 1 H1 e os 4 guias' );
+$checar( 1 === substr_count( $h, '<h1' ) && count( mfsg_guias() ) === substr_count( $h, '<li><a href="https://marketfacil.com.br/guias/' ), 'hub com 1 H1 e todos os guias' );
 preg_match( '#<script type="application/ld\+json">(.*?)</script>#s', $h, $m );
 $checar( false !== strpos( $m[1], '"CollectionPage"' ) && false !== strpos( $m[1], '"ItemList"' ), 'hub com CollectionPage e ItemList' );
 $checar( ! preg_match( '/link/i', $visivel( $h ) ), 'hub sem a palavra "link"' );
