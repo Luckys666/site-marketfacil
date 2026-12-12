@@ -26,13 +26,21 @@ As condições de cada cupom são definidas pela empresa parceira e podem mudar.
 
 ## Guias e comparativos
 
-Cada guia abre com uma resposta curta, tem tabela de comparação com fonte e data de cada preço, uma seção "para quem é cada opção" e perguntas frequentes. Quando a Marketfacil é parceira de uma das empresas comparadas, o guia diz isso no topo.
+Cada guia abre com uma resposta curta, tem tabela com fonte e data de cada preço ou número, uma seção "para quem é cada opção" e perguntas frequentes. Quando a Marketfacil é parceira de uma das empresas comparadas, o guia diz isso no topo.
 
 - [Guias e comparativos](https://marketfacil.com.br/guias/): a lista dos guias.
+- [Quanto custa a JoomPulse](https://marketfacil.com.br/guias/joompulse-preco/): preço dos planos Diamond, Ultra e Enterprise no mensal e no anual, quanto fica com o cupom MARKETFACIL40, como pagar e cancelar e para quem vale a pena.
+- [O que é a JoomPulse e como usar](https://marketfacil.com.br/guias/o-que-e-a-joompulse/): recursos, passo a passo, extensão do Chrome e conector para ChatGPT e Claude.
+- [Produtos mais vendidos no Mercado Livre](https://marketfacil.com.br/guias/produtos-mais-vendidos-no-mercado-livre/): as 10 categorias com maior faturamento estimado no mês (estimativas da JoomPulse, com data) e como ver os mais vendidos de cada categoria.
+- [Como ver as vendas do concorrente no Mercado Livre](https://marketfacil.com.br/guias/como-ver-as-vendas-do-concorrente-no-mercado-livre/): o que o Mercado Livre mostra de graça, como estimar as vendas de um concorrente e as ferramentas que fazem isso.
 - [Melhor ferramenta de pesquisa de mercado para o Mercado Livre](https://marketfacil.com.br/guias/melhor-ferramenta-de-pesquisa-de-mercado-mercado-livre/): JoomPulse, Nubimetrics, Jaguar Sheet, Avantpro, Real Trends e as Tendências do Mercado Livre comparados por preço, teste grátis e perfil de vendedor.
 - [Alternativas ao Nubimetrics: JoomPulse vs Nubimetrics](https://marketfacil.com.br/guias/alternativas-ao-nubimetrics/): a comparação direta entre JoomPulse e Nubimetrics e outras 4 alternativas.
 - [Como importar da China para vender no Mercado Livre](https://marketfacil.com.br/guias/como-importar-da-china-para-vender-no-mercado-livre/): CNPJ, Radar, nota fiscal, certificações, custo final e JoomPro ou Alibaba.
+- [O que é a JoomPro e como funciona](https://marketfacil.com.br/guias/o-que-e-a-joompro/): o pedido passo a passo, o pagamento de 30% e 70%, o Prazo-60, por que não precisa de Radar e para quem compensa.
+- [Fornecedor da China para vender no Mercado Livre](https://marketfacil.com.br/guias/fornecedor-da-china-para-vender-no-mercado-livre/): Alibaba.com, 1688, Made-in-China e JoomPro comparados, o que conferir antes de comprar e se precisa de Radar.
 - [Olist Tiny ou Bling: qual o melhor ERP para vender no Mercado Livre](https://marketfacil.com.br/guias/melhor-erp-para-mercado-livre/): preços, limite de pedidos, usuários, teste grátis, Reclame Aqui e cupom dos dois ERPs.
+- [Quanto custa o Olist Tiny (antigo Tiny ERP)](https://marketfacil.com.br/guias/olist-tiny-preco/): preço dos planos Avance, Construa, Impulsione e Domine, qual escolher para o Mercado Livre e quanto fica com o cupom MARKETFACIL.
+- [Qual o melhor curso de Mercado Livre Ads](https://marketfacil.com.br/guias/melhor-curso-de-mercado-livre-ads/): a Mercado Ads Academy (grátis e oficial), o Ads Fácil (curso da própria Marketfacil, com o aviso) e como escolher.
 
 ## Parceiros (serviços indicados, sem cupom)
 
